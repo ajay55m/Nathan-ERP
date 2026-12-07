@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="800" height="800">
+  <defs>
+    <linearGradient id="bgp023v1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset="1" stop-color="#005baa14"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#bgp023v1)"/>
+  
+  <ellipse cx="200" cy="372" rx="130" ry="10" fill="#0f172a" opacity="0.06"/>
+  <g transform="translate(0 0)">
+    <path d="M150 74 h100 l-10 168 h-80 z" fill="#005baa" opacity="0.18" stroke="#005baa" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="142" y="58" width="116" height="20" rx="8" fill="#334155"/>
+    <path d="M250 110 q36 6 30 60 q-4 34 -36 40" fill="none" stroke="#334155" stroke-width="9" stroke-linecap="round"/>
+    <path d="M176 210 l24 -14 l24 14" stroke="#64748b" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M122 246 h156 l14 98 a10 10 0 0 1 -10 12 h-164 a10 10 0 0 1 -10 -12 z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="3"/>
+    <circle cx="200" cy="300" r="18" fill="#e2e8f0" stroke="#005baa" stroke-width="5"/>
+    <rect x="197" y="284" width="6" height="14" rx="3" fill="#005baa"/></g>
+  
+  <text x="380" y="388" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#94a3b8">Bajaj · demo image</text>
+</svg>

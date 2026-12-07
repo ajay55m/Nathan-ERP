@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="800" height="800">
+  <defs>
+    <linearGradient id="bgp008v2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#eef2f7"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#bgp008v2)"/>
+  <circle cx="310" cy="90" r="70" fill="#a50034" opacity="0.06"/>
+  <ellipse cx="200" cy="372" rx="130" ry="10" fill="#0f172a" opacity="0.06"/>
+  <g transform="translate(200 205) rotate(-6) scale(0.82) translate(-200 -200)">
+    <rect x="34" y="128" width="332" height="112" rx="26" fill="#ffffff" stroke="#d6dce6" stroke-width="3"/>
+    <rect x="34" y="128" width="332" height="40" rx="20" fill="#f4f6fa"/>
+    <rect x="62" y="212" width="276" height="12" rx="6" fill="#dfe5ee"/>
+    <circle cx="326" cy="160" r="6" fill="#a50034"/>
+    <rect x="290" y="155" width="24" height="10" rx="3" fill="#0f172a" opacity="0.8"/>
+    <g fill="none" stroke="#a50034" stroke-width="5" stroke-linecap="round" opacity="0.55">
+      <path d="M110 262 q20 24 0 48 q-20 24 0 48"/>
+      <path d="M200 262 q20 24 0 48 q-20 24 0 48"/>
+      <path d="M290 262 q20 24 0 48 q-20 24 0 48"/>
+    </g></g>
+  
+  <text x="380" y="388" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#94a3b8">LG · demo image</text>
+</svg>

@@ -1,0 +1,74 @@
+[
+  {
+    "slug": "tvs",
+    "name": "Televisions",
+    "shortName": "TVs",
+    "description": "Smart, 4K UHD & OLED televisions from India's most trusted brands.",
+    "image": "/images/categories/tvs.svg",
+    "tint": "#e8effc",
+    "photo": "https://images.unsplash.com/photo-1730909352933-614f1673ac21"
+  },
+  {
+    "slug": "air-conditioners",
+    "name": "Air Conditioners",
+    "shortName": "ACs",
+    "description": "Energy-efficient inverter split & window ACs with expert installation.",
+    "image": "/images/categories/air-conditioners.svg",
+    "tint": "#e6f6fb",
+    "photo": "https://images.unsplash.com/photo-1575806980027-9e8310a6e4ab"
+  },
+  {
+    "slug": "refrigerators",
+    "name": "Refrigerators",
+    "shortName": "Refrigerators",
+    "description": "Single door, double door & side-by-side refrigerators for every family.",
+    "image": "/images/categories/refrigerators.svg",
+    "tint": "#eef1f6",
+    "photo": "https://images.unsplash.com/photo-1646592491767-eed3c7a85eb8"
+  },
+  {
+    "slug": "washing-machines",
+    "name": "Washing Machines",
+    "shortName": "Washing Machines",
+    "description": "Front load, top load & semi-automatic washers with free demo.",
+    "image": "/images/categories/washing-machines.svg",
+    "tint": "#eaf2ff",
+    "photo": "https://images.unsplash.com/photo-1604335399105-a0c585fd81a1"
+  },
+  {
+    "slug": "fans",
+    "name": "Fans",
+    "shortName": "Fans",
+    "description": "BLDC ceiling fans, pedestal & wall fans that save on power bills.",
+    "image": "/images/categories/fans.svg",
+    "tint": "#fff3e8",
+    "photo": "https://images.unsplash.com/photo-1576503963299-fcd31822b523"
+  },
+  {
+    "slug": "kitchen-appliances",
+    "name": "Kitchen Appliances",
+    "shortName": "Kitchen",
+    "description": "Mixer grinders, air fryers, induction cooktops, OTGs and more.",
+    "image": "/images/categories/kitchen-appliances.svg",
+    "tint": "#fdeee9",
+    "photo": "https://images.unsplash.com/photo-1695089028114-ce28248f0ab9"
+  },
+  {
+    "slug": "lights",
+    "name": "Lights",
+    "shortName": "Lights",
+    "description": "LED bulbs, battens, panels & smart lights for homes and shops.",
+    "image": "/images/categories/lights.svg",
+    "tint": "#fff8e1",
+    "photo": "https://images.unsplash.com/photo-1674659719067-8735479ba10c"
+  },
+  {
+    "slug": "switches-wires",
+    "name": "Switches & Wires",
+    "shortName": "Switches & Wires",
+    "description": "FR / FRLS house wires, modular switches, sockets and MCBs.",
+    "image": "/images/categories/switches-wires.svg",
+    "tint": "#eef7ee",
+    "photo": "https://images.unsplash.com/photo-1698768144235-b5dbe3043bb2"
+  }
+]

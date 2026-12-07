@@ -1,0 +1,12 @@
+[
+  { "name": "LG", "slug": "lg", "tagline": "Life's Good", "featured": true },
+  { "name": "Samsung", "slug": "samsung", "tagline": "Electronics & appliances", "featured": true },
+  { "name": "Whirlpool", "slug": "whirlpool", "tagline": "Home appliances", "featured": true },
+  { "name": "Havells", "slug": "havells", "tagline": "Electricals & fans", "featured": true },
+  { "name": "V-Guard", "slug": "v-guard", "tagline": "Wires, fans & kitchen", "featured": true },
+  { "name": "Crompton", "slug": "crompton", "tagline": "Fans & lighting", "featured": true },
+  { "name": "Bajaj", "slug": "bajaj", "tagline": "Fans & kitchen", "featured": true },
+  { "name": "Philips", "slug": "philips", "tagline": "Lighting & kitchen", "featured": true },
+  { "name": "Polycab", "slug": "polycab", "tagline": "Wires & cables", "featured": false },
+  { "name": "Anchor", "slug": "anchor", "tagline": "Switches & accessories", "featured": false }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "r1",
+    "name": "Suresh Kumar",
+    "location": "Thuckalay",
+    "rating": 5,
+    "text": "Bought an LG split AC. Installation was done the same evening and the team explained everything patiently. Price was better than online.",
+    "product": "LG 1.5 Ton 5 Star AC",
+    "date": "2026-10-14"
+  },
+  {
+    "id": "r2",
+    "name": "Anitha Rajan",
+    "location": "Marthandam",
+    "rating": 5,
+    "text": "Genuine products and proper GST bill. They delivered the refrigerator free to our house and took the old one in exchange.",
+    "product": "Samsung 183 L Refrigerator",
+    "date": "2026-09-02"
+  },
+  {
+    "id": "r3",
+    "name": "Joseph Wilson",
+    "location": "Nagercoil",
+    "rating": 4,
+    "text": "We run an electrical shop and order Havells wires and switches every month. Dealer rates are very competitive and supply is always on time.",
+    "product": "Havells wires (bulk)",
+    "date": "2026-11-08"
+  },
+  {
+    "id": "r4",
+    "name": "Meena Lakshmi",
+    "location": "Kollencode",
+    "rating": 5,
+    "text": "Very helpful staff. They suggested a BLDC fan that cut our electricity bill noticeably. Will buy again from Nathan Agencies.",
+    "product": "Crompton BLDC Fan",
+    "date": "2026-08-21"
+  },
+  {
+    "id": "r5",
+    "name": "Arun Prakash",
+    "location": "Kuzhithurai",
+    "rating": 5,
+    "text": "Got a washing machine on no-cost EMI. Demo was given at home within a day. Smooth experience from start to finish.",
+    "product": "LG 7 kg Front Load",
+    "date": "2026-10-30"
+  }
+]

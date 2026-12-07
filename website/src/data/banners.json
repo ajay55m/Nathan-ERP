@@ -1,0 +1,42 @@
+[
+  {
+    "id": "b1",
+    "eyebrow": "Summer Cooling Fest",
+    "title": "Inverter ACs from ₹32,990",
+    "subtitle": "Free installation & copper piping up to 3 m. Up to 45% off on LG, Samsung & Whirlpool.",
+    "cta": "Shop ACs",
+    "href": "/category/air-conditioners",
+    "image": "https://images.unsplash.com/photo-1575806980027-9e8310a6e4ab",
+    "theme": "blue"
+  },
+  {
+    "id": "b2",
+    "eyebrow": "Big Screen Days",
+    "title": "4K Smart TVs at their best prices",
+    "subtitle": "No-cost EMI from 6 months and free wall mounting within 15 km of Thuckalay.",
+    "cta": "Explore TVs",
+    "href": "/category/tvs",
+    "image": "https://images.unsplash.com/photo-1730909352933-614f1673ac21",
+    "theme": "navy"
+  },
+  {
+    "id": "b3",
+    "eyebrow": "Save on power bills",
+    "title": "BLDC Fans starting ₹3,299",
+    "subtitle": "Save up to 65% electricity with Crompton, V-Guard & Havells BLDC fans with remote.",
+    "cta": "Shop Fans",
+    "href": "/category/fans",
+    "image": "https://images.unsplash.com/photo-1576503963299-fcd31822b523",
+    "theme": "orange"
+  },
+  {
+    "id": "b4",
+    "eyebrow": "For electricians & shops",
+    "title": "Wholesale rates on wires & switches",
+    "subtitle": "Authorised supply of Havells, V-Guard, Polycab & Anchor. Send your requirement today.",
+    "cta": "Dealer Enquiry",
+    "href": "/dealer",
+    "image": "https://images.unsplash.com/photo-1635335874521-7987db781153",
+    "theme": "navy"
+  }
+]

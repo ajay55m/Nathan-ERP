@@ -1,0 +1,1510 @@
+[
+  {
+    "id": "p001",
+    "slug": "lg-43-inch-4k-uhd-smart-led-tv-43ut8050",
+    "name": "LG 108 cm (43\") 4K Ultra HD Smart webOS LED TV 43UT8050",
+    "brand": "LG",
+    "category": "tvs",
+    "price": 32990,
+    "mrp": 49990,
+    "rating": 4.4,
+    "reviewCount": 1284,
+    "inStock": true,
+    "stock": 8,
+    "featured": true,
+    "tags": [
+      "Bestseller"
+    ],
+    "shortDescription": "Crisp 4K picture with α5 AI Processor Gen7, webOS with built-in OTT apps and Magic Remote support.",
+    "highlights": [
+      "4K UHD (3840 x 2160) display",
+      "α5 AI Processor 4K Gen7",
+      "webOS with Netflix, Prime Video, Hotstar",
+      "20W speakers with AI Sound"
+    ],
+    "specs": {
+      "Screen Size": "108 cm (43 inch)",
+      "Resolution": "4K Ultra HD (3840 x 2160)",
+      "Display Type": "LED",
+      "Refresh Rate": "60 Hz",
+      "Operating System": "webOS",
+      "Sound Output": "20 W",
+      "HDMI Ports": "3",
+      "USB Ports": "2"
+    },
+    "warranty": "1 year comprehensive manufacturer warranty + 1 year additional on panel",
+    "color": "#a50034",
+    "images": [
+      "https://images.unsplash.com/photo-1730909352933-614f1673ac21",
+      "https://images.unsplash.com/photo-1619233543829-665423afedc3",
+      "https://images.unsplash.com/photo-1641440615796-5302077ce9fe"
+    ]
+  },
+  {
+    "id": "p002",
+    "slug": "samsung-55-inch-crystal-4k-vision-pro-smart-tv",
+    "name": "Samsung 138 cm (55\") Crystal 4K Vision Pro Smart LED TV UA55DUE77",
+    "brand": "Samsung",
+    "category": "tvs",
+    "price": 47990,
+    "mrp": 70900,
+    "rating": 4.3,
+    "reviewCount": 862,
+    "inStock": true,
+    "stock": 5,
+    "featured": true,
+    "tags": [
+      "Top Deal"
+    ],
+    "shortDescription": "Big-screen 4K with Crystal Processor, HDR10+ and Tizen OS with Samsung TV Plus free channels.",
+    "highlights": [
+      "Crystal Processor 4K",
+      "HDR10+ support",
+      "Tizen OS with SmartThings",
+      "Q-Symphony & Object Tracking Sound Lite"
+    ],
+    "specs": {
+      "Screen Size": "138 cm (55 inch)",
+      "Resolution": "4K Ultra HD (3840 x 2160)",
+      "Display Type": "LED",
+      "Refresh Rate": "50 Hz",
+      "Operating System": "Tizen",
+      "Sound Output": "20 W",
+      "HDMI Ports": "3",
+      "USB Ports": "1"
+    },
+    "warranty": "1 year manufacturer warranty + 1 year additional on panel",
+    "color": "#1428a0",
+    "images": [
+      "https://images.unsplash.com/photo-1619233543829-665423afedc3",
+      "https://images.unsplash.com/photo-1730909352933-614f1673ac21",
+      "https://images.unsplash.com/photo-1641440615796-5302077ce9fe"
+    ]
+  },
+  {
+    "id": "p003",
+    "slug": "samsung-32-inch-hd-ready-smart-led-tv",
+    "name": "Samsung 80 cm (32\") HD Ready Smart LED TV UA32T4380",
+    "brand": "Samsung",
+    "category": "tvs",
+    "price": 13990,
+    "mrp": 22900,
+    "rating": 4.2,
+    "reviewCount": 3410,
+    "inStock": true,
+    "stock": 14,
+    "featured": false,
+    "tags": [],
+    "shortDescription": "Compact smart TV ideal for bedrooms and small halls, with screen mirroring and personal computer mode.",
+    "highlights": [
+      "HD Ready (1366 x 768)",
+      "PurColor & HDR",
+      "Screen mirroring",
+      "20W Dolby Digital Plus audio"
+    ],
+    "specs": {
+      "Screen Size": "80 cm (32 inch)",
+      "Resolution": "HD Ready (1366 x 768)",
+      "Display Type": "LED",
+      "Refresh Rate": "50 Hz",
+      "Operating System": "Tizen",
+      "Sound Output": "20 W",
+      "HDMI Ports": "2",
+      "USB Ports": "1"
+    },
+    "warranty": "1 year manufacturer warranty",
+    "color": "#1428a0",
+    "images": [
+      "https://images.unsplash.com/photo-1730909352933-614f1673ac21",
+      "https://images.unsplash.com/photo-1641440615796-5302077ce9fe",
+      "https://images.unsplash.com/photo-1619233543829-665423afedc3"
+    ]
+  },
+  {
+    "id": "p004",
+    "slug": "lg-55-inch-nanocell-4k-smart-tv-55nano80",
+    "name": "LG 139 cm (55\") NanoCell 4K Smart TV 55NANO80T",
+    "brand": "LG",
+    "category": "tvs",
+    "price": 54990,
+    "mrp": 89990,
+    "rating": 4.5,
+    "reviewCount": 418,
+    "inStock": false,
+    "stock": 0,
+    "featured": false,
+    "tags": [
+      "Premium"
+    ],
+    "shortDescription": "Pure colours with NanoCell technology, α7 AI Processor and Filmmaker Mode for a cinema feel at home.",
+    "highlights": [
+      "NanoCell pure colour",
+      "α7 AI Processor 4K Gen7",
+      "HDR10 & HLG",
+      "ThinQ AI with Alexa built-in"
+    ],
+    "specs": {
+      "Screen Size": "139 cm (55 inch)",
+      "Resolution": "4K Ultra HD (3840 x 2160)",
+      "Display Type": "NanoCell LED",
+      "Refresh Rate": "60 Hz",
+      "Operating System": "webOS",
+      "Sound Output": "20 W",
+      "HDMI Ports": "3",
+      "USB Ports": "2"
+    },
+    "warranty": "1 year comprehensive manufacturer warranty",
+    "color": "#a50034",
+    "images": [
+      "https://images.unsplash.com/photo-1619233543829-665423afedc3",
+      "https://images.unsplash.com/photo-1641440615796-5302077ce9fe",
+      "https://images.unsplash.com/photo-1730909352933-614f1673ac21"
+    ]
+  },
+  {
+    "id": "p005",
+    "slug": "lg-1-5-ton-5-star-ai-dual-inverter-split-ac",
+    "name": "LG 1.5 Ton 5 Star AI DUAL Inverter Split AC (Copper, 6-in-1 Convertible)",
+    "brand": "LG",
+    "category": "air-conditioners",
+    "price": 46490,
+    "mrp": 83990,
+    "rating": 4.5,
+    "reviewCount": 2156,
+    "inStock": true,
+    "stock": 6,
+    "featured": true,
+    "tags": [
+      "Bestseller",
+      "Free Installation"
+    ],
+    "shortDescription": "Saves power with AI Dual Inverter compressor, cools even at 55°C and adjusts capacity with 6-in-1 convertible modes.",
+    "highlights": [
+      "5 Star BEE rating",
+      "100% copper condenser with Ocean Black protection",
+      "6-in-1 convertible cooling",
+      "HD filter with anti-virus protection"
+    ],
+    "specs": {
+      "Capacity": "1.5 Ton",
+      "Energy Rating": "5 Star (BEE 2026)",
+      "Compressor": "AI Dual Inverter",
+      "Condenser": "100% Copper",
+      "Annual Energy Use": "742 kWh",
+      "Refrigerant": "R32",
+      "Noise Level": "31 dB",
+      "Cooling Capacity": "5000 W"
+    },
+    "warranty": "1 year comprehensive, 5 years on PCB, 10 years on compressor",
+    "color": "#a50034",
+    "images": [
+      "https://images.unsplash.com/photo-1575806980027-9e8310a6e4ab",
+      "https://images.unsplash.com/photo-1568634697393-0165d25e7acb",
+      "https://images.unsplash.com/photo-1641440615796-5302077ce9fe"
+    ]
+  },
+  {
+    "id": "p006",
+    "slug": "samsung-1-5-ton-3-star-bespoke-ai-inverter-split-ac",
+    "name": "Samsung 1.5 Ton 3 Star Bespoke AI Inverter Split AC (5-in-1 Convertible, WiFi)",
+    "brand": "Samsung",
+    "category": "air-conditioners",
+    "price": 39990,
+    "mrp": 64990,
+    "rating": 4.3,
+    "reviewCount": 987,
+    "inStock": true,
+    "stock": 4,
+    "featured": true,
+    "tags": [
+      "Smart"
+    ],
+    "shortDescription": "WiFi-enabled AC you can control from SmartThings app, with AI Fast & Comfort cooling and copper condenser.",
+    "highlights": [
+      "Bespoke AI energy mode",
+      "WiFi + SmartThings app control",
+      "5-step convertible",
+      "Durafin Ultra anti-corrosion"
+    ],
+    "specs": {
+      "Capacity": "1.5 Ton",
+      "Energy Rating": "3 Star (BEE 2026)",
+      "Compressor": "Digital Inverter",
+      "Condenser": "100% Copper",
+      "Annual Energy Use": "1011 kWh",
+      "Refrigerant": "R32",
+      "Noise Level": "35 dB",
+      "Cooling Capacity": "5000 W"
+    },
+    "warranty": "1 year comprehensive, 10 years on digital inverter compressor",
+    "color": "#1428a0",
+    "images": [
+      "https://images.unsplash.com/photo-1568634697393-0165d25e7acb",
+      "https://images.unsplash.com/photo-1575806980027-9e8310a6e4ab",
+      "https://images.unsplash.com/photo-1641440615796-5302077ce9fe"
+    ]
+  },
+  {
+    "id": "p007",
+    "slug": "whirlpool-1-5-ton-3-star-magicool-inverter-split-ac",
+    "name": "Whirlpool 1.5 Ton 3 Star Magicool Inverter Split AC (Copper, 4-in-1 Convertible)",
+    "brand": "Whirlpool",
+    "category": "air-conditioners",
+    "price": 33490,
+    "mrp": 58000,
+    "rating": 4.1,
+    "reviewCount": 640,
+    "inStock": true,
+    "stock": 7,
+    "featured": false,
+    "tags": [
+      "Value Pick"
+    ],
+    "shortDescription": "Value-for-money inverter AC with 6th Sense technology and fast cooling even in peak summer.",
+    "highlights": [
+      "4-in-1 convertible modes",
+      "6th Sense IntelliSense inverter",
+      "Copper condenser",
+      "HD air filter"
+    ],
+    "specs": {
+      "Capacity": "1.5 Ton",
+      "Energy Rating": "3 Star (BEE 2026)",
+      "Compressor": "Inverter",
+      "Condenser": "100% Copper",
+      "Annual Energy Use": "1045 kWh",
+      "Refrigerant": "R32",
+      "Noise Level": "38 dB",
+      "Cooling Capacity": "5100 W"
+    },
+    "warranty": "1 year comprehensive, 10 years on compressor",
+    "color": "#e3a400",
+    "images": [
+      "https://images.unsplash.com/photo-1575806980027-9e8310a6e4ab",
+      "https://images.unsplash.com/photo-1641440615796-5302077ce9fe",
+      "https://images.unsplash.com/photo-1568634697393-0165d25e7acb"
+    ]
+  },
+  {
+    "id": "p008",
+    "slug": "lg-1-ton-3-star-dual-inverter-split-ac",
+    "name": "LG 1 Ton 3 Star DUAL Inverter Split AC (Copper, 4-in-1 Convertible)",
+    "brand": "LG",
+    "category": "air-conditioners",
+    "price": 32990,
+    "mrp": 58990,
+    "rating": 4.3,
+    "reviewCount": 712,
+    "inStock": true,
+    "stock": 3,
+    "featured": false,
+    "tags": [],
+    "shortDescription": "Right-sized for bedrooms up to 110 sq ft, with Dual Inverter savings and low-noise operation.",
+    "highlights": [
+      "Ideal for rooms up to 110 sq ft",
+      "Dual Inverter compressor",
+      "Low gas detection",
+      "Himalaya Cool mode"
+    ],
+    "specs": {
+      "Capacity": "1 Ton",
+      "Energy Rating": "3 Star (BEE 2026)",
+      "Compressor": "Dual Inverter",
+      "Condenser": "100% Copper",
+      "Annual Energy Use": "796 kWh",
+      "Refrigerant": "R32",
+      "Noise Level": "31 dB",
+      "Cooling Capacity": "3500 W"
+    },
+    "warranty": "1 year comprehensive, 10 years on compressor",
+    "color": "#a50034",
+    "images": [
+      "https://images.unsplash.com/photo-1568634697393-0165d25e7acb",
+      "https://images.unsplash.com/photo-1641440615796-5302077ce9fe",
+      "https://images.unsplash.com/photo-1575806980027-9e8310a6e4ab"
+    ]
+  },
+  {
+    "id": "p009",
+    "slug": "lg-242-l-3-star-frost-free-double-door-refrigerator",
+    "name": "LG 242 L 3 Star Smart Inverter Frost-Free Double Door Refrigerator GL-I292RPZX",
+    "brand": "LG",
+    "category": "refrigerators",
+    "price": 26490,
+    "mrp": 34999,
+    "rating": 4.4,
+    "reviewCount": 1876,
+    "inStock": true,
+    "stock": 5,
+    "featured": true,
+    "tags": [
+      "Bestseller"
+    ],
+    "shortDescription": "Spacious double door fridge with Smart Inverter compressor, Moist 'N' Fresh crisper and Smart Diagnosis.",
+    "highlights": [
+      "Smart Inverter compressor",
+      "Door Cooling+ for even cooling",
+      "Multi Air Flow",
+      "Stabilizer-free operation"
+    ],
+    "specs": {
+      "Capacity": "242 L",
+      "Energy Rating": "3 Star",
+      "Type": "Frost Free Double Door",
+      "Compressor": "Smart Inverter",
+      "Freezer Capacity": "67 L",
+      "Shelf Type": "Toughened glass",
+      "Colour": "Shiny Steel",
+      "Annual Energy Use": "243 kWh"
+    },
+    "warranty": "1 year comprehensive, 10 years on compressor",
+    "color": "#a50034",
+    "images": [
+      "https://images.unsplash.com/photo-1646592491767-eed3c7a85eb8",
+      "https://images.unsplash.com/photo-1710947949965-8150d227d337",
+      "https://images.unsplash.com/photo-1770063817031-f3b98dff347f"
+    ]
+  },
+  {
+    "id": "p010",
+    "slug": "samsung-653-l-side-by-side-convertible-refrigerator",
+    "name": "Samsung 653 L Frost Free Side by Side Convertible Refrigerator RS76CG8003S9",
+    "brand": "Samsung",
+    "category": "refrigerators",
+    "price": 74990,
+    "mrp": 115990,
+    "rating": 4.6,
+    "reviewCount": 341,
+    "inStock": true,
+    "stock": 2,
+    "featured": true,
+    "tags": [
+      "Premium",
+      "Free Installation"
+    ],
+    "shortDescription": "Huge 653 L capacity with 5-in-1 convertible modes, SpaceMax technology and WiFi with SmartThings.",
+    "highlights": [
+      "5-in-1 convertible freezer",
+      "Digital Inverter compressor",
+      "SpaceMax thin-wall technology",
+      "WiFi enabled (SmartThings)"
+    ],
+    "specs": {
+      "Capacity": "653 L",
+      "Energy Rating": "Not rated (side-by-side)",
+      "Type": "Side by Side",
+      "Compressor": "Digital Inverter",
+      "Freezer Capacity": "246 L",
+      "Shelf Type": "Toughened glass",
+      "Colour": "Refined Inox",
+      "Annual Energy Use": "410 kWh"
+    },
+    "warranty": "1 year comprehensive, 20 years on digital inverter compressor",
+    "color": "#1428a0",
+    "images": [
+      "https://images.unsplash.com/photo-1544928879-7342a2f3ce42",
+      "https://images.unsplash.com/photo-1710947949965-8150d227d337",
+      "https://images.unsplash.com/photo-1646592491767-eed3c7a85eb8"
+    ]
+  },
+  {
+    "id": "p011",
+    "slug": "whirlpool-192-l-4-star-direct-cool-single-door-refrigerator",
+    "name": "Whirlpool 192 L 4 Star Direct Cool Single Door Refrigerator 215 IMPRO PLUS",
+    "brand": "Whirlpool",
+    "category": "refrigerators",
+    "price": 15490,
+    "mrp": 19250,
+    "rating": 4.2,
+    "reviewCount": 2988,
+    "inStock": true,
+    "stock": 10,
+    "featured": false,
+    "tags": [
+      "Value Pick"
+    ],
+    "shortDescription": "Reliable single door fridge with insulated capillary technology that keeps ice for up to 9 hours during power cuts.",
+    "highlights": [
+      "Ice retention up to 9 hours",
+      "Honeycomb moisture lock crisper",
+      "Stabilizer-free operation",
+      "Base drawer for vegetables"
+    ],
+    "specs": {
+      "Capacity": "192 L",
+      "Energy Rating": "4 Star",
+      "Type": "Direct Cool Single Door",
+      "Compressor": "Inverter",
+      "Freezer Capacity": "18 L",
+      "Shelf Type": "Toughened glass",
+      "Colour": "Wine Mulia",
+      "Annual Energy Use": "153 kWh"
+    },
+    "warranty": "1 year comprehensive, 10 years on compressor",
+    "color": "#e3a400",
+    "images": [
+      "https://images.unsplash.com/photo-1770063817031-f3b98dff347f",
+      "https://images.unsplash.com/photo-1710947949965-8150d227d337",
+      "https://images.unsplash.com/photo-1646592491767-eed3c7a85eb8"
+    ]
+  },
+  {
+    "id": "p012",
+    "slug": "samsung-183-l-4-star-digital-inverter-single-door-refrigerator",
+    "name": "Samsung 183 L 4 Star Digital Inverter Direct Cool Single Door Refrigerator",
+    "brand": "Samsung",
+    "category": "refrigerators",
+    "price": 16990,
+    "mrp": 22999,
+    "rating": 4.3,
+    "reviewCount": 2210,
+    "inStock": true,
+    "stock": 9,
+    "featured": false,
+    "tags": [],
+    "shortDescription": "Runs on home inverter during power cuts, with Digital Inverter compressor and stylish floral finish.",
+    "highlights": [
+      "Runs on home inverter",
+      "Digital Inverter compressor",
+      "Base stand drawer",
+      "Toughened glass shelves"
+    ],
+    "specs": {
+      "Capacity": "183 L",
+      "Energy Rating": "4 Star",
+      "Type": "Direct Cool Single Door",
+      "Compressor": "Digital Inverter",
+      "Freezer Capacity": "17 L",
+      "Shelf Type": "Toughened glass",
+      "Colour": "Camellia Blue",
+      "Annual Energy Use": "148 kWh"
+    },
+    "warranty": "1 year comprehensive, 20 years on compressor",
+    "color": "#1428a0",
+    "images": [
+      "https://images.unsplash.com/photo-1710947949965-8150d227d337",
+      "https://images.unsplash.com/photo-1646592491767-eed3c7a85eb8",
+      "https://images.unsplash.com/photo-1770063817031-f3b98dff347f"
+    ]
+  },
+  {
+    "id": "p013",
+    "slug": "whirlpool-265-l-3-star-intellifresh-triple-door-refrigerator",
+    "name": "Whirlpool 265 L 3 Star Frost Free Triple Door Refrigerator FP 283D",
+    "brand": "Whirlpool",
+    "category": "refrigerators",
+    "price": 29990,
+    "mrp": 38500,
+    "rating": 4.1,
+    "reviewCount": 523,
+    "inStock": true,
+    "stock": 3,
+    "featured": false,
+    "tags": [],
+    "shortDescription": "Triple door design with a separate vegetable compartment that keeps produce fresh up to 12 days.",
+    "highlights": [
+      "Dedicated vegetable compartment",
+      "Fresh up to 12 days",
+      "Microblock anti-bacterial",
+      "Adaptive Intelligence technology"
+    ],
+    "specs": {
+      "Capacity": "265 L",
+      "Energy Rating": "3 Star",
+      "Type": "Frost Free Triple Door",
+      "Compressor": "Reciprocating",
+      "Freezer Capacity": "67 L",
+      "Shelf Type": "Toughened glass",
+      "Colour": "Alpha Steel",
+      "Annual Energy Use": "295 kWh"
+    },
+    "warranty": "1 year comprehensive, 10 years on compressor",
+    "color": "#e3a400",
+    "images": [
+      "https://images.unsplash.com/photo-1646592491767-eed3c7a85eb8",
+      "https://images.unsplash.com/photo-1544928879-7342a2f3ce42",
+      "https://images.unsplash.com/photo-1710947949965-8150d227d337"
+    ]
+  },
+  {
+    "id": "p014",
+    "slug": "lg-7-kg-5-star-fully-automatic-front-load-washing-machine",
+    "name": "LG 7 kg 5 Star Inverter Direct Drive Fully-Automatic Front Load Washing Machine FHM1207",
+    "brand": "LG",
+    "category": "washing-machines",
+    "price": 29990,
+    "mrp": 41990,
+    "rating": 4.5,
+    "reviewCount": 1543,
+    "inStock": true,
+    "stock": 4,
+    "featured": true,
+    "tags": [
+      "Bestseller",
+      "Free Demo"
+    ],
+    "shortDescription": "Gentle on clothes with 6 Motion Direct Drive, in-built heater and Steam wash that removes 99.9% allergens.",
+    "highlights": [
+      "6 Motion Direct Drive",
+      "Steam for hygiene",
+      "In-built heater",
+      "Smart Diagnosis"
+    ],
+    "specs": {
+      "Capacity": "7 kg",
+      "Energy Rating": "5 Star",
+      "Type": "Fully Automatic Front Load",
+      "Max Spin Speed": "1200 RPM",
+      "Wash Programs": "10",
+      "Motor": "Inverter Direct Drive",
+      "In-built Heater": "Yes",
+      "Colour": "White"
+    },
+    "warranty": "2 years comprehensive, 10 years on motor",
+    "color": "#a50034",
+    "images": [
+      "https://images.unsplash.com/photo-1604335399105-a0c585fd81a1",
+      "https://images.unsplash.com/photo-1604335398980-ededcadcc37d",
+      "https://images.unsplash.com/photo-1752805869096-9b149e6effa1"
+    ]
+  },
+  {
+    "id": "p015",
+    "slug": "samsung-8-kg-5-star-ecobubble-front-load-washing-machine",
+    "name": "Samsung 8 kg 5 Star Ecobubble AI Front Load Washing Machine WW80T504",
+    "brand": "Samsung",
+    "category": "washing-machines",
+    "price": 36990,
+    "mrp": 52000,
+    "rating": 4.4,
+    "reviewCount": 778,
+    "inStock": true,
+    "stock": 3,
+    "featured": false,
+    "tags": [
+      "Smart"
+    ],
+    "shortDescription": "Ecobubble technology cleans deep even in cold water, with AI Control and Hygiene Steam.",
+    "highlights": [
+      "Ecobubble technology",
+      "AI Control with WiFi",
+      "Hygiene Steam",
+      "Digital Inverter motor"
+    ],
+    "specs": {
+      "Capacity": "8 kg",
+      "Energy Rating": "5 Star",
+      "Type": "Fully Automatic Front Load",
+      "Max Spin Speed": "1400 RPM",
+      "Wash Programs": "14",
+      "Motor": "Digital Inverter",
+      "In-built Heater": "Yes",
+      "Colour": "Inox"
+    },
+    "warranty": "3 years comprehensive, 20 years on motor",
+    "color": "#1428a0",
+    "images": [
+      "https://images.unsplash.com/photo-1604335398980-ededcadcc37d",
+      "https://images.unsplash.com/photo-1604335399105-a0c585fd81a1",
+      "https://images.unsplash.com/photo-1604335398549-1b80aadd00a8"
+    ]
+  },
+  {
+    "id": "p016",
+    "slug": "whirlpool-7-5-kg-semi-automatic-top-load-washing-machine",
+    "name": "Whirlpool 7.5 kg 5 Star Semi-Automatic Top Load Washing Machine Ace Supreme",
+    "brand": "Whirlpool",
+    "category": "washing-machines",
+    "price": 10990,
+    "mrp": 15600,
+    "rating": 4.2,
+    "reviewCount": 4102,
+    "inStock": true,
+    "stock": 12,
+    "featured": false,
+    "tags": [
+      "Value Pick"
+    ],
+    "shortDescription": "Built-in scrubber for collars and cuffs, Ace Wash station and 3 wash programs for daily laundry.",
+    "highlights": [
+      "Built-in scrubber",
+      "Supersoak technology",
+      "Rust-free plastic body",
+      "Lint filter"
+    ],
+    "specs": {
+      "Capacity": "7.5 kg",
+      "Energy Rating": "5 Star",
+      "Type": "Semi Automatic Top Load",
+      "Max Spin Speed": "1400 RPM",
+      "Wash Programs": "3",
+      "Motor": "Standard",
+      "In-built Heater": "No",
+      "Colour": "Grey"
+    },
+    "warranty": "2 years comprehensive, 5 years on motor",
+    "color": "#e3a400",
+    "images": [
+      "https://images.unsplash.com/photo-1752805869096-9b149e6effa1",
+      "https://images.unsplash.com/photo-1621578216288-7ba7b7a5ff04",
+      "https://images.unsplash.com/photo-1604335399105-a0c585fd81a1"
+    ]
+  },
+  {
+    "id": "p017",
+    "slug": "lg-8-kg-5-star-smart-inverter-top-load-washing-machine",
+    "name": "LG 8 kg 5 Star Smart Inverter Fully-Automatic Top Load Washing Machine T80SKSF1Z",
+    "brand": "LG",
+    "category": "washing-machines",
+    "price": 20990,
+    "mrp": 28990,
+    "rating": 4.3,
+    "reviewCount": 1104,
+    "inStock": true,
+    "stock": 6,
+    "featured": false,
+    "tags": [],
+    "shortDescription": "Smart Inverter motor with TurboDrum and Smart Motion for powerful yet gentle cleaning.",
+    "highlights": [
+      "TurboDrum",
+      "Smart Motion",
+      "Stainless steel drum",
+      "Auto tub clean"
+    ],
+    "specs": {
+      "Capacity": "8 kg",
+      "Energy Rating": "5 Star",
+      "Type": "Fully Automatic Top Load",
+      "Max Spin Speed": "700 RPM",
+      "Wash Programs": "8",
+      "Motor": "Smart Inverter",
+      "In-built Heater": "No",
+      "Colour": "Middle Free Silver"
+    },
+    "warranty": "2 years comprehensive, 10 years on motor",
+    "color": "#a50034",
+    "images": [
+      "https://images.unsplash.com/photo-1604335398549-1b80aadd00a8",
+      "https://images.unsplash.com/photo-1604335399105-a0c585fd81a1",
+      "https://images.unsplash.com/photo-1621578216288-7ba7b7a5ff04"
+    ]
+  },
+  {
+    "id": "p018",
+    "slug": "crompton-energion-hs-1200mm-bldc-ceiling-fan",
+    "name": "Crompton Energion HS 1200 mm BLDC Ceiling Fan with Remote (5 Star)",
+    "brand": "Crompton",
+    "category": "fans",
+    "price": 3299,
+    "mrp": 5600,
+    "rating": 4.3,
+    "reviewCount": 5240,
+    "inStock": true,
+    "stock": 40,
+    "featured": true,
+    "tags": [
+      "Bestseller",
+      "Energy Saver"
+    ],
+    "shortDescription": "Saves up to 50% electricity with BLDC motor, runs 3x longer on inverter and comes with a smart remote.",
+    "highlights": [
+      "Only 35 W power consumption",
+      "5 Star BEE rated",
+      "Remote with timer & boost mode",
+      "Runs 3x longer on inverter"
+    ],
+    "specs": {
+      "Sweep Size": "1200 mm",
+      "Motor": "BLDC",
+      "Power Consumption": "35 W",
+      "Speed": "370 RPM",
+      "Air Delivery": "230 CMM",
+      "Blades": "3",
+      "Remote": "Yes",
+      "Energy Rating": "5 Star"
+    },
+    "warranty": "2 years manufacturer warranty",
+    "color": "#1d4f91",
+    "images": [
+      "https://images.unsplash.com/photo-1576503963299-fcd31822b523",
+      "https://images.unsplash.com/photo-1581153691064-8d0ec09725b9",
+      "https://images.unsplash.com/photo-1611187400381-967bbaa39c49"
+    ]
+  },
+  {
+    "id": "p019",
+    "slug": "havells-stealth-air-1200mm-ceiling-fan",
+    "name": "Havells Stealth Air 1200 mm Premium Silent Ceiling Fan",
+    "brand": "Havells",
+    "category": "fans",
+    "price": 6499,
+    "mrp": 9890,
+    "rating": 4.5,
+    "reviewCount": 1398,
+    "inStock": true,
+    "stock": 15,
+    "featured": true,
+    "tags": [
+      "Premium"
+    ],
+    "shortDescription": "Near-silent premium fan with aerodynamically designed blades and a sleek, modern underlight-ready body.",
+    "highlights": [
+      "Ultra-silent operation",
+      "Aerodynamic blade design",
+      "Double ball bearing",
+      "Dust-resistant finish"
+    ],
+    "specs": {
+      "Sweep Size": "1200 mm",
+      "Motor": "Induction",
+      "Power Consumption": "56 W",
+      "Speed": "340 RPM",
+      "Air Delivery": "210 CMM",
+      "Blades": "3",
+      "Remote": "No",
+      "Energy Rating": "3 Star"
+    },
+    "warranty": "2 years manufacturer warranty",
+    "color": "#e2001a",
+    "images": [
+      "https://images.unsplash.com/photo-1581153691064-8d0ec09725b9",
+      "https://images.unsplash.com/photo-1576503963299-fcd31822b523",
+      "https://images.unsplash.com/photo-1646840299746-0be3a2604eb0"
+    ]
+  },
+  {
+    "id": "p020",
+    "slug": "bajaj-frore-1200mm-ceiling-fan",
+    "name": "Bajaj Frore 1200 mm Ceiling Fan (Brown)",
+    "brand": "Bajaj",
+    "category": "fans",
+    "price": 1699,
+    "mrp": 2795,
+    "rating": 4.1,
+    "reviewCount": 9821,
+    "inStock": true,
+    "stock": 60,
+    "featured": false,
+    "tags": [
+      "Value Pick"
+    ],
+    "shortDescription": "India's popular everyday ceiling fan with high air delivery and a 100% copper motor.",
+    "highlights": [
+      "High-speed 390 RPM",
+      "100% copper winding",
+      "Powder-coated finish",
+      "Easy installation"
+    ],
+    "specs": {
+      "Sweep Size": "1200 mm",
+      "Motor": "Induction (copper)",
+      "Power Consumption": "70 W",
+      "Speed": "390 RPM",
+      "Air Delivery": "220 CMM",
+      "Blades": "3",
+      "Remote": "No",
+      "Energy Rating": "1 Star"
+    },
+    "warranty": "2 years manufacturer warranty",
+    "color": "#005baa",
+    "images": [
+      "https://images.unsplash.com/photo-1609519479841-5fd3b2884e17",
+      "https://images.unsplash.com/photo-1555470100-1728256970aa",
+      "https://images.unsplash.com/photo-1611187400381-967bbaa39c49"
+    ]
+  },
+  {
+    "id": "p021",
+    "slug": "v-guard-insight-g-bldc-ceiling-fan-with-remote",
+    "name": "V-Guard Insight-G 1200 mm BLDC Ceiling Fan with Remote",
+    "brand": "V-Guard",
+    "category": "fans",
+    "price": 3999,
+    "mrp": 6700,
+    "rating": 4.4,
+    "reviewCount": 1876,
+    "inStock": true,
+    "stock": 25,
+    "featured": false,
+    "tags": [
+      "Energy Saver"
+    ],
+    "shortDescription": "Glossy BLDC fan with 5-speed remote, sleep mode and up to 65% energy savings.",
+    "highlights": [
+      "Up to 65% power saving",
+      "5-speed IR remote",
+      "Sleep & timer mode",
+      "Glossy designer finish"
+    ],
+    "specs": {
+      "Sweep Size": "1200 mm",
+      "Motor": "BLDC",
+      "Power Consumption": "28 W",
+      "Speed": "350 RPM",
+      "Air Delivery": "215 CMM",
+      "Blades": "3",
+      "Remote": "Yes",
+      "Energy Rating": "5 Star"
+    },
+    "warranty": "3 years manufacturer warranty",
+    "color": "#0057a8",
+    "images": [
+      "https://images.unsplash.com/photo-1646840299746-0be3a2604eb0",
+      "https://images.unsplash.com/photo-1576503963299-fcd31822b523",
+      "https://images.unsplash.com/photo-1581153691064-8d0ec09725b9"
+    ]
+  },
+  {
+    "id": "p022",
+    "slug": "crompton-high-flo-wave-pedestal-fan",
+    "name": "Crompton High Flo Wave 400 mm Pedestal Fan",
+    "brand": "Crompton",
+    "category": "fans",
+    "price": 2799,
+    "mrp": 4350,
+    "rating": 4,
+    "reviewCount": 2311,
+    "inStock": false,
+    "stock": 0,
+    "featured": false,
+    "tags": [],
+    "shortDescription": "Height-adjustable pedestal fan with wide oscillation and high air thrust for halls and shops.",
+    "highlights": [
+      "Wide angle oscillation",
+      "Adjustable height",
+      "Thermal overload protection",
+      "3-speed control"
+    ],
+    "specs": {
+      "Sweep Size": "400 mm",
+      "Motor": "Induction",
+      "Power Consumption": "55 W",
+      "Speed": "1350 RPM",
+      "Air Delivery": "70 CMM",
+      "Blades": "3",
+      "Remote": "No",
+      "Energy Rating": "Not rated"
+    },
+    "warranty": "2 years manufacturer warranty",
+    "color": "#1d4f91",
+    "images": [
+      "https://images.unsplash.com/photo-1620348578890-740dd10e1fe5",
+      "https://images.unsplash.com/photo-1611187400381-967bbaa39c49",
+      "https://images.unsplash.com/photo-1576503963299-fcd31822b523"
+    ]
+  },
+  {
+    "id": "p023",
+    "slug": "bajaj-rex-500w-mixer-grinder-3-jars",
+    "name": "Bajaj Rex 500 W Mixer Grinder with 3 Stainless Steel Jars",
+    "brand": "Bajaj",
+    "category": "kitchen-appliances",
+    "price": 2299,
+    "mrp": 3610,
+    "rating": 4.2,
+    "reviewCount": 15320,
+    "inStock": true,
+    "stock": 30,
+    "featured": true,
+    "tags": [
+      "Bestseller"
+    ],
+    "shortDescription": "Everyday mixer grinder for chutneys, masalas and dosa batter with 3 durable jars.",
+    "highlights": [
+      "500 W motor",
+      "3 stainless steel jars",
+      "Overload protection",
+      "3-speed control with pulse"
+    ],
+    "specs": {
+      "Power": "500 W",
+      "Jars": "3 (1.2 L, 0.8 L, 0.3 L)",
+      "Speed Settings": "3 + Pulse",
+      "Motor Speed": "18000 RPM",
+      "Body": "ABS plastic",
+      "Blade": "Stainless steel"
+    },
+    "warranty": "2 years on product, 5 years on motor",
+    "color": "#005baa",
+    "images": [
+      "https://images.unsplash.com/photo-1654064754916-e3edeb09c042",
+      "https://images.unsplash.com/photo-1756906838783-af20777a584c",
+      "https://images.unsplash.com/photo-1643114786355-ff9e52736eab"
+    ]
+  },
+  {
+    "id": "p024",
+    "slug": "philips-hd9252-air-fryer-4-1-l",
+    "name": "Philips HD9252/90 Air Fryer 4.1 L with Rapid Air Technology",
+    "brand": "Philips",
+    "category": "kitchen-appliances",
+    "price": 6999,
+    "mrp": 9995,
+    "rating": 4.5,
+    "reviewCount": 6820,
+    "inStock": true,
+    "stock": 11,
+    "featured": true,
+    "tags": [
+      "Top Deal"
+    ],
+    "shortDescription": "Fry, bake, grill and roast with up to 90% less fat using Philips Rapid Air technology.",
+    "highlights": [
+      "Up to 90% less fat",
+      "4.1 L capacity, 0.8 kg",
+      "Touch screen with 7 presets",
+      "Dishwasher-safe parts"
+    ],
+    "specs": {
+      "Power": "1400 W",
+      "Capacity": "4.1 L",
+      "Temperature Range": "80 – 200 °C",
+      "Timer": "Up to 60 min",
+      "Presets": "7",
+      "Body": "Plastic"
+    },
+    "warranty": "2 years manufacturer warranty",
+    "color": "#0b5ed7",
+    "images": [
+      "https://images.unsplash.com/photo-1695089028114-ce28248f0ab9",
+      "https://images.unsplash.com/photo-1654064754916-e3edeb09c042",
+      "https://images.unsplash.com/photo-1756906838783-af20777a584c"
+    ]
+  },
+  {
+    "id": "p025",
+    "slug": "philips-hl7756-750w-mixer-grinder",
+    "name": "Philips HL7756/00 750 W Mixer Grinder with 3 Jars",
+    "brand": "Philips",
+    "category": "kitchen-appliances",
+    "price": 3499,
+    "mrp": 5795,
+    "rating": 4.3,
+    "reviewCount": 9120,
+    "inStock": true,
+    "stock": 18,
+    "featured": false,
+    "tags": [],
+    "shortDescription": "Turbo motor for fine grinding, with leak-proof jars and Advanced Air Ventilation for longer life.",
+    "highlights": [
+      "750 W Turbo motor",
+      "Leak-proof jars",
+      "Advanced air ventilation",
+      "Motor overload protector"
+    ],
+    "specs": {
+      "Power": "750 W",
+      "Jars": "3 (1.5 L, 1.0 L, 0.3 L)",
+      "Speed Settings": "3 + Pulse",
+      "Motor Speed": "20000 RPM",
+      "Body": "ABS plastic",
+      "Blade": "Stainless steel"
+    },
+    "warranty": "2 years on product, 5 years on motor",
+    "color": "#0b5ed7",
+    "images": [
+      "https://images.unsplash.com/photo-1654064754916-e3edeb09c042",
+      "https://images.unsplash.com/photo-1695089028114-ce28248f0ab9",
+      "https://images.unsplash.com/photo-1770063817031-f3b98dff347f"
+    ]
+  },
+  {
+    "id": "p026",
+    "slug": "havells-insta-cook-induction-cooktop-2000w",
+    "name": "Havells Insta Cook PT 2000 W Induction Cooktop",
+    "brand": "Havells",
+    "category": "kitchen-appliances",
+    "price": 2599,
+    "mrp": 4195,
+    "rating": 4.1,
+    "reviewCount": 3302,
+    "inStock": true,
+    "stock": 20,
+    "featured": false,
+    "tags": [],
+    "shortDescription": "Feather-touch induction with 8 Indian preset menus, auto shut-off and voltage protection.",
+    "highlights": [
+      "2000 W power",
+      "8 preset Indian menus",
+      "Feather-touch controls",
+      "Auto shut-off & overheat protection"
+    ],
+    "specs": {
+      "Power": "2000 W",
+      "Control": "Feather touch",
+      "Presets": "8",
+      "Timer": "Up to 3 hours",
+      "Top Plate": "Crystal glass",
+      "Body": "ABS plastic"
+    },
+    "warranty": "1 year manufacturer warranty",
+    "color": "#e2001a",
+    "images": [
+      "https://images.unsplash.com/photo-1770063817031-f3b98dff347f",
+      "https://images.unsplash.com/photo-1756906838783-af20777a584c",
+      "https://images.unsplash.com/photo-1654064754916-e3edeb09c042"
+    ]
+  },
+  {
+    "id": "p027",
+    "slug": "bajaj-majesty-1603-otg-16-litre",
+    "name": "Bajaj Majesty 1603 TSS 16 L Oven Toaster Grill (OTG)",
+    "brand": "Bajaj",
+    "category": "kitchen-appliances",
+    "price": 4799,
+    "mrp": 6250,
+    "rating": 4,
+    "reviewCount": 4120,
+    "inStock": true,
+    "stock": 9,
+    "featured": false,
+    "tags": [],
+    "shortDescription": "Compact 16 L OTG for baking cakes, grilling paneer tikka and toasting bread at home.",
+    "highlights": [
+      "16 L capacity",
+      "Stainless steel body",
+      "Timer with auto shut-off",
+      "Includes baking tray & grill rack"
+    ],
+    "specs": {
+      "Power": "1200 W",
+      "Capacity": "16 L",
+      "Temperature Range": "Up to 250 °C",
+      "Timer": "Up to 60 min",
+      "Heating Modes": "3",
+      "Body": "Stainless steel"
+    },
+    "warranty": "2 years manufacturer warranty",
+    "color": "#005baa",
+    "images": [
+      "https://images.unsplash.com/photo-1756906838783-af20777a584c",
+      "https://images.unsplash.com/photo-1770063817031-f3b98dff347f",
+      "https://images.unsplash.com/photo-1654064754916-e3edeb09c042"
+    ]
+  },
+  {
+    "id": "p028",
+    "slug": "v-guard-vkt-1-5l-electric-kettle",
+    "name": "V-Guard VKS15 1.5 L Stainless Steel Electric Kettle",
+    "brand": "V-Guard",
+    "category": "kitchen-appliances",
+    "price": 1099,
+    "mrp": 1800,
+    "rating": 4.2,
+    "reviewCount": 2870,
+    "inStock": true,
+    "stock": 35,
+    "featured": false,
+    "tags": [],
+    "shortDescription": "Boils water in minutes for tea, coffee and instant noodles with dry-boil protection.",
+    "highlights": [
+      "1.5 L capacity",
+      "1500 W fast boiling",
+      "Auto cut-off",
+      "360° cordless base"
+    ],
+    "specs": {
+      "Power": "1500 W",
+      "Capacity": "1.5 L",
+      "Body": "Stainless steel",
+      "Auto Shut-off": "Yes",
+      "Base": "360° swivel",
+      "Cord Length": "0.75 m"
+    },
+    "warranty": "2 years manufacturer warranty",
+    "color": "#0057a8",
+    "images": [
+      "https://images.unsplash.com/photo-1643114786355-ff9e52736eab",
+      "https://images.unsplash.com/photo-1641906509242-8620e2b13d38",
+      "https://images.unsplash.com/photo-1654064754916-e3edeb09c042"
+    ]
+  },
+  {
+    "id": "p029",
+    "slug": "philips-9w-b22-led-bulb-pack-of-4",
+    "name": "Philips Stellar Bright 9 W B22 LED Bulb (Cool Day Light, Pack of 4)",
+    "brand": "Philips",
+    "category": "lights",
+    "price": 399,
+    "mrp": 640,
+    "rating": 4.4,
+    "reviewCount": 22410,
+    "inStock": true,
+    "stock": 200,
+    "featured": true,
+    "tags": [
+      "Bestseller"
+    ],
+    "shortDescription": "Bright, eye-comfortable LED light that lasts up to 15 years with 85% energy savings.",
+    "highlights": [
+      "9 W = 60 W incandescent",
+      "Eye-comfort, flicker-free",
+      "Up to 15,000 hours life",
+      "B22 standard base"
+    ],
+    "specs": {
+      "Wattage": "9 W",
+      "Base": "B22",
+      "Colour Temperature": "6500 K (Cool Day Light)",
+      "Lumens": "900 lm",
+      "Life": "15,000 hours",
+      "Pack Size": "4"
+    },
+    "warranty": "1 year replacement warranty",
+    "color": "#0b5ed7",
+    "images": [
+      "https://images.unsplash.com/photo-1674659719067-8735479ba10c",
+      "https://images.unsplash.com/photo-1505405087174-c4c99459718b",
+      "https://images.unsplash.com/photo-1481127303226-3f47f8af862d"
+    ]
+  },
+  {
+    "id": "p030",
+    "slug": "havells-20w-led-batten-4ft-pack-of-2",
+    "name": "Havells Pearl Neo 20 W 4 ft LED Batten (Cool White, Pack of 2)",
+    "brand": "Havells",
+    "category": "lights",
+    "price": 649,
+    "mrp": 1080,
+    "rating": 4.3,
+    "reviewCount": 3240,
+    "inStock": true,
+    "stock": 80,
+    "featured": false,
+    "tags": [],
+    "shortDescription": "Slim, uniform tube light replacement for homes, shops and offices with surge protection.",
+    "highlights": [
+      "20 W, 2000 lumens",
+      "4 kV surge protection",
+      "Slim aluminium body",
+      "Uniform glare-free light"
+    ],
+    "specs": {
+      "Wattage": "20 W",
+      "Length": "4 ft",
+      "Colour Temperature": "6500 K (Cool White)",
+      "Lumens": "2000 lm",
+      "Life": "25,000 hours",
+      "Pack Size": "2"
+    },
+    "warranty": "2 years replacement warranty",
+    "color": "#e2001a",
+    "images": [
+      "https://images.unsplash.com/photo-1505405087174-c4c99459718b",
+      "https://images.unsplash.com/photo-1674659719067-8735479ba10c",
+      "https://images.unsplash.com/photo-1560746061-ff2723e4a985"
+    ]
+  },
+  {
+    "id": "p031",
+    "slug": "crompton-15w-round-led-panel-ceiling-light",
+    "name": "Crompton Star Slim 15 W Round LED Surface Panel Light",
+    "brand": "Crompton",
+    "category": "lights",
+    "price": 699,
+    "mrp": 1250,
+    "rating": 4.2,
+    "reviewCount": 1480,
+    "inStock": true,
+    "stock": 45,
+    "featured": false,
+    "tags": [],
+    "shortDescription": "Elegant surface-mounted round panel for false ceilings and bedrooms, no cut-out needed.",
+    "highlights": [
+      "Surface mount, no false ceiling cut",
+      "15 W, high lumen output",
+      "Uniform diffused light",
+      "Slim 25 mm profile"
+    ],
+    "specs": {
+      "Wattage": "15 W",
+      "Shape": "Round",
+      "Colour Temperature": "6500 K (Cool White)",
+      "Lumens": "1350 lm",
+      "Life": "25,000 hours",
+      "Pack Size": "1"
+    },
+    "warranty": "2 years replacement warranty",
+    "color": "#1d4f91",
+    "images": [
+      "https://images.unsplash.com/photo-1481127303226-3f47f8af862d",
+      "https://images.unsplash.com/photo-1674659719067-8735479ba10c",
+      "https://images.unsplash.com/photo-1505405087174-c4c99459718b"
+    ]
+  },
+  {
+    "id": "p032",
+    "slug": "philips-smart-wifi-led-bulb-12w",
+    "name": "Philips Smart Wi-Fi 12 W B22 LED Bulb (16 Million Colours)",
+    "brand": "Philips",
+    "category": "lights",
+    "price": 699,
+    "mrp": 1299,
+    "rating": 4.1,
+    "reviewCount": 5120,
+    "inStock": true,
+    "stock": 30,
+    "featured": false,
+    "tags": [
+      "Smart"
+    ],
+    "shortDescription": "Control colours, brightness and schedules from your phone, Alexa or Google Assistant.",
+    "highlights": [
+      "16 million colours + tunable white",
+      "Works with Alexa & Google",
+      "No hub required",
+      "Music sync & scenes"
+    ],
+    "specs": {
+      "Wattage": "12 W",
+      "Base": "B22",
+      "Colour Temperature": "2700 K – 6500 K",
+      "Lumens": "1050 lm",
+      "Life": "15,000 hours",
+      "Pack Size": "1"
+    },
+    "warranty": "1 year replacement warranty",
+    "color": "#0b5ed7",
+    "images": [
+      "https://images.unsplash.com/photo-1560746061-ff2723e4a985",
+      "https://images.unsplash.com/photo-1674659719067-8735479ba10c",
+      "https://images.unsplash.com/photo-1481127303226-3f47f8af862d"
+    ]
+  },
+  {
+    "id": "p033",
+    "slug": "bajaj-10w-rechargeable-emergency-led-bulb",
+    "name": "Bajaj 10 W B22 Rechargeable Emergency LED Bulb",
+    "brand": "Bajaj",
+    "category": "lights",
+    "price": 549,
+    "mrp": 899,
+    "rating": 4,
+    "reviewCount": 7320,
+    "inStock": true,
+    "stock": 60,
+    "featured": false,
+    "tags": [
+      "Power Cut Ready"
+    ],
+    "shortDescription": "Automatically switches to battery during power cuts and gives up to 4 hours of backup.",
+    "highlights": [
+      "Up to 4 hours backup",
+      "Auto switch-over during power cut",
+      "Charges in normal use",
+      "B22 base, fits any holder"
+    ],
+    "specs": {
+      "Wattage": "10 W",
+      "Base": "B22",
+      "Colour Temperature": "6500 K (Cool Day Light)",
+      "Lumens": "900 lm",
+      "Battery Backup": "Up to 4 hours",
+      "Pack Size": "1"
+    },
+    "warranty": "6 months replacement warranty",
+    "color": "#005baa",
+    "images": [
+      "https://images.unsplash.com/photo-1505405087174-c4c99459718b",
+      "https://images.unsplash.com/photo-1481127303226-3f47f8af862d",
+      "https://images.unsplash.com/photo-1674659719067-8735479ba10c"
+    ]
+  },
+  {
+    "id": "p034",
+    "slug": "havells-lifeline-plus-1-5-sq-mm-fr-wire-90m",
+    "name": "Havells Life Line Plus S3 HRFR 1.5 sq mm Copper Wire (90 m, Red)",
+    "brand": "Havells",
+    "category": "switches-wires",
+    "price": 1849,
+    "mrp": 2950,
+    "rating": 4.6,
+    "reviewCount": 1890,
+    "inStock": true,
+    "stock": 120,
+    "featured": true,
+    "tags": [
+      "Bestseller",
+      "Bulk Available"
+    ],
+    "shortDescription": "Heat-resistant flame-retardant house wire with 99.97% pure electrolytic copper for safe home wiring.",
+    "highlights": [
+      "99.97% pure copper",
+      "HRFR insulation (85 °C)",
+      "Lead-free PVC",
+      "ISI marked (IS 694)"
+    ],
+    "specs": {
+      "Size": "1.5 sq mm",
+      "Length": "90 m",
+      "Conductor": "Electrolytic copper",
+      "Insulation": "HRFR PVC",
+      "Voltage Rating": "1100 V",
+      "Standard": "IS 694",
+      "Colour": "Red"
+    },
+    "warranty": "Lifetime performance assurance by Havells",
+    "color": "#e2001a",
+    "images": [
+      "https://images.unsplash.com/photo-1635335874521-7987db781153",
+      "https://images.unsplash.com/photo-1621581667749-6f2e075232cd",
+      "https://images.unsplash.com/photo-1698768144235-b5dbe3043bb2"
+    ]
+  },
+  {
+    "id": "p035",
+    "slug": "polycab-maxima-plus-2-5-sq-mm-frls-wire-90m",
+    "name": "Polycab Maxima+ FRLS 2.5 sq mm Copper Wire (90 m, Black)",
+    "brand": "Polycab",
+    "category": "switches-wires",
+    "price": 2899,
+    "mrp": 4600,
+    "rating": 4.5,
+    "reviewCount": 960,
+    "inStock": true,
+    "stock": 90,
+    "featured": false,
+    "tags": [
+      "Bulk Available"
+    ],
+    "shortDescription": "Flame-retardant low-smoke wire for power points like AC, geyser and kitchen sockets.",
+    "highlights": [
+      "FRLS – low smoke on fire",
+      "For AC, geyser & power points",
+      "High current capacity",
+      "ISI marked"
+    ],
+    "specs": {
+      "Size": "2.5 sq mm",
+      "Length": "90 m",
+      "Conductor": "Electrolytic copper",
+      "Insulation": "FRLS PVC",
+      "Voltage Rating": "1100 V",
+      "Standard": "IS 694",
+      "Colour": "Black"
+    },
+    "warranty": "As per Polycab warranty terms",
+    "color": "#ed1c24",
+    "images": [
+      "https://images.unsplash.com/photo-1635335874521-7987db781153",
+      "https://images.unsplash.com/photo-1698768144235-b5dbe3043bb2",
+      "https://images.unsplash.com/photo-1520601212700-3a8ae628fab0"
+    ]
+  },
+  {
+    "id": "p036",
+    "slug": "v-guard-1-sq-mm-fr-copper-wire-90m",
+    "name": "V-Guard Superio FR 1.0 sq mm Copper Wire (90 m, Blue)",
+    "brand": "V-Guard",
+    "category": "switches-wires",
+    "price": 1199,
+    "mrp": 2040,
+    "rating": 4.3,
+    "reviewCount": 740,
+    "inStock": true,
+    "stock": 150,
+    "featured": false,
+    "tags": [
+      "Bulk Available"
+    ],
+    "shortDescription": "Flame-retardant wire for lighting circuits, fans and switchboards. Popular with Kerala & TN electricians.",
+    "highlights": [
+      "Flame retardant insulation",
+      "For lights & fan points",
+      "High-grade copper",
+      "ISI marked"
+    ],
+    "specs": {
+      "Size": "1.0 sq mm",
+      "Length": "90 m",
+      "Conductor": "Electrolytic copper",
+      "Insulation": "FR PVC",
+      "Voltage Rating": "1100 V",
+      "Standard": "IS 694",
+      "Colour": "Blue"
+    },
+    "warranty": "As per V-Guard warranty terms",
+    "color": "#0057a8",
+    "images": [
+      "https://images.unsplash.com/photo-1635335874521-7987db781153",
+      "https://images.unsplash.com/photo-1520601212700-3a8ae628fab0",
+      "https://images.unsplash.com/photo-1621581667749-6f2e075232cd"
+    ]
+  },
+  {
+    "id": "p037",
+    "slug": "anchor-roma-6a-one-way-switch-pack-of-10",
+    "name": "Anchor Roma 6 A 1-Way Modular Switch (White, Pack of 10)",
+    "brand": "Anchor",
+    "category": "switches-wires",
+    "price": 399,
+    "mrp": 520,
+    "rating": 4.4,
+    "reviewCount": 3120,
+    "inStock": true,
+    "stock": 300,
+    "featured": false,
+    "tags": [
+      "Bulk Available"
+    ],
+    "shortDescription": "India's most fitted modular switch with silver-alloy contacts and a smooth, long-life click.",
+    "highlights": [
+      "Silver alloy contacts",
+      "Polycarbonate body",
+      "1 lakh+ operations life",
+      "Fits Roma plates"
+    ],
+    "specs": {
+      "Rating": "6 A, 240 V",
+      "Type": "1-Way",
+      "Module": "1 M",
+      "Material": "Polycarbonate",
+      "Colour": "White",
+      "Pack Size": "10"
+    },
+    "warranty": "As per Anchor warranty terms",
+    "color": "#00529b",
+    "images": [
+      "https://images.unsplash.com/photo-1698768144235-b5dbe3043bb2",
+      "https://images.unsplash.com/photo-1621581667749-6f2e075232cd",
+      "https://images.unsplash.com/photo-1520601212700-3a8ae628fab0"
+    ]
+  },
+  {
+    "id": "p038",
+    "slug": "havells-32a-double-pole-mcb",
+    "name": "Havells 32 A Double Pole C-Curve MCB (DHMGCDPF032)",
+    "brand": "Havells",
+    "category": "switches-wires",
+    "price": 549,
+    "mrp": 930,
+    "rating": 4.5,
+    "reviewCount": 1260,
+    "inStock": true,
+    "stock": 70,
+    "featured": false,
+    "tags": [],
+    "shortDescription": "Protects home circuits from overload and short circuit. Ideal as a main switch for ACs and geysers.",
+    "highlights": [
+      "C-curve tripping",
+      "10 kA breaking capacity",
+      "Double pole protection",
+      "DIN rail mount"
+    ],
+    "specs": {
+      "Rating": "32 A",
+      "Poles": "Double Pole (DP)",
+      "Curve": "C",
+      "Breaking Capacity": "10 kA",
+      "Voltage": "240/415 V",
+      "Mounting": "DIN rail"
+    },
+    "warranty": "As per Havells warranty terms",
+    "color": "#e2001a",
+    "images": [
+      "https://images.unsplash.com/photo-1635335874521-7987db781153",
+      "https://images.unsplash.com/photo-1698768144235-b5dbe3043bb2",
+      "https://images.unsplash.com/photo-1621581667749-6f2e075232cd"
+    ]
+  }
+]

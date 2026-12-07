@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="800" height="800">
+  <defs>
+    <linearGradient id="bgp012v3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1428a010"/>
+      <stop offset="1" stop-color="#f8fafc"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#bgp012v3)"/>
+  
+  <ellipse cx="200" cy="372" rx="130" ry="10" fill="#0f172a" opacity="0.06"/>
+  <g transform="translate(200 200) scale(1.45) translate(-170 -190)">
+    <defs>
+      <linearGradient id="steelp012v3" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#e9edf3"/>
+        <stop offset="0.5" stop-color="#f8fafc"/>
+        <stop offset="1" stop-color="#cdd5e0"/>
+      </linearGradient>
+    </defs>
+    <rect x="116" y="30" width="168" height="336" rx="18" fill="url(#steelp012v3)" stroke="#b8c2d0" stroke-width="3"/>
+    <line x1="116" y1="138" x2="284" y2="138" stroke="#b8c2d0" stroke-width="3"/>
+    <rect x="258" y="62" width="9" height="56" rx="4.5" fill="#94a3b8"/>
+    <rect x="258" y="160" width="9" height="96" rx="4.5" fill="#94a3b8"/>
+    <rect x="140" y="160" width="40" height="22" rx="4" fill="#0f172a" opacity="0.85"/>
+    <circle cx="150" cy="171" r="3" fill="#1428a0"/>
+    <rect x="132" y="350" width="22" height="10" rx="3" fill="#94a3b8"/>
+    <rect x="246" y="350" width="22" height="10" rx="3" fill="#94a3b8"/></g>
+  <rect x="20" y="20" rx="14" width="120" height="34" fill="#ffffff" stroke="#e2e8f0"/>
+         <text x="38" y="43" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#1428a0">SAMSUNG</text>
+  <text x="380" y="388" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#94a3b8">Samsung · demo image</text>
+</svg>
