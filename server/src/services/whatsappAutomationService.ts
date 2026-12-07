@@ -10,14 +10,13 @@ import {
   validateTemplateInput,
 } from './wacrmValidators';
 import {
+  getGraphBase,
   getMetaCredentials,
   listMetaTemplates,
   renderTemplatePreview,
   sendErpTemplate,
   sendFreeformText,
 } from './whatsappService';
-
-const GRAPH_BASE = 'https://graph.facebook.com/v19.0';
 
 export const DEFAULT_AUTOMATION_RULES = [
   {
@@ -228,7 +227,7 @@ export async function submitStoredTemplateToMeta(templateId: string) {
   };
 
   try {
-    const res = await axios.post(`${GRAPH_BASE}/${wabaId}/message_templates`, payload, {
+    const res = await axios.post(`${getGraphBase()}/${wabaId}/message_templates`, payload, {
       headers: { Authorization: `Bearer ${token}` },
     });
     return prisma.whatsAppTemplate.update({

@@ -9,7 +9,10 @@ import {
   buildMetaTemplatePayload,
 } from '../config/whatsappTemplates';
 
-const GRAPH_BASE = 'https://graph.facebook.com/v19.0';
+export const getGraphBase = () => {
+  const version = (process.env.META_GRAPH_VERSION || 'v25.0').trim().replace(/^["']|["']$/g, '');
+  return `https://graph.facebook.com/${version}`;
+};
 const ENV_PATH = path.resolve(__dirname, '../../.env');
 
 export const getMetaCredentials = () => {
@@ -27,7 +30,7 @@ export const sendFreeformText = async (mobile: string, body: string): Promise<st
   const { token, phoneId } = getMetaConfig();
   if (!phoneId) throw new Error('META_PHONE_ID is missing in server/.env');
   const res = await axios.post(
-    `${GRAPH_BASE}/${phoneId}/messages`,
+    `${getGraphBase()}/${phoneId}/messages`,
     {
       messaging_product: 'whatsapp',
       to: `91${mobile}`,
@@ -88,7 +91,7 @@ export const sendErpTemplate = async (
     ? await prisma.whatsAppTemplate.findFirst({ where: { name: templateName } }).catch(() => null)
     : null;
   const lang = languageCode || staticTpl?.language || dbTpl?.language || 'en';
-  const url = `${GRAPH_BASE}/${phoneId}/messages`;
+  const url = `${getGraphBase()}/${phoneId}/messages`;
   const headers = { Authorization: `Bearer ${token}` };
 
   const templatePayload: Record<string, unknown> = {
@@ -163,7 +166,7 @@ export const sendTestWhatsApp = async (
   }
 
   const res = await axios.post(
-    `${GRAPH_BASE}/${phoneId}/messages`,
+    `${getGraphBase()}/${phoneId}/messages`,
     {
       messaging_product: 'whatsapp',
       to: `91${mobile}`,
@@ -188,7 +191,7 @@ export const listMetaTemplates = async (): Promise<MetaTemplateRecord[]> => {
   const { token, wabaId } = getMetaConfig();
   if (!wabaId) throw new Error('META_WABA_ID is missing in server/.env');
 
-  const res = await axios.get(`${GRAPH_BASE}/${wabaId}/message_templates`, {
+  const res = await axios.get(`${getGraphBase()}/${wabaId}/message_templates`, {
     params: {
       fields: 'id,name,status,language,category,rejected_reason',
       limit: 100,
@@ -243,7 +246,7 @@ export const submitAllErpTemplates = async (): Promise<{
 
     try {
       const res = await axios.post(
-        `${GRAPH_BASE}/${wabaId}/message_templates`,
+        `${getGraphBase()}/${wabaId}/message_templates`,
         buildMetaTemplatePayload(tpl),
         { headers: { Authorization: `Bearer ${token}` } }
       );
