@@ -4,8 +4,9 @@ import { sendEmiReminder } from '../services/whatsappService';
 import { ReminderType } from '@prisma/client';
 
 const getRedisConnection = () => {
-  if (process.env.REDIS_URL) {
-    const u = new URL(process.env.REDIS_URL);
+  const rawUrl = (process.env.REDIS_URL || '').trim().replace(/^["']|["']$/g, '');
+  if (rawUrl) {
+    const u = new URL(rawUrl);
     return {
       host: u.hostname,
       port: Number(u.port || 6379),
