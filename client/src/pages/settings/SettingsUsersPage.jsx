@@ -1,45 +1,43 @@
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faPlus, faUsers, faShieldHalved } from '@fortawesome/free-solid-svg-icons';
+import { faPlus } from '@fortawesome/free-solid-svg-icons';
 import {
   PageHeader,
   DataTable,
   Modal,
   ConfirmDialog,
-  Tabs,
   FormInput,
   FormSelect,
 } from '../../components';
-import { initialRolePermissions } from '../../data/accounts';
 import { useToast } from '../../context/ToastContext';
 import api from '../../api/axios';
 
-const MODULES = ['Dashboard', 'Items', 'Purchase', 'Stock', 'Sales', 'EMI', 'Accounts', 'Settings'];
+const DEFAULT_USER_FORM = {
+  name: '',
+  mobile: '',
+  email: '',
+  password: '',
+  role: 'STAFF',
+  branch: 'Nathan & Co Salem Main',
+  isActive: true,
+};
 
 export default function SettingsUsersPage() {
   const toast = useToast();
   const queryClient = useQueryClient();
-  const [activeTab, setActiveTab] = useState('users');
+
   const [modalOpen, setModalOpen] = useState(false);
   const [editing, setEditing] = useState(null);
+  const [form, setForm] = useState(DEFAULT_USER_FORM);
   const [deleteTarget, setDeleteTarget] = useState(null);
-  const [form, setForm] = useState({
-    name: '',
-    mobile: '',
-    email: '',
-    password: '',
-    role: 'STAFF',
-    branch: 'Nathan & Co Salem Main',
-    isActive: true,
-  });
-
-  const [roles, setRoles] = useState(initialRolePermissions);
-  const [selectedRole, setSelectedRole] = useState(initialRolePermissions[0].role);
 
   const { data: users = [] } = useQuery({
     queryKey: ['erpUsers'],
-    queryFn: async () => (await api.get('/users')).data,
+    queryFn: async () => {
+      const data = (await api.get('/users')).data;
+      return Array.isArray(data) ? data : [];
+    },
   });
 
   const saveMutation = useMutation({
@@ -47,8 +45,9 @@ export default function SettingsUsersPage() {
       editing ? api.patch(`/users/${editing.id}`, payload) : api.post('/users', payload),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['erpUsers'] });
-      toast.success(editing ? `Updated user ${form.name}` : `Added user ${form.name}`);
+      toast.success(editing ? `Updated user ${form.name}` : `Created user ${form.name}`);
       setModalOpen(false);
+      setEditing(null);
     },
     onError: (err) => toast.error(err.response?.data?.error || 'Failed to save user'),
   });
@@ -65,14 +64,20 @@ export default function SettingsUsersPage() {
 
   const openAdd = () => {
     setEditing(null);
+    setForm(DEFAULT_USER_FORM);
+    setModalOpen(true);
+  };
+
+  const openEdit = (r) => {
+    setEditing(r);
     setForm({
-      name: '',
-      mobile: '',
-      email: '',
+      name: r.name,
+      mobile: r.mobile,
+      email: r.email || '',
       password: '',
-      role: 'STAFF',
-      branch: 'Nathan & Co Salem Main',
-      isActive: true,
+      role: r.role,
+      branch: r.branch || 'Nathan & Co Salem Main',
+      isActive: r.status === 'Active' || r.isActive === true,
     });
     setModalOpen(true);
   };
@@ -86,183 +91,124 @@ export default function SettingsUsersPage() {
       toast.error('Password (min 6 characters) is required for new users');
       return;
     }
+    if (editing && form.password && form.password.length < 6) {
+      toast.error('New password must be at least 6 characters');
+      return;
+    }
+
     saveMutation.mutate({
-      ...form,
+      name: form.name.trim(),
       mobile: form.mobile.trim(),
+      email: form.email.trim(),
+      role: form.role,
+      branch: form.branch.trim() || 'Nathan & Co Salem Main',
+      isActive: Boolean(form.isActive),
       ...(form.password ? { password: form.password } : {}),
     });
   };
 
-  const togglePerm = (moduleName, action) => {
-    setRoles((prev) =>
-      prev.map((r) => {
-        if (r.role !== selectedRole) return r;
-        return {
-          ...r,
-          permissions: {
-            ...r.permissions,
-            [moduleName]: {
-              ...r.permissions[moduleName],
-              [action]: !r.permissions[moduleName][action],
-            },
-          },
-        };
-      })
-    );
-  };
-
-  const currentRoleObj = roles.find((r) => r.role === selectedRole) || roles[0];
-
-  const tabs = [
-    {
-      id: 'users',
-      label: 'Users Directory',
-      icon: faUsers,
-      content: (
-        <DataTable
-          columns={[
-            { key: 'name', label: 'Name' },
-            { key: 'mobile', label: 'Mobile' },
-            { key: 'email', label: 'Email' },
-            { key: 'role', label: 'Role' },
-            { key: 'branch', label: 'Branch' },
-            { key: 'status', label: 'Status', type: 'status' },
-          ]}
-          data={users.map((u) => ({ ...u, status: u.isActive ? 'Active' : 'Inactive' }))}
-          onEdit={(r) => {
-            setEditing(r);
-            setForm({
-              name: r.name,
-              mobile: r.mobile,
-              email: r.email || '',
-              password: '',
-              role: r.role,
-              branch: r.branch || 'Nathan & Co Salem Main',
-              isActive: r.status === 'Active' || r.isActive === true,
-            });
-            setModalOpen(true);
-          }}
-          onDelete={(r) => setDeleteTarget(r)}
-        />
-      ),
-    },
-    {
-      id: 'roles',
-      label: 'Roles & Permissions Matrix',
-      icon: faShieldHalved,
-      content: (
-        <div className="card">
-          <div className="card-header">
-            <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-              <strong>Select Role:</strong>
-              <select
-                className="form-control"
-                style={{ width: 220 }}
-                value={selectedRole}
-                onChange={(e) => setSelectedRole(e.target.value)}
-              >
-                {roles.map((r) => (
-                  <option key={r.role} value={r.role}>
-                    {r.role}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <button
-              type="button"
-              className="btn btn-primary btn-sm"
-              onClick={() => toast.success(`Saved permission matrix for ${selectedRole}`)}
-            >
-              Save Role Permissions
-            </button>
-          </div>
-          <div className="table-responsive">
-            <table className="data-table">
-              <thead>
-                <tr>
-                  <th>Module</th>
-                  <th style={{ textAlign: 'center' }}>View</th>
-                  <th style={{ textAlign: 'center' }}>Create / Add</th>
-                  <th style={{ textAlign: 'center' }}>Edit</th>
-                  <th style={{ textAlign: 'center' }}>Delete</th>
-                </tr>
-              </thead>
-              <tbody>
-                {MODULES.map((mod) => {
-                  const p = currentRoleObj.permissions[mod] || {};
-                  return (
-                    <tr key={mod}>
-                      <td style={{ fontWeight: 600 }}>{mod}</td>
-                      {['view', 'add', 'edit', 'delete'].map((act) => (
-                        <td key={act} style={{ textAlign: 'center' }}>
-                          <input
-                            type="checkbox"
-                            checked={Boolean(p[act])}
-                            onChange={() => togglePerm(mod, act)}
-                            style={{ width: 17, height: 17, accentColor: 'var(--primary)', cursor: 'pointer' }}
-                          />
-                        </td>
-                      ))}
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      ),
-    },
-  ];
-
   return (
     <div>
       <PageHeader
-        title="Settings — Users & Roles"
-        breadcrumb={[{ label: 'Settings', path: '/settings/users' }, 'Users & Roles']}
+        title="Settings — User Create"
+        breadcrumb={[{ label: 'Settings', path: '/settings/users' }, 'User Create']}
         actions={
-          activeTab === 'users' && (
-            <button type="button" className="btn btn-primary" onClick={openAdd}>
-              <FontAwesomeIcon icon={faPlus} />
-              <span>Add Staff User</span>
-            </button>
-          )
+          <button type="button" className="btn btn-primary" onClick={openAdd}>
+            <FontAwesomeIcon icon={faPlus} />
+            <span>Add New</span>
+          </button>
         }
       />
 
-      <Tabs tabs={tabs} activeTab={activeTab} onChange={setActiveTab} />
+      <DataTable
+        columns={[
+          { key: 'name', label: 'Name' },
+          { key: 'mobile', label: 'Mobile' },
+          { key: 'email', label: 'Email' },
+          { key: 'role', label: 'Role' },
+          { key: 'branch', label: 'Branch' },
+          { key: 'status', label: 'Status', type: 'status' },
+        ]}
+        data={users.map((u) => ({ ...u, status: u.isActive ? 'Active' : 'Inactive' }))}
+        searchPlaceholder="Search staff by name, mobile, role, or branch..."
+        onEdit={openEdit}
+        onDelete={(r) => setDeleteTarget(r)}
+      />
 
       <Modal
         isOpen={modalOpen}
         title={editing ? 'Edit Staff User' : 'Add New Staff User'}
         size="md"
+        saveLabel={saveMutation.isPending ? 'Saving...' : editing ? 'Save Changes' : 'Create User'}
         onClose={() => setModalOpen(false)}
         onSave={handleSaveUser}
       >
         <div className="grid-form-2">
-          <FormInput label="Full Name" name="name" required value={form.name} onChange={(e) => setForm((p) => ({ ...p, name: e.target.value }))} />
-          <FormInput label="10-Digit Mobile (Login ID)" name="mobile" required maxLength={10} value={form.mobile} onChange={(e) => setForm((p) => ({ ...p, mobile: e.target.value }))} />
-          <FormInput label="Email (Optional)" name="email" type="email" value={form.email} onChange={(e) => setForm((p) => ({ ...p, email: e.target.value }))} />
+          <FormInput
+            label="Full Name"
+            name="name"
+            required
+            placeholder="e.g., Karthik Kumar"
+            value={form.name}
+            onChange={(e) => setForm((p) => ({ ...p, name: e.target.value }))}
+          />
+          <FormInput
+            label="10-Digit Mobile (Login ID)"
+            name="mobile"
+            required
+            maxLength={10}
+            placeholder="10-digit mobile number"
+            value={form.mobile}
+            onChange={(e) => setForm((p) => ({ ...p, mobile: e.target.value }))}
+          />
+          <FormInput
+            label="Email (Optional)"
+            name="email"
+            type="email"
+            placeholder="staff@nathanagencies.in"
+            value={form.email}
+            onChange={(e) => setForm((p) => ({ ...p, email: e.target.value }))}
+          />
           <FormInput
             label={editing ? 'New Password (leave blank to keep)' : 'Password (min 6 chars)'}
             name="password"
             type="password"
             required={!editing}
+            placeholder="Enter password"
             value={form.password}
             onChange={(e) => setForm((p) => ({ ...p, password: e.target.value }))}
           />
           <FormSelect
             label="Role"
             name="role"
+            required
             value={form.role}
             onChange={(e) => setForm((p) => ({ ...p, role: e.target.value }))}
             options={['OWNER', 'MANAGER', 'STAFF']}
           />
-          <FormInput label="Branch" name="branch" value={form.branch} onChange={(e) => setForm((p) => ({ ...p, branch: e.target.value }))} />
+          <FormInput
+            label="Branch"
+            name="branch"
+            value={form.branch}
+            onChange={(e) => setForm((p) => ({ ...p, branch: e.target.value }))}
+          />
+          <FormSelect
+            label="Account Status"
+            name="isActive"
+            value={form.isActive ? 'active' : 'inactive'}
+            onChange={(e) => setForm((p) => ({ ...p, isActive: e.target.value === 'active' }))}
+            options={[
+              { value: 'active', label: 'Active' },
+              { value: 'inactive', label: 'Inactive' },
+            ]}
+          />
         </div>
       </Modal>
 
       <ConfirmDialog
         isOpen={Boolean(deleteTarget)}
+        title="Delete User"
+        message={`Are you sure you want to delete user "${deleteTarget?.name}"?`}
         onCancel={() => setDeleteTarget(null)}
         onConfirm={() => deleteMutation.mutate(deleteTarget.id)}
       />

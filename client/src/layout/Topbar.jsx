@@ -17,12 +17,14 @@ import {
 import { useTheme } from '../context/ThemeContext';
 import { useAuth } from '../context/AuthContext';
 import { useItems } from '../context/ItemsContext';
-import { flatMenuRoutes } from '../config/menuConfig';
+import { useSettings } from '../context/SettingsContext';
+import { resolveMenuIcon } from '../config/menuConfig';
 import api from '../api/axios';
 
 export default function Topbar({ onToggleSidebar, onOpenProfile }) {
   const { darkMode, toggleTheme } = useTheme();
   const { user, logout } = useAuth();
+  const { flatMenus, getEffectivePermissions } = useSettings();
   const { items } = useItems();
   const navigate = useNavigate();
 
@@ -95,10 +97,14 @@ export default function Topbar({ onToggleSidebar, onOpenProfile }) {
   const searchMatches = useMemo(() => {
     const q = search.trim().toLowerCase();
     if (!q) return [];
-    return flatMenuRoutes
-      .filter((r) => r.label.toLowerCase().includes(q) || r.parent.toLowerCase().includes(q))
+    const effectiveAccess = getEffectivePermissions(user);
+    return flatMenus
+      .filter((r) => {
+        if (user && effectiveAccess[r.id] === false) return false;
+        return r.label.toLowerCase().includes(q) || r.parent.toLowerCase().includes(q);
+      })
       .slice(0, 8);
-  }, [search]);
+  }, [search, flatMenus, getEffectivePermissions, user]);
 
   const initials = (user?.name || 'NO')
     .split(' ')
@@ -151,7 +157,7 @@ export default function Topbar({ onToggleSidebar, onOpenProfile }) {
                     }}
                   >
                     <span style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                      <FontAwesomeIcon icon={item.icon} style={{ color: 'var(--primary)' }} />
+                      <FontAwesomeIcon icon={resolveMenuIcon(item)} style={{ color: 'var(--primary)' }} />
                       <span>{item.label}</span>
                     </span>
                     <span style={{ fontSize: 11.5, color: 'var(--text-muted)' }}>{item.parent}</span>

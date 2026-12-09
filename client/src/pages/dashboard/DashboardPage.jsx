@@ -42,30 +42,36 @@ export default function DashboardPage() {
   const { items } = useItems();
   const { purchaseOrders } = usePurchase();
 
-  const { data: stats } = useQuery({
+  const { data: rawStats } = useQuery({
     queryKey: ['emiStats'],
     queryFn: async () => (await api.get('/emi/stats')).data,
   });
 
-  const { data: upcoming = [] } = useQuery({
+  const { data: rawUpcoming = [] } = useQuery({
     queryKey: ['upcomingDashboard'],
     queryFn: async () => (await api.get('/emi/installments?tab=upcoming')).data,
   });
 
-  const { data: overdue = [] } = useQuery({
+  const { data: rawOverdue = [] } = useQuery({
     queryKey: ['overdueDashboard'],
     queryFn: async () => (await api.get('/emi/installments?tab=overdue')).data,
   });
 
-  const { data: sales = [] } = useQuery({
+  const { data: rawSales = [] } = useQuery({
     queryKey: ['erpSales'],
     queryFn: async () => (await api.get('/erp/sales')).data,
   });
 
-  const { data: customers = [] } = useQuery({
+  const { data: rawCustomers = [] } = useQuery({
     queryKey: ['customersSummary'],
     queryFn: async () => (await api.get('/customers')).data,
   });
+
+  const stats = rawStats && typeof rawStats === 'object' ? rawStats : {};
+  const upcoming = Array.isArray(rawUpcoming) ? rawUpcoming : [];
+  const overdue = Array.isArray(rawOverdue) ? rawOverdue : [];
+  const sales = Array.isArray(rawSales) ? rawSales : [];
+  const customers = Array.isArray(rawCustomers) ? rawCustomers : [];
 
   const totalSalesAmt = sales.reduce((s, x) => s + Number(x.total || 0), 0);
   const totalPurchaseAmt = purchaseOrders.reduce((s, x) => s + Number(x.totalAmount || 0), 0);

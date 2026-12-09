@@ -2,19 +2,42 @@ import { useEffect, useState } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faChevronRight } from '@fortawesome/free-solid-svg-icons';
-import { menuConfig } from '../config/menuConfig';
+import { useSettings } from '../context/SettingsContext';
+import { useAuth } from '../context/AuthContext';
+import { resolveMenuIcon } from '../config/menuConfig';
 
 export default function Sidebar({ collapsed, mobileOpen, onCloseMobile }) {
   const location = useLocation();
   const navigate = useNavigate();
+  const { menus, getEffectivePermissions } = useSettings();
+  const { user } = useAuth();
+
+  const effectiveAccess = getEffectivePermissions(user);
+  const canAccessMenu = (id) => {
+    if (!user) return true;
+    if (user.role === 'OWNER' && id === 'settings-permissions') return true;
+    if (user.role === 'OWNER' && effectiveAccess[id] === undefined) return true;
+    return effectiveAccess[id] !== false;
+  };
+
+  const getVisibleSubmenus = (item) =>
+    (item.submenus || []).filter((sub) => !sub.hidden && canAccessMenu(sub.id));
+
+  const visibleMenus = menus.filter((item) => {
+    if (item.hidden) return false;
+    if (item.submenus && item.submenus.length > 0) {
+      return getVisibleSubmenus(item).length > 0;
+    }
+    return canAccessMenu(item.id);
+  });
 
   const isSubActive = (sub) =>
     location.pathname === sub.route ||
     Boolean(sub.matchPrefixes?.some((prefix) => location.pathname.startsWith(prefix)));
 
   const findActiveGroup = () => {
-    const match = menuConfig.find(
-      (item) => !item.hidden && item.submenus?.some((sub) => !sub.hidden && isSubActive(sub))
+    const match = visibleMenus.find(
+      (item) => item.submenus?.some((sub) => !sub.hidden && isSubActive(sub))
     );
     return match ? match.id : '';
   };
@@ -62,10 +85,8 @@ export default function Sidebar({ collapsed, mobileOpen, onCloseMobile }) {
         </div>
 
         <nav className="sidebar-nav" aria-label="Main Navigation">
-          {menuConfig
-            .filter((item) => !item.hidden)
-            .map((item) => {
-              const visibleSubmenus = (item.submenus || []).filter((sub) => !sub.hidden);
+          {visibleMenus.map((item) => {
+              const visibleSubmenus = getVisibleSubmenus(item);
               const hasSub = Boolean(visibleSubmenus.length);
               const isExpanded = openMenu === item.id;
               const isActiveParent = item.route
@@ -81,7 +102,7 @@ export default function Sidebar({ collapsed, mobileOpen, onCloseMobile }) {
                     onClick={() => handleParentClick(item)}
                   >
                     <span className="nav-item-left">
-                      <FontAwesomeIcon icon={item.icon} className="nav-icon" />
+                      <FontAwesomeIcon icon={resolveMenuIcon(item)} className="nav-icon" />
                       <span className="nav-label">{item.label}</span>
                     </span>
                     {hasSub && (
@@ -103,7 +124,7 @@ export default function Sidebar({ collapsed, mobileOpen, onCloseMobile }) {
                             `nav-subitem ${isActive || isSubActive(sub) ? 'active' : ''}`
                           }
                         >
-                          <FontAwesomeIcon icon={sub.icon} className="nav-icon" style={{ fontSize: 13 }} />
+                          <FontAwesomeIcon icon={resolveMenuIcon(sub)} className="nav-icon" style={{ fontSize: 13 }} />
                           <span className="nav-label">{sub.label}</span>
                         </NavLink>
                       ))}

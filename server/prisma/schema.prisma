@@ -43,16 +43,17 @@ enum ReminderStatus {
 }
 
 model User {
-  id           String   @id @default(cuid())
-  name         String
-  mobile       String   @unique
-  email        String?
-  branch       String   @default("Nathan & Co Main")
-  passwordHash String
-  role         Role     @default(STAFF)
-  isActive     Boolean  @default(true)
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  id              String               @id @default(cuid())
+  name            String
+  mobile          String               @unique
+  email           String?
+  branch          String               @default("Nathan & Co Main")
+  passwordHash    String
+  role            Role                 @default(STAFF)
+  isActive        Boolean              @default(true)
+  menuPermissions UserMenuPermission[]
+  createdAt       DateTime             @default(now())
+  updatedAt       DateTime             @updatedAt
 }
 
 model Customer {
@@ -396,6 +397,54 @@ model WebsiteOrder {
 
   @@index([customerMobile])
   @@index([status])
+}
+
+model AppMenu {
+  id              String               @id
+  parentId        String?
+  parent          AppMenu?             @relation("MenuHierarchy", fields: [parentId], references: [id], onDelete: Cascade)
+  submenus        AppMenu[]            @relation("MenuHierarchy")
+  label           String
+  iconKey         String               @default("faList")
+  route           String?
+  matchPrefixes   Json?
+  sortOrder       Int                  @default(0)
+  hidden          Boolean              @default(false)
+  isCustom        Boolean              @default(false)
+  rolePermissions RoleMenuPermission[]
+  userPermissions UserMenuPermission[]
+  createdAt       DateTime             @default(now())
+  updatedAt       DateTime             @updatedAt
+
+  @@index([parentId])
+  @@index([sortOrder])
+}
+
+model RoleMenuPermission {
+  id        String   @id @default(cuid())
+  role      Role
+  menuId    String
+  menu      AppMenu  @relation(fields: [menuId], references: [id], onDelete: Cascade)
+  allowed   Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([role, menuId])
+  @@index([role])
+}
+
+model UserMenuPermission {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  menuId    String
+  menu      AppMenu  @relation(fields: [menuId], references: [id], onDelete: Cascade)
+  allowed   Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, menuId])
+  @@index([userId])
 }
 
 model WebsiteLead {

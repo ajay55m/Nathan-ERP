@@ -1,4 +1,5 @@
 import {
+  fas,
   faGaugeHigh,
   faBoxesStacked,
   faList,
@@ -50,7 +51,137 @@ import {
   faChartSimple,
   faGear,
   faUserLock,
+  faUserPlus,
+  faBarsStaggered,
+  faFolderOpen,
+  faStore,
+  faClipboardList,
+  faChartArea,
+  faWallet,
+  faFileLines,
 } from '@fortawesome/free-solid-svg-icons';
+
+export const MENU_ICONS = {
+  faGaugeHigh,
+  faBoxesStacked,
+  faList,
+  faLayerGroup,
+  faSitemap,
+  faTags,
+  faCartShopping,
+  faFileCirclePlus,
+  faListCheck,
+  faFileInvoice,
+  faRotateLeft,
+  faMoneyBillTransfer,
+  faChartColumn,
+  faWarehouse,
+  faCubes,
+  faSliders,
+  faBoxOpen,
+  faTriangleExclamation,
+  faSackDollar,
+  faCashRegister,
+  faReceipt,
+  faArrowRotateLeft,
+  faTruckFast,
+  faHandHoldingDollar,
+  faChartLine,
+  faFileInvoiceDollar,
+  faFileCircleMinus,
+  faCalendarCheck,
+  faPercent,
+  faFileSignature,
+  faUsers,
+  faCalendarDays,
+  faIndianRupeeSign,
+  faBell,
+  faGavel,
+  faCommentSms,
+  faUserShield,
+  faCircleCheck,
+  faChartPie,
+  faAddressBook,
+  faIdCard,
+  faAddressCard,
+  faCalculator,
+  faMoneyBillWave,
+  faCoins,
+  faBuildingColumns,
+  faBookBookmark,
+  faScaleBalanced,
+  faChartSimple,
+  faGear,
+  faUserLock,
+  faUserPlus,
+  faBarsStaggered,
+  faFolderOpen,
+  faStore,
+  faClipboardList,
+  faChartArea,
+  faWallet,
+  faFileLines,
+};
+
+export const MENU_ICON_OPTIONS = [
+  { value: 'faList', label: 'List' },
+  { value: 'faGaugeHigh', label: 'Dashboard' },
+  { value: 'faUsers', label: 'Users' },
+  { value: 'faUserPlus', label: 'User Create' },
+  { value: 'faUserLock', label: 'Permissions' },
+  { value: 'faUserShield', label: 'Shield / Security' },
+  { value: 'faBarsStaggered', label: 'Menu / Structure' },
+  { value: 'faSitemap', label: 'Hierarchy' },
+  { value: 'faGear', label: 'Settings' },
+  { value: 'faBoxesStacked', label: 'Inventory / Catalog' },
+  { value: 'faCartShopping', label: 'Sales / Cart' },
+  { value: 'faReceipt', label: 'Billing / Receipt' },
+  { value: 'faFileInvoiceDollar', label: 'Invoice / GST' },
+  { value: 'faWarehouse', label: 'Warehouse / Stock' },
+  { value: 'faCalendarCheck', label: 'EMI / Schedule' },
+  { value: 'faCalculator', label: 'Accounts' },
+  { value: 'faChartSimple', label: 'Reports' },
+  { value: 'faStore', label: 'Store / Branch' },
+  { value: 'faFolderOpen', label: 'Module / Folder' },
+  { value: 'faClipboardList', label: 'Orders / Tasks' },
+  { value: 'faWallet', label: 'Payments' },
+  { value: 'faFileLines', label: 'Documents' },
+];
+
+export function normalizeIconKey(raw) {
+  const input = String(raw || '').trim();
+  if (!input) return 'faList';
+  const cleaned = input
+    .replace(/\b(fa-solid|fa-regular|fa-light|fas|far)\b/gi, '')
+    .trim();
+  const token = cleaned.split(/\s+/)[0] || '';
+  if (!token) return 'faList';
+  if (/^fa[A-Z0-9]/.test(token) && fas[token]) return token;
+  const withoutPrefix = token.replace(/^fa-/i, '').replace(/^fa(?=[A-Z])/, '');
+  const camel = withoutPrefix
+    .split(/[-_\s]+/)
+    .filter(Boolean)
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join('');
+  const candidate = camel ? `fa${camel}` : 'faList';
+  if (fas[candidate]) return candidate;
+  if (fas[token]) return token;
+  return token;
+}
+
+export function resolveMenuIcon(item) {
+  if (!item) return faList;
+  const key = item.iconKey || (typeof item === 'string' ? item : '');
+  if (key) {
+    if (MENU_ICONS[key]) return MENU_ICONS[key];
+    if (fas[key]) return fas[key];
+    const normalized = normalizeIconKey(key);
+    if (MENU_ICONS[normalized]) return MENU_ICONS[normalized];
+    if (fas[normalized]) return fas[normalized];
+  }
+  if (item.icon && typeof item.icon === 'object' && item.icon.iconName) return item.icon;
+  return faList;
+}
 
 export const menuConfig = [
   {
@@ -167,7 +298,9 @@ export const menuConfig = [
     label: 'Settings',
     icon: faGear,
     submenus: [
-      { id: 'settings-users', label: 'Users & Roles', icon: faUserLock, route: '/settings/users' },
+      { id: 'settings-menus', label: 'Menu Create', icon: faBarsStaggered, iconKey: 'faBarsStaggered', route: '/settings/menus' },
+      { id: 'settings-users', label: 'User Create', icon: faUserPlus, iconKey: 'faUserPlus', route: '/settings/users' },
+      { id: 'settings-permissions', label: 'User Permission', icon: faUserLock, iconKey: 'faUserLock', route: '/settings/permissions' },
     ],
   },
 ];

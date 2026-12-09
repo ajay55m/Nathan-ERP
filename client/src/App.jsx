@@ -1,5 +1,6 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
+import { SettingsProvider } from './context/SettingsContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { ToastProvider } from './context/ToastContext';
 import { ItemsProvider } from './context/ItemsContext';
@@ -78,7 +79,10 @@ import {
   ProfitLossPage,
 } from './pages/accounts/AccountsPages';
 import ReportsPage from './pages/reports/ReportsPage';
+import SettingsMenusPage from './pages/settings/SettingsMenusPage';
 import SettingsUsersPage from './pages/settings/SettingsUsersPage';
+import SettingsPermissionsPage from './pages/settings/SettingsPermissionsPage';
+import CustomMenuPage from './pages/settings/CustomMenuPage';
 
 function ProtectedRoute({ children }) {
   const { isAuthenticated } = useAuth();
@@ -101,7 +105,8 @@ export default function App() {
     <ThemeProvider>
       <ToastProvider>
         <AuthProvider>
-          <ItemsProvider>
+          <SettingsProvider>
+            <ItemsProvider>
             <PurchaseProvider>
               <EmiProvider>
                 <CustomerProvider>
@@ -215,7 +220,11 @@ export default function App() {
                         <Route path="reports/profit" element={<ReportsPage key="rep-profit" reportType="profit" />} />
 
                         {/* Settings */}
+                        <Route path="settings" element={<Navigate to="/settings/menus" replace />} />
+                        <Route path="settings/menus" element={<SettingsMenusPage />} />
                         <Route path="settings/users" element={<SettingsUsersPage />} />
+                        <Route path="settings/permissions" element={<SettingsPermissionsPage />} />
+                        <Route path="custom/*" element={<CustomMenuPage />} />
 
                         <Route path="*" element={<Navigate to="/dashboard" replace />} />
                       </Route>
@@ -225,6 +234,7 @@ export default function App() {
               </EmiProvider>
             </PurchaseProvider>
           </ItemsProvider>
+          </SettingsProvider>
         </AuthProvider>
       </ToastProvider>
     </ThemeProvider>

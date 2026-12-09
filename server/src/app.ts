@@ -12,6 +12,7 @@ import whatsappRoutes from './routes/whatsapp.routes';
 import usersRoutes from './routes/users.routes';
 import erpRoutes from './routes/erp.routes';
 import websiteRoutes from './routes/website.routes';
+import settingsRoutes from './routes/settings.routes';
 import './jobs/reminderJob';
 import './jobs/scheduler';
 
@@ -62,6 +63,7 @@ app.use('/api/whatsapp', whatsappRoutes);
 app.use('/api/users', usersRoutes);
 app.use('/api/erp', erpRoutes);
 app.use('/api/website', websiteRoutes);
+app.use('/api/settings', settingsRoutes);
 
 app.get('/', (_req, res) => {
   res.json({ service: 'Nathan & Co ERP API', status: 'ok' });
