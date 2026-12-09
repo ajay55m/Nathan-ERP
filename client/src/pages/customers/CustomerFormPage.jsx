@@ -16,6 +16,7 @@ const EMPTY_CUSTOMER = {
   gstin: '',
   kycStatus: 'Pending',
   status: 'Active',
+  whatsappOptIn: true,
 };
 
 export default function CustomerFormPage() {
@@ -142,6 +143,24 @@ export default function CustomerFormPage() {
               options={['Active', 'Inactive']}
             />
           </div>
+          <label
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 8,
+              margin: '8px 0 12px',
+              fontSize: 13.5,
+              fontWeight: 500,
+              cursor: 'pointer',
+            }}
+          >
+            <input
+              type="checkbox"
+              checked={form.whatsappOptIn !== false}
+              onChange={(e) => setForm((p) => ({ ...p, whatsappOptIn: e.target.checked }))}
+            />
+            <span>WhatsApp Offer &amp; Campaign Opt-In (Customer agrees to receive festival offer posters)</span>
+          </label>
           <FormTextarea label="Full Address" name="address" value={form.address} onChange={handleField} />
           <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', marginTop: 16 }}>
             <button type="button" className="btn btn-outline" onClick={() => navigate('/customers/list')}>

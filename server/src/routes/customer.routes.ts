@@ -17,6 +17,7 @@ const customerSchema = z.object({
   gstin: z.string().optional(),
   kycStatus: z.string().optional(),
   status: z.string().optional(),
+  whatsappOptIn: z.boolean().optional(),
 });
 
 // Create or update customer (used by Add EMI Sale & ERP Customer Form)
@@ -36,6 +37,7 @@ router.post('/', auth, roleCheck('OWNER', 'MANAGER', 'STAFF'), async (req, res) 
         ...(data.gstin !== undefined ? { gstin: data.gstin } : {}),
         ...(data.kycStatus !== undefined ? { kycStatus: data.kycStatus } : {}),
         ...(data.status !== undefined ? { status: data.status } : {}),
+        ...(data.whatsappOptIn !== undefined ? { whatsappOptIn: data.whatsappOptIn } : {}),
       },
       create: { ...data, createdBy: req.user!.id },
     });
@@ -91,6 +93,7 @@ router.get('/', auth, async (req, res) => {
       gstin: c.gstin || '',
       kycStatus: c.kycStatus,
       status: c.status,
+      whatsappOptIn: c.whatsappOptIn,
       totalProducts: c.purchases.length,
       totalPurchases,
       outstanding: totalPending,
@@ -151,6 +154,7 @@ router.patch('/:id', auth, roleCheck('OWNER', 'MANAGER', 'STAFF'), async (req, r
         ...(b.gstin !== undefined ? { gstin: b.gstin } : {}),
         ...(b.kycStatus !== undefined ? { kycStatus: b.kycStatus } : {}),
         ...(b.status !== undefined ? { status: b.status } : {}),
+        ...(b.whatsappOptIn !== undefined ? { whatsappOptIn: Boolean(b.whatsappOptIn) } : {}),
       },
     });
     return res.json(updated);

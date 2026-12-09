@@ -3,6 +3,7 @@ import prisma from '../config/prisma';
 import { reminderQueue } from './reminderJob';
 import { ReminderType } from '@prisma/client';
 import { ensureSeededTemplatesAndAutomations } from '../services/whatsappAutomationService';
+import { processScheduledCampaigns } from './broadcastJob';
 
 const enqueueReminders = async (
   where: { dueDate: { gte?: Date; lt: Date }; status: 'PENDING' },
@@ -74,4 +75,9 @@ export const runDailyReminderCheck = async () => {
 // Run every day at 9:00 AM
 cron.schedule('0 9 * * *', () => {
   runDailyReminderCheck().catch((err) => console.error('Reminder scheduler failed:', err));
+});
+
+// Check scheduled offer broadcast campaigns every minute
+cron.schedule('* * * * *', () => {
+  processScheduledCampaigns().catch((err) => console.error('Campaign scheduler failed:', err));
 });

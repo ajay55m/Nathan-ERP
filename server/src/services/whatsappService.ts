@@ -178,6 +178,62 @@ export const sendTestWhatsApp = async (
   return res.data;
 };
 
+export const sendOfferTemplate = async ({
+  mobile,
+  templateName,
+  language = 'en',
+  imageUrl,
+  bodyParams = [],
+}: {
+  mobile: string;
+  templateName: string;
+  language?: string;
+  imageUrl?: string | null;
+  bodyParams?: string[];
+}): Promise<string> => {
+  const { token, phoneId } = getMetaConfig();
+  if (!phoneId) throw new Error('META_PHONE_ID is missing in server/.env');
+
+  const cleanMobile = String(mobile || '').replace(/\D/g, '').slice(-10);
+  if (!/^\d{10}$/.test(cleanMobile)) {
+    throw new Error(`Invalid 10-digit mobile number: ${mobile}`);
+  }
+
+  const components: Record<string, unknown>[] = [];
+  if (imageUrl && /^https?:\/\//i.test(imageUrl)) {
+    components.push({
+      type: 'header',
+      parameters: [{ type: 'image', image: { link: imageUrl } }],
+    });
+  }
+  if (bodyParams.length > 0) {
+    components.push({
+      type: 'body',
+      parameters: bodyParams.map((p) => ({ type: 'text', text: String(p ?? '') })),
+    });
+  }
+
+  const templatePayload: Record<string, unknown> = {
+    name: templateName,
+    language: { code: language },
+  };
+  if (components.length > 0) {
+    templatePayload.components = components;
+  }
+
+  const res = await axios.post(
+    `${getGraphBase()}/${phoneId}/messages`,
+    {
+      messaging_product: 'whatsapp',
+      to: `91${cleanMobile}`,
+      type: 'template',
+      template: templatePayload,
+    },
+    { headers: { Authorization: `Bearer ${token}` } }
+  );
+  return res.data.messages[0].id as string;
+};
+
 export interface MetaTemplateRecord {
   id: string;
   name: string;
@@ -185,6 +241,12 @@ export interface MetaTemplateRecord {
   language: string;
   category: string;
   rejected_reason?: string;
+  components?: Array<{
+    type: string;
+    format?: string;
+    text?: string;
+    buttons?: any[];
+  }>;
 }
 
 export const listMetaTemplates = async (): Promise<MetaTemplateRecord[]> => {
@@ -193,7 +255,7 @@ export const listMetaTemplates = async (): Promise<MetaTemplateRecord[]> => {
 
   const res = await axios.get(`${getGraphBase()}/${wabaId}/message_templates`, {
     params: {
-      fields: 'id,name,status,language,category,rejected_reason',
+      fields: 'id,name,status,language,category,rejected_reason,components',
       limit: 100,
     },
     headers: { Authorization: `Bearer ${token}` },
@@ -228,7 +290,7 @@ export const submitAllErpTemplates = async (): Promise<{
   let alreadyExists = 0;
   let failed = 0;
 
-  for (const tpl of ERP_WHATSAPP_TEMPLATES) {
+  for (const tpl of ERP_WHATSAPP_TEMPLATES.filter((t) => t.headerFormat !== 'IMAGE')) {
     const existing = existingMap.get(`${tpl.name}:${tpl.language}`);
     if (existing && ['APPROVED', 'PENDING', 'IN_APPEAL'].includes(existing.status)) {
       alreadyExists += 1;
@@ -304,8 +366,8 @@ export const testActiveErpTemplates = async (mobile: string) => {
     metaList.filter((m) => m.status === 'APPROVED').map((m) => `${m.name}:${m.language}`)
   );
 
-  const activeTemplates = ERP_WHATSAPP_TEMPLATES.filter((t) =>
-    approvedSet.has(`${t.name}:${t.language}`)
+  const activeTemplates = ERP_WHATSAPP_TEMPLATES.filter(
+    (t) => t.headerFormat !== 'IMAGE' && approvedSet.has(`${t.name}:${t.language}`)
   );
 
   const results: ActiveTemplateTestResult[] = [];

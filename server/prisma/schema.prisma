@@ -66,9 +66,10 @@ model Customer {
   city      String?
   address   String?
   gstin     String?
-  kycStatus String        @default("Pending")
-  status    String        @default("Active")
-  createdBy String?
+  kycStatus     String        @default("Pending")
+  status        String        @default("Active")
+  whatsappOptIn Boolean       @default(true)
+  createdBy     String?
   purchases Purchase[]
   kycDocs   KycDocument[]
   createdAt DateTime      @default(now())
@@ -296,7 +297,9 @@ model WhatsAppTemplate {
   module         String    @default("Custom Automation")
   title          String
   description    String?
+  headerFormat   String    @default("TEXT")
   headerText     String?
+  sampleImageUrl String?
   bodyText       String
   footerText     String?
   buttons        Json?
@@ -463,4 +466,58 @@ model WebsiteLead {
   status       String   @default("NEW")
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
+}
+
+model BroadcastMedia {
+  id        String   @id @default(cuid())
+  filename  String
+  mimeType  String
+  data      Bytes
+  sizeBytes Int
+  createdBy String?
+  createdAt DateTime @default(now())
+}
+
+model BroadcastCampaign {
+  id             String               @id @default(cuid())
+  title          String
+  templateName   String
+  language       String               @default("en")
+  imageUrl       String?
+  audienceType   String
+  totalCount     Int                  @default(0)
+  sentCount      Int                  @default(0)
+  deliveredCount Int                  @default(0)
+  readCount      Int                  @default(0)
+  failedCount    Int                  @default(0)
+  estimatedCost  Decimal              @default(0) @db.Decimal(10, 2)
+  status         String               @default("DRAFT")
+  scheduledAt    DateTime?
+  startedAt      DateTime?
+  completedAt    DateTime?
+  createdBy      String?
+  createdAt      DateTime             @default(now())
+  updatedAt      DateTime             @updatedAt
+  recipients     BroadcastRecipient[]
+}
+
+model BroadcastRecipient {
+  id            String            @id @default(cuid())
+  campaignId    String
+  campaign      BroadcastCampaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  customerId    String?
+  customerName  String?
+  mobile        String
+  whatsappMsgId String?
+  status        String            @default("PENDING")
+  error         String?
+  sentAt        DateTime?
+  deliveredAt   DateTime?
+  readAt        DateTime?
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+
+  @@unique([campaignId, mobile])
+  @@index([campaignId, status])
+  @@index([whatsappMsgId])
 }

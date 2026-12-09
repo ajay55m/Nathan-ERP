@@ -6,6 +6,7 @@ import {
   CustomTemplateInput,
   buildMetaCreateComponents,
   explainMetaApiError,
+  extractTemplateVariables,
   normalizeMetaTemplateStatus,
   validateTemplateInput,
 } from './wacrmValidators';
@@ -141,6 +142,7 @@ export async function ensureSeededTemplatesAndAutomations(force = false) {
         module: tpl.module,
         title: tpl.title,
         description: tpl.description,
+        headerFormat: tpl.headerFormat || 'TEXT',
         headerText: tpl.headerText,
         bodyText: tpl.bodyText,
         footerText: tpl.footerText,
@@ -168,6 +170,17 @@ export async function syncTemplatesFromMeta() {
 
   for (const m of metaList) {
     const status = normalizeMetaTemplateStatus(m.status);
+    const headerComp = (m.components || []).find((c) => String(c.type).toUpperCase() === 'HEADER');
+    const bodyComp = (m.components || []).find((c) => String(c.type).toUpperCase() === 'BODY');
+    const footerComp = (m.components || []).find((c) => String(c.type).toUpperCase() === 'FOOTER');
+    const buttonsComp = (m.components || []).find((c) => String(c.type).toUpperCase() === 'BUTTONS');
+    const detectedHeaderFormat = headerComp
+      ? String(headerComp.format || 'TEXT').toUpperCase()
+      : undefined;
+    const detectedBody = bodyComp?.text ? String(bodyComp.text) : undefined;
+    const detectedFooter = footerComp?.text ? String(footerComp.text) : undefined;
+    const detectedVars = detectedBody ? extractTemplateVariables(detectedBody) : undefined;
+
     const existing = await prisma.whatsAppTemplate.findUnique({
       where: { name_language: { name: m.name, language: m.language } },
     });
@@ -178,22 +191,33 @@ export async function syncTemplatesFromMeta() {
         data: {
           metaId: m.id,
           metaStatus: status,
+          ...(detectedHeaderFormat ? { headerFormat: detectedHeaderFormat } : {}),
+          ...(detectedBody ? { bodyText: detectedBody } : {}),
+          ...(detectedFooter ? { footerText: detectedFooter } : {}),
+          ...(buttonsComp?.buttons ? { buttons: buttonsComp.buttons } : {}),
+          ...(detectedVars ? { variables: detectedVars } : {}),
           rejectedReason: m.rejected_reason && m.rejected_reason !== 'NONE' ? m.rejected_reason : null,
           syncedAt: now,
         },
       });
     } else {
+      const bodyStr = detectedBody || '(Imported from Meta)';
+      const varKeys = detectedVars || [];
       await prisma.whatsAppTemplate.create({
         data: {
           name: m.name,
           language: m.language,
           category: String(m.category || 'UTILITY').toUpperCase(),
-          module: 'Meta Synced',
+          module: String(m.category || '').toUpperCase() === 'MARKETING' ? 'Offers & Broadcast' : 'Meta Synced',
           title: m.name.replace(/_/g, ' '),
           description: 'Imported from Meta WhatsApp Manager',
-          bodyText: '(Imported from Meta)',
-          variables: [],
-          exampleValues: [],
+          headerFormat: detectedHeaderFormat || 'NONE',
+          headerText: headerComp?.text || (detectedHeaderFormat === 'IMAGE' ? '[Offer Poster Image]' : null),
+          bodyText: bodyStr,
+          footerText: detectedFooter || null,
+          buttons: buttonsComp?.buttons || undefined,
+          variables: varKeys,
+          exampleValues: varKeys.map((_, idx) => (idx === 0 ? 'Customer' : `Sample ${idx + 1}`)),
           metaId: m.id,
           metaStatus: status,
           rejectedReason: m.rejected_reason && m.rejected_reason !== 'NONE' ? m.rejected_reason : null,
@@ -292,10 +316,168 @@ export async function createCustomTemplate(input: CustomTemplateInput, submitNow
 
 export type BroadcastAudience =
   | 'ALL_CUSTOMERS'
+  | 'MOBILE'
+  | 'HOME_APPLIANCE'
+  | 'FURNITURE'
+  | 'EMI_ACTIVE'
+  | 'ACTIVE_EMI'
   | 'OVERDUE_EMI'
   | 'DUE_TODAY'
-  | 'ACTIVE_EMI'
+  | 'LAST_6_MONTHS'
+  | 'INACTIVE_90D'
   | 'CUSTOM_MOBILES';
+
+export interface TargetRecipient {
+  customerId?: string | null;
+  mobile: string;
+  name: string;
+  code?: string | null;
+  city?: string | null;
+  product?: string;
+  amount?: string;
+  dueDate?: string;
+}
+
+export async function resolveBroadcastAudience(
+  audience: BroadcastAudience | string,
+  customMobiles?: string[]
+): Promise<TargetRecipient[]> {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const tomorrow = new Date(today);
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  const sixMonthsAgo = new Date(today);
+  sixMonthsAgo.setDate(sixMonthsAgo.getDate() - 180);
+  const ninetyDaysAgo = new Date(today);
+  ninetyDaysAgo.setDate(ninetyDaysAgo.getDate() - 90);
+
+  const recipientMap = new Map<string, TargetRecipient>();
+  const aud = String(audience || 'ALL_CUSTOMERS').toUpperCase();
+
+  if (aud === 'CUSTOM_MOBILES') {
+    const cleanMobiles = (customMobiles || [])
+      .map((raw) => String(raw).replace(/\D/g, '').slice(-10))
+      .filter((m) => /^\d{10}$/.test(m));
+    const matchedCustomers = cleanMobiles.length
+      ? await prisma.customer.findMany({
+          where: { mobile: { in: cleanMobiles } },
+          select: { id: true, mobile: true, name: true, code: true, city: true },
+        })
+      : [];
+    const byMob = new Map(matchedCustomers.map((c) => [c.mobile, c]));
+    for (const m of cleanMobiles) {
+      const c = byMob.get(m);
+      recipientMap.set(m, {
+        customerId: c?.id || null,
+        mobile: m,
+        name: c?.name || 'Customer',
+        code: c?.code,
+        city: c?.city,
+      });
+    }
+    return [...recipientMap.values()];
+  }
+
+  if (aud === 'OVERDUE_EMI' || aud === 'DUE_TODAY' || aud === 'ACTIVE_EMI' || aud === 'EMI_ACTIVE') {
+    const instWhere: any = {
+      status: 'PENDING',
+      emiPlan: { purchase: { customer: { whatsappOptIn: true } } },
+    };
+    if (aud === 'OVERDUE_EMI') instWhere.dueDate = { lt: today };
+    else if (aud === 'DUE_TODAY') instWhere.dueDate = { gte: today, lt: tomorrow };
+
+    const installments = await prisma.emiInstallment.findMany({
+      where: instWhere,
+      orderBy: { dueDate: 'asc' },
+      include: { emiPlan: { include: { purchase: { include: { customer: true } } } } },
+    });
+
+    for (const inst of installments) {
+      const c = inst.emiPlan.purchase.customer;
+      if (/^\d{10}$/.test(c.mobile) && !recipientMap.has(c.mobile)) {
+        recipientMap.set(c.mobile, {
+          customerId: c.id,
+          mobile: c.mobile,
+          name: c.name,
+          code: c.code,
+          city: c.city,
+          product: inst.emiPlan.purchase.modelName || inst.emiPlan.purchase.category || 'Product',
+          amount: inst.amount.toString(),
+          dueDate: inst.dueDate.toDateString(),
+        });
+      }
+    }
+    return [...recipientMap.values()];
+  }
+
+  const baseWhere: any = { whatsappOptIn: true, status: { not: 'Inactive' } };
+  if (aud === 'MOBILE' || aud === 'HOME_APPLIANCE' || aud === 'FURNITURE') {
+    baseWhere.purchases = { some: { category: aud } };
+  } else if (aud === 'LAST_6_MONTHS') {
+    baseWhere.purchases = { some: { buyingDate: { gte: sixMonthsAgo } } };
+  } else if (aud === 'INACTIVE_90D') {
+    baseWhere.purchases = { none: { buyingDate: { gte: ninetyDaysAgo } } };
+  }
+
+  const customers = await prisma.customer.findMany({
+    where: baseWhere,
+    include: { purchases: { take: 1, orderBy: { buyingDate: 'desc' } } },
+  });
+
+  for (const c of customers) {
+    if (/^\d{10}$/.test(c.mobile) && !recipientMap.has(c.mobile)) {
+      recipientMap.set(c.mobile, {
+        customerId: c.id,
+        mobile: c.mobile,
+        name: c.name,
+        code: c.code,
+        city: c.city,
+        product: c.purchases[0]?.modelName || c.purchases[0]?.category || 'Products',
+      });
+    }
+  }
+
+  return [...recipientMap.values()];
+}
+
+export async function syncBroadcastCampaignCounters(campaignId: string) {
+  const grouped = await prisma.broadcastRecipient.groupBy({
+    by: ['status'],
+    where: { campaignId },
+    _count: { _all: true },
+  });
+  const countOf = (st: string) => grouped.find((g) => g.status === st)?._count._all || 0;
+  const pending = countOf('PENDING');
+  const failed = countOf('FAILED');
+  const sentOnly = countOf('SENT');
+  const deliveredOnly = countOf('DELIVERED');
+  const read = countOf('READ');
+  const sentCount = sentOnly + deliveredOnly + read;
+  const deliveredCount = deliveredOnly + read;
+  const totalCount = pending + failed + sentOnly + deliveredOnly + read;
+
+  const current = await prisma.broadcastCampaign.findUnique({
+    where: { id: campaignId },
+    select: { status: true },
+  });
+  let nextStatus = current?.status || 'SENDING';
+  if (totalCount > 0 && pending === 0 && ['SENDING', 'SCHEDULED'].includes(nextStatus)) {
+    nextStatus = failed === totalCount ? 'FAILED' : 'COMPLETED';
+  }
+
+  return prisma.broadcastCampaign.update({
+    where: { id: campaignId },
+    data: {
+      totalCount,
+      sentCount,
+      deliveredCount,
+      readCount: read,
+      failedCount: failed,
+      status: nextStatus,
+      ...(nextStatus === 'COMPLETED' || nextStatus === 'FAILED' ? { completedAt: new Date() } : {}),
+    },
+  });
+}
 
 export async function runBroadcastCampaign(input: {
   templateName: string;
@@ -311,71 +493,7 @@ export async function runBroadcastCampaign(input: {
 
   const today = new Date();
   today.setHours(0, 0, 0, 0);
-  const tomorrow = new Date(today);
-  tomorrow.setDate(tomorrow.getDate() + 1);
-
-  interface TargetRecipient {
-    mobile: string;
-    name: string;
-    code?: string | null;
-    city?: string | null;
-    product?: string;
-    amount?: string;
-    dueDate?: string;
-  }
-
-  const recipientMap = new Map<string, TargetRecipient>();
-
-  if (input.audience === 'CUSTOM_MOBILES') {
-    for (const raw of input.customMobiles || []) {
-      const m = raw.replace(/\D/g, '').slice(-10);
-      if (/^\d{10}$/.test(m)) {
-        recipientMap.set(m, { mobile: m, name: 'Customer' });
-      }
-    }
-  } else if (input.audience === 'ALL_CUSTOMERS') {
-    const customers = await prisma.customer.findMany({
-      include: { purchases: { take: 1, orderBy: { buyingDate: 'desc' } } },
-    });
-    for (const c of customers) {
-      if (/^\d{10}$/.test(c.mobile)) {
-        recipientMap.set(c.mobile, {
-          mobile: c.mobile,
-          name: c.name,
-          code: c.code,
-          city: c.city,
-          product: c.purchases[0]?.modelName || c.purchases[0]?.category || 'Products',
-        });
-      }
-    }
-  } else {
-    const instWhere: any = { status: 'PENDING' };
-    if (input.audience === 'OVERDUE_EMI') instWhere.dueDate = { lt: today };
-    else if (input.audience === 'DUE_TODAY') instWhere.dueDate = { gte: today, lt: tomorrow };
-
-    const installments = await prisma.emiInstallment.findMany({
-      where: instWhere,
-      orderBy: { dueDate: 'asc' },
-      include: { emiPlan: { include: { purchase: { include: { customer: true } } } } },
-    });
-
-    for (const inst of installments) {
-      const c = inst.emiPlan.purchase.customer;
-      if (/^\d{10}$/.test(c.mobile) && !recipientMap.has(c.mobile)) {
-        recipientMap.set(c.mobile, {
-          mobile: c.mobile,
-          name: c.name,
-          code: c.code,
-          city: c.city,
-          product: inst.emiPlan.purchase.modelName || inst.emiPlan.purchase.category || 'Product',
-          amount: inst.amount.toString(),
-          dueDate: inst.dueDate.toDateString(),
-        });
-      }
-    }
-  }
-
-  const targets = [...recipientMap.values()];
+  const targets = await resolveBroadcastAudience(input.audience, input.customMobiles);
   const exampleVals = Array.isArray(tpl.exampleValues) ? (tpl.exampleValues as string[]) : [];
   const varCount = Array.isArray(tpl.variables) ? tpl.variables.length : exampleVals.length;
   const results: Array<{ mobile: string; name: string; sent: boolean; whatsappMsgId?: string; error?: string }> = [];
@@ -546,7 +664,58 @@ export async function runInboundAutomation(input: {
 
   const customer = await prisma.customer.findUnique({ where: { mobile: cleanMobile } });
   const displayName = customer?.name || input.senderName || 'Customer';
-  const lower = input.text.toLowerCase();
+  const trimmedLower = input.text.trim().toLowerCase();
+  const lower = trimmedLower;
+
+  // Handle STOP / Unsubscribe opt-out replies immediately for Meta Marketing compliance
+  const stopWords = ['stop', 'stop offers', 'unsubscribe', 'opt out', 'optout', 'நிறுத்து'];
+  if (stopWords.some((w) => trimmedLower === w || trimmedLower.startsWith(`${w} `))) {
+    await prisma.customer.updateMany({
+      where: { mobile: cleanMobile },
+      data: { whatsappOptIn: false },
+    });
+    const optOutReply =
+      `Hello ${displayName}, you have been unsubscribed from Nathan & Co promotional offers on WhatsApp. You will still receive important EMI & service alerts. Reply START anytime to re-subscribe.`;
+    let whatsappMsgId: string | undefined;
+    let deliveryStatus: 'SENT' | 'FAILED' = 'SENT';
+    let errorDetail: string | null = null;
+    if (input.sendViaMeta !== false) {
+      try {
+        whatsappMsgId = await sendFreeformText(cleanMobile, optOutReply);
+      } catch (err: any) {
+        deliveryStatus = 'FAILED';
+        errorDetail = explainMetaApiError(err);
+      }
+    }
+    await prisma.whatsAppMessageLog.create({
+      data: {
+        direction: 'OUTBOUND',
+        mobile: cleanMobile,
+        customerName: displayName,
+        automationSlug: 'whatsapp_stop_opt_out',
+        messageBody: optOutReply,
+        whatsappMsgId,
+        status: deliveryStatus,
+        errorDetail,
+      },
+    });
+    return {
+      matched: true,
+      optedOut: true,
+      ruleSlug: 'whatsapp_stop_opt_out',
+      ruleName: 'Marketing Offer Opt-Out (STOP)',
+      replySent: deliveryStatus === 'SENT',
+      replyText: optOutReply,
+      whatsappMsgId,
+    };
+  }
+
+  if (['start', 'start offers', 'subscribe', 'optin'].includes(trimmedLower)) {
+    await prisma.customer.updateMany({
+      where: { mobile: cleanMobile },
+      data: { whatsappOptIn: true },
+    });
+  }
 
   const rules = await prisma.whatsAppAutomationRule.findMany({
     where: { isActive: true },
@@ -688,8 +857,9 @@ export async function handleMetaWebhookPayload(body: any) {
         continue;
       }
 
-      // 2. Delivery status webhooks (ReminderLog + WhatsAppMessageLog)
+      // 2. Delivery status webhooks (ReminderLog + WhatsAppMessageLog + BroadcastRecipient)
       const statuses = Array.isArray(value?.statuses) ? value.statuses : [];
+      const affectedCampaignIds = new Set<string>();
       for (const st of statuses) {
         if (!st?.id) continue;
         const normalized = String(st.status || '').toUpperCase();
@@ -701,6 +871,43 @@ export async function handleMetaWebhookPayload(body: any) {
           where: { whatsappMsgId: st.id },
           data: { status: normalized },
         });
+
+        const broadcastMatches = await prisma.broadcastRecipient.findMany({
+          where: { whatsappMsgId: st.id },
+          select: { id: true, campaignId: true, status: true },
+        });
+        if (broadcastMatches.length > 0) {
+          const rank: Record<string, number> = {
+            PENDING: 0,
+            FAILED: 1,
+            SENT: 2,
+            DELIVERED: 3,
+            READ: 4,
+          };
+          const errMsg = st.errors?.[0]?.title || st.errors?.[0]?.message || null;
+          for (const rec of broadcastMatches) {
+            const currentRank = rank[rec.status] ?? 0;
+            const nextRank = rank[normalized] ?? 0;
+            if (nextRank >= currentRank || normalized === 'FAILED') {
+              await prisma.broadcastRecipient.update({
+                where: { id: rec.id },
+                data: {
+                  status: normalized,
+                  ...(normalized === 'DELIVERED' ? { deliveredAt: new Date() } : {}),
+                  ...(normalized === 'READ' ? { readAt: new Date() } : {}),
+                  ...(normalized === 'FAILED' && errMsg ? { error: String(errMsg) } : {}),
+                },
+              });
+              affectedCampaignIds.add(rec.campaignId);
+            }
+          }
+        }
+      }
+
+      if (affectedCampaignIds.size > 0) {
+        for (const cid of affectedCampaignIds) {
+          await syncBroadcastCampaignCounters(cid);
+        }
       }
 
       // 3. Inbound WhatsApp messages -> self-hosted automation engine

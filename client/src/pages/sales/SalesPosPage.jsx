@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   faMagnifyingGlass,
@@ -9,6 +9,8 @@ import {
   faPrint,
   faCouch,
   faTv,
+  faUser,
+  faXmark,
 } from '@fortawesome/free-solid-svg-icons';
 import { PageHeader, Modal, FormSelect, FormInput } from '../../components';
 import { useItems } from '../../context/ItemsContext';
@@ -24,11 +26,29 @@ export default function SalesPosPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('All');
   const [selectedCustomerId, setSelectedCustomerId] = useState('walk-in');
+  const [customerSearch, setCustomerSearch] = useState('');
+  const [customerDropdownOpen, setCustomerDropdownOpen] = useState(false);
+  const customerPickerRef = useRef(null);
   const [paymentMode, setPaymentMode] = useState('UPI');
   const [discountPct, setDiscountPct] = useState(0);
   const [cart, setCart] = useState([]);
   const [saving, setSaving] = useState(false);
   const [generatedInvoice, setGeneratedInvoice] = useState(null);
+
+  useEffect(() => {
+    const handleOutsideClick = (e) => {
+      if (customerPickerRef.current && !customerPickerRef.current.contains(e.target)) {
+        setCustomerDropdownOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutsideClick);
+    return () => document.removeEventListener('mousedown', handleOutsideClick);
+  }, []);
+
+  const categoryOptions = useMemo(() => {
+    const unique = Array.from(new Set(items.map((i) => i.category).filter(Boolean))).sort();
+    return ['All', ...unique];
+  }, [items]);
 
   const filteredCatalog = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -36,34 +56,62 @@ export default function SalesPosPage() {
       if (categoryFilter !== 'All' && i.category !== categoryFilter) return false;
       if (!q) return true;
       return (
-        i.name.toLowerCase().includes(q) ||
-        i.code.toLowerCase().includes(q) ||
-        (i.brand || '').toLowerCase().includes(q)
+        (i.name || '').toLowerCase().includes(q) ||
+        (i.code || '').toLowerCase().includes(q) ||
+        (i.brand || '').toLowerCase().includes(q) ||
+        (i.barcode || '').toLowerCase().includes(q)
       );
     });
   }, [items, searchQuery, categoryFilter]);
+
+  const filteredCustomers = useMemo(() => {
+    const q = customerSearch.trim().toLowerCase();
+    if (!q) return customers.slice(0, 25);
+    return customers
+      .filter((c) => {
+        const name = (c.name || '').toLowerCase();
+        const mobile = String(c.mobile || c.phone || '').toLowerCase();
+        const code = (c.code || '').toLowerCase();
+        return name.includes(q) || mobile.includes(q) || code.includes(q);
+      })
+      .slice(0, 25);
+  }, [customers, customerSearch]);
 
   const addToCart = (item) => {
     if (item.stock <= 0) {
       toast.error(`${item.name} is currently out of stock!`);
       return;
     }
+    const existing = cart.find((c) => String(c.id) === String(item.id));
+    if (existing && existing.qty >= item.stock) {
+      toast.error(`Only ${item.stock} unit(s) of ${item.name} available in stock`);
+      return;
+    }
     setCart((prev) => {
-      const existing = prev.find((c) => c.id === item.id);
-      if (existing) {
-        return prev.map((c) => (c.id === item.id ? { ...c, qty: c.qty + 1 } : c));
+      const found = prev.find((c) => String(c.id) === String(item.id));
+      if (found) {
+        return prev.map((c) => (String(c.id) === String(item.id) ? { ...c, qty: c.qty + 1 } : c));
       }
       return [...prev, { ...item, qty: 1 }];
     });
   };
 
   const updateQty = (id, delta) => {
+    if (delta > 0) {
+      const line = cart.find((c) => String(c.id) === String(id));
+      if (line && line.qty + delta > line.stock) {
+        toast.error(`Only ${line.stock} unit(s) available in stock`);
+        return;
+      }
+    }
     setCart((prev) =>
-      prev.map((c) => (c.id === id ? { ...c, qty: c.qty + delta } : c)).filter((c) => c.qty > 0)
+      prev
+        .map((c) => (String(c.id) === String(id) ? { ...c, qty: c.qty + delta } : c))
+        .filter((c) => c.qty > 0)
     );
   };
 
-  const removeLine = (id) => setCart((prev) => prev.filter((c) => c.id !== id));
+  const removeLine = (id) => setCart((prev) => prev.filter((c) => String(c.id) !== String(id)));
 
   const summary = useMemo(() => {
     let gross = 0;
@@ -164,50 +212,68 @@ export default function SalesPosPage() {
                   type="text"
                   className="form-control"
                   style={{ paddingLeft: 34 }}
-                  placeholder="Filter by item name, SKU, or brand..."
+                  placeholder="Filter by item name, SKU, brand, or barcode..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                 />
               </div>
               <select
                 className="form-control"
-                style={{ maxWidth: 180 }}
+                style={{ maxWidth: 190 }}
                 value={categoryFilter}
                 onChange={(e) => setCategoryFilter(e.target.value)}
               >
-                <option value="All">All Categories</option>
-                <option value="Furniture">Furniture</option>
-                <option value="Electronics">Electronics</option>
-                <option value="Smart Gadgets">Smart Gadgets</option>
+                {categoryOptions.map((cat) => (
+                  <option key={cat} value={cat}>
+                    {cat === 'All' ? 'All Categories' : cat}
+                  </option>
+                ))}
               </select>
             </div>
             <div className="card-body">
               <div className="pos-product-grid">
-                {filteredCatalog.map((item) => (
+                {filteredCatalog.length === 0 ? (
                   <div
-                    key={item.id}
-                    className="pos-product-card"
-                    onClick={() => addToCart(item)}
-                    role="button"
-                    tabIndex={0}
-                    onKeyDown={(e) => e.key === 'Enter' && addToCart(item)}
+                    style={{
+                      gridColumn: '1 / -1',
+                      textAlign: 'center',
+                      padding: 28,
+                      color: 'var(--text-muted)',
+                    }}
                   >
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                      <span className="badge badge-primary" style={{ fontSize: 10.5 }}>
-                        <FontAwesomeIcon icon={item.category === 'Furniture' ? faCouch : faTv} />
-                        {item.subCategory || item.category}
-                      </span>
-                      <span style={{ fontSize: 11, color: item.stock <= 0 ? 'var(--danger)' : 'var(--text-muted)' }}>
-                        Qty: {item.stock}
-                      </span>
-                    </div>
-                    <div style={{ fontWeight: 600, fontSize: 13, lineHeight: 1.3 }}>{item.name}</div>
-                    <div style={{ marginTop: 'auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                      <strong style={{ color: 'var(--primary)' }}>{formatCurrency(item.sellingPrice)}</strong>
-                      <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>GST {item.gst}%</span>
-                    </div>
+                    No products match your search or category filter.
                   </div>
-                ))}
+                ) : (
+                  filteredCatalog.map((item) => (
+                    <div
+                      key={item.id}
+                      className="pos-product-card"
+                      onClick={() => addToCart(item)}
+                      role="button"
+                      tabIndex={0}
+                      onKeyDown={(e) => e.key === 'Enter' && addToCart(item)}
+                    >
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                        <span className="badge badge-primary" style={{ fontSize: 10.5 }}>
+                          <FontAwesomeIcon icon={item.category === 'Furniture' ? faCouch : faTv} />
+                          {item.subCategory || item.category}
+                        </span>
+                        <span style={{ fontSize: 11, color: item.stock <= 0 ? 'var(--danger)' : 'var(--text-muted)' }}>
+                          Qty: {item.stock}
+                        </span>
+                      </div>
+                      <div style={{ fontWeight: 600, fontSize: 13, lineHeight: 1.3 }}>{item.name}</div>
+                      <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>
+                        {item.brand ? `${item.brand} • ` : ''}
+                        {item.code}
+                      </div>
+                      <div style={{ marginTop: 'auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                        <strong style={{ color: 'var(--primary)' }}>{formatCurrency(item.sellingPrice)}</strong>
+                        <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>GST {item.gst}%</span>
+                      </div>
+                    </div>
+                  ))
+                )}
               </div>
             </div>
           </div>
@@ -282,20 +348,190 @@ export default function SalesPosPage() {
             <h3 className="card-title">Checkout &amp; Payment</h3>
           </div>
           <div className="card-body">
-            <FormSelect
-              label="Customer"
-              name="customer"
-              required
-              value={selectedCustomerId}
-              onChange={(e) => setSelectedCustomerId(e.target.value)}
-              options={[
-                { value: 'walk-in', label: 'Walk-in Counter Customer' },
-                ...customers.map((c) => ({
-                  value: String(c.id),
-                  label: `${c.name} (${c.mobile || c.phone})`,
-                })),
-              ]}
-            />
+            <div className="form-group" ref={customerPickerRef}>
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  marginBottom: 6,
+                }}
+              >
+                <label className="form-label" htmlFor="pos-customer-search" style={{ margin: 0 }}>
+                  Customer<span className="required-star">*</span>
+                </label>
+                <button
+                  type="button"
+                  className={`btn btn-sm ${selectedCustomerId === 'walk-in' ? 'btn-primary' : 'btn-outline'}`}
+                  style={{ padding: '3px 10px', fontSize: 11.5 }}
+                  onClick={() => {
+                    setSelectedCustomerId('walk-in');
+                    setCustomerSearch('');
+                    setCustomerDropdownOpen(false);
+                  }}
+                >
+                  <FontAwesomeIcon icon={faUser} />
+                  <span>Walk-in</span>
+                </button>
+              </div>
+
+              <div className="dropdown-wrapper">
+                <div style={{ position: 'relative' }}>
+                  <FontAwesomeIcon
+                    icon={faMagnifyingGlass}
+                    style={{
+                      position: 'absolute',
+                      left: 10,
+                      top: '50%',
+                      transform: 'translateY(-50%)',
+                      color: 'var(--text-muted)',
+                      fontSize: 12.5,
+                    }}
+                  />
+                  <input
+                    id="pos-customer-search"
+                    type="text"
+                    className="form-control"
+                    style={{ paddingLeft: 30, paddingRight: customerSearch ? 30 : 12 }}
+                    placeholder="Quick search customer name or mobile..."
+                    value={customerSearch}
+                    onFocus={() => setCustomerDropdownOpen(true)}
+                    onChange={(e) => {
+                      setCustomerSearch(e.target.value);
+                      setCustomerDropdownOpen(true);
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Escape') {
+                        setCustomerDropdownOpen(false);
+                      } else if (e.key === 'Enter' && filteredCustomers.length > 0) {
+                        e.preventDefault();
+                        const top = filteredCustomers[0];
+                        setSelectedCustomerId(String(top.id));
+                        setCustomerSearch('');
+                        setCustomerDropdownOpen(false);
+                      }
+                    }}
+                  />
+                  {customerSearch && (
+                    <button
+                      type="button"
+                      aria-label="Clear customer search"
+                      onClick={() => setCustomerSearch('')}
+                      style={{
+                        position: 'absolute',
+                        right: 8,
+                        top: '50%',
+                        transform: 'translateY(-50%)',
+                        border: 'none',
+                        background: 'transparent',
+                        color: 'var(--text-muted)',
+                        cursor: 'pointer',
+                        padding: 4,
+                      }}
+                    >
+                      <FontAwesomeIcon icon={faXmark} />
+                    </button>
+                  )}
+                </div>
+
+                {customerDropdownOpen && (
+                  <div className="search-results-dropdown">
+                    <div
+                      className="search-result-item"
+                      onClick={() => {
+                        setSelectedCustomerId('walk-in');
+                        setCustomerSearch('');
+                        setCustomerDropdownOpen(false);
+                      }}
+                      style={{
+                        fontWeight: selectedCustomerId === 'walk-in' ? 700 : 500,
+                        borderBottom: '1px solid var(--border)',
+                        marginBottom: 4,
+                      }}
+                    >
+                      <div>
+                        <div style={{ fontSize: 13 }}>Walk-in Counter Customer</div>
+                        <div style={{ fontSize: 11.5, color: 'var(--text-muted)' }}>
+                          Instant counter sale without profile
+                        </div>
+                      </div>
+                      {selectedCustomerId === 'walk-in' && (
+                        <span className="badge badge-primary">Selected</span>
+                      )}
+                    </div>
+
+                    {filteredCustomers.length === 0 ? (
+                      <div style={{ padding: '10px 12px', fontSize: 12.5, color: 'var(--text-muted)' }}>
+                        No customers match &ldquo;{customerSearch}&rdquo;.
+                      </div>
+                    ) : (
+                      filteredCustomers.map((c) => {
+                        const isSelected = String(selectedCustomerId) === String(c.id);
+                        return (
+                          <div
+                            key={c.id}
+                            className="search-result-item"
+                            onClick={() => {
+                              setSelectedCustomerId(String(c.id));
+                              setCustomerSearch('');
+                              setCustomerDropdownOpen(false);
+                            }}
+                            style={{
+                              background: isSelected ? 'var(--table-hover)' : undefined,
+                            }}
+                          >
+                            <div>
+                              <div style={{ fontSize: 13, fontWeight: 600 }}>{c.name}</div>
+                              <div style={{ fontSize: 11.5, color: 'var(--text-muted)' }}>
+                                {c.mobile || c.phone || '-'}
+                                {c.city ? ` • ${c.city}` : ''}
+                              </div>
+                            </div>
+                            {isSelected && <span className="badge badge-success">Active</span>}
+                          </div>
+                        );
+                      })
+                    )}
+                  </div>
+                )}
+              </div>
+
+              <div
+                style={{
+                  marginTop: 8,
+                  padding: '8px 10px',
+                  borderRadius: 8,
+                  border: '1px solid var(--border)',
+                  background: 'var(--bg)',
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  gap: 8,
+                  fontSize: 12.5,
+                }}
+              >
+                <div style={{ minWidth: 0 }}>
+                  <div style={{ fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                    {selectedCustomer ? selectedCustomer.name : 'Walk-in Counter Customer'}
+                  </div>
+                  <div style={{ fontSize: 11.5, color: 'var(--text-muted)' }}>
+                    {selectedCustomer
+                      ? `${selectedCustomer.mobile || selectedCustomer.phone || '-'}${selectedCustomer.city ? ` • ${selectedCustomer.city}` : ''}`
+                      : 'Counter Billing (No customer profile)'}
+                  </div>
+                </div>
+                {selectedCustomer && (
+                  <button
+                    type="button"
+                    className="btn btn-outline btn-sm"
+                    style={{ padding: '2px 8px', fontSize: 11 }}
+                    onClick={() => setSelectedCustomerId('walk-in')}
+                  >
+                    Reset
+                  </button>
+                )}
+              </div>
+            </div>
 
             <div className="grid-form-2">
               <FormSelect

@@ -46,6 +46,24 @@ export function CustomerListPage() {
           { key: 'totalPurchases', label: 'Purchases', type: 'currency', align: 'right' },
           { key: 'outstanding', label: 'EMI Pending', type: 'currency', align: 'right' },
           { key: 'kycStatus', label: 'KYC', type: 'status' },
+          {
+            key: 'whatsappOptIn',
+            label: 'Offers',
+            render: (v) => (
+              <span
+                style={{
+                  fontSize: 11.5,
+                  fontWeight: 600,
+                  padding: '2px 8px',
+                  borderRadius: 999,
+                  background: v === false ? '#FEE2E2' : '#DCFCE7',
+                  color: v === false ? '#991B1B' : '#166534',
+                }}
+              >
+                {v === false ? 'Opt-Out' : 'Opt-In'}
+              </span>
+            ),
+          },
           { key: 'status', label: 'Status', type: 'status' },
         ]}
         data={customers}

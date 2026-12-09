@@ -33,6 +33,7 @@ const emiSchema = z
       downPayment: z.number().min(0).default(0),
       warrantyEnd: z.coerce.date().optional(),
       deliveryDate: z.coerce.date().optional(),
+      erpItemId: z.string().nullish().transform((v) => v?.trim() || undefined),
       attributes: z.record(z.string(), z.unknown()).optional(),
     }),
     emiPlan: z.object({

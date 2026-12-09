@@ -25,6 +25,7 @@ import {
   StatCard,
 } from '../../components';
 import { useToast } from '../../context/ToastContext';
+import OfferBroadcastPanel from '../../components/OfferBroadcastPanel';
 import api from '../../api/axios';
 
 const EMPTY_TEMPLATE = {
@@ -73,12 +74,6 @@ export default function WhatsAppHubPage() {
   const [simText, setSimText] = useState('EMI balance');
   const [simSendMeta, setSimSendMeta] = useState(false);
   const [simResult, setSimResult] = useState(null);
-
-  // Broadcast state
-  const [broadcastTpl, setBroadcastTpl] = useState('emi_reminder_before_due');
-  const [broadcastAudience, setBroadcastAudience] = useState('ACTIVE_EMI');
-  const [broadcastMobiles, setBroadcastMobiles] = useState('6382564062');
-  const [broadcastSummary, setBroadcastSummary] = useState(null);
 
   const { data: logs = [] } = useQuery({
     queryKey: ['whatsappLogs'],
@@ -233,26 +228,6 @@ export default function WhatsAppHubPage() {
       );
     },
     onError: (err) => toast.error(err.response?.data?.error || 'Simulation failed'),
-  });
-
-  const broadcastMutation = useMutation({
-    mutationFn: () =>
-      api.post('/whatsapp/broadcast', {
-        templateName: broadcastTpl,
-        audience: broadcastAudience,
-        customMobiles: broadcastMobiles
-          .split(',')
-          .map((s) => s.trim())
-          .filter(Boolean),
-      }),
-    onSuccess: (res) => {
-      setBroadcastSummary(res.data);
-      queryClient.invalidateQueries({ queryKey: ['whatsappMessages'] });
-      toast.success(
-        `Broadcast finished: ${res.data?.sentCount || 0}/${res.data?.totalTargets || 0} sent`
-      );
-    },
-    onError: (err) => toast.error(err.response?.data?.error || 'Broadcast failed'),
   });
 
   const handleSaveCustomTemplate = () => {
@@ -817,64 +792,11 @@ export default function WhatsAppHubPage() {
       )}
 
       {activeTab === 'broadcast' && (
-        <div className="card">
-          <div className="card-header">
-            <h3 className="card-title">Self-Hosted WhatsApp Broadcast Campaign</h3>
-          </div>
-          <div className="card-body">
-            <div className="grid-form-2">
-              <FormSelect
-                label="Template"
-                name="broadcastTpl"
-                value={broadcastTpl}
-                onChange={(e) => setBroadcastTpl(e.target.value)}
-                options={templates.map((t) => ({
-                  value: t.name,
-                  label: `${t.title} (${t.name} • ${t.metaStatus})`,
-                }))}
-              />
-              <FormSelect
-                label="Target Audience"
-                name="broadcastAudience"
-                value={broadcastAudience}
-                onChange={(e) => setBroadcastAudience(e.target.value)}
-                options={[
-                  { value: 'ACTIVE_EMI', label: 'Active EMI Customers (Pending Installments)' },
-                  { value: 'OVERDUE_EMI', label: 'Overdue EMI Customers' },
-                  { value: 'DUE_TODAY', label: 'EMI Due Today' },
-                  { value: 'ALL_CUSTOMERS', label: 'All Registered Customers' },
-                  { value: 'CUSTOM_MOBILES', label: 'Custom 10-Digit Numbers' },
-                ]}
-              />
-            </div>
-            {broadcastAudience === 'CUSTOM_MOBILES' && (
-              <FormInput
-                label="Comma-Separated 10-Digit Mobile Numbers"
-                name="broadcastMobiles"
-                value={broadcastMobiles}
-                onChange={(e) => setBroadcastMobiles(e.target.value)}
-                placeholder="6382564062, 9876543210"
-              />
-            )}
-            <div style={{ marginTop: 14 }}>
-              <button
-                type="button"
-                className="btn btn-primary"
-                disabled={broadcastMutation.isPending}
-                onClick={() => broadcastMutation.mutate()}
-              >
-                <FontAwesomeIcon icon={faBullhorn} />
-                <span>{broadcastMutation.isPending ? 'Broadcasting...' : 'Send Broadcast Campaign'}</span>
-              </button>
-            </div>
-            {broadcastSummary && (
-              <div style={{ marginTop: 16, fontSize: 13.5 }}>
-                <strong>Result:</strong> Sent {broadcastSummary.sentCount} of {broadcastSummary.totalTargets}{' '}
-                targets (Failed: {broadcastSummary.failedCount}).
-              </div>
-            )}
-          </div>
-        </div>
+        <OfferBroadcastPanel
+          templates={templates}
+          onSyncMeta={() => syncMutation.mutate()}
+          isSyncing={syncMutation.isPending}
+        />
       )}
 
       {activeTab === 'messages' && (

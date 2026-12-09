@@ -46,7 +46,9 @@ export default function FinanceSection({
             <option value="">-- Select Scheme --</option>
             {filteredSchemes.map((s) => (
               <option key={s.id} value={s.schemeName}>
-                {s.schemeName}
+                {`${s.schemeName} (${Number(s.interestRate || 0)}% • ${s.interestType} • ₹${Number(
+                  s.processingFee || 0
+                ).toLocaleString('en-IN')})`}
               </option>
             ))}
           </select>
@@ -152,7 +154,10 @@ export default function FinanceSection({
       <div>
         <span className={`${labelClass} block mb-2`}>Total Months / Tenure</span>
         <div className="flex flex-wrap gap-2">
-          {TENURES.map((m) => {
+          {(TENURES.includes(Number(emi.tenureMonths)) || !emi.tenureMonths
+            ? TENURES
+            : [...TENURES, Number(emi.tenureMonths)].sort((a, b) => a - b)
+          ).map((m) => {
             const active = Number(emi.tenureMonths) === m;
             return (
               <button

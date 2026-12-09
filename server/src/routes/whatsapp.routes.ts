@@ -14,6 +14,7 @@ import {
   createCustomTemplate,
   ensureSeededTemplatesAndAutomations,
   handleMetaWebhookPayload,
+  resolveBroadcastAudience,
   runBroadcastCampaign,
   runInboundAutomation,
   submitStoredTemplateToMeta,
@@ -21,6 +22,7 @@ import {
   verifyMetaWebhookSignatureIfConfigured,
 } from '../services/whatsappAutomationService';
 import { explainMetaApiError } from '../services/wacrmValidators';
+import { dispatchBroadcastCampaign } from '../jobs/broadcastJob';
 import { runDailyReminderCheck } from '../jobs/scheduler';
 
 const router = Router();
@@ -373,7 +375,7 @@ router.post('/automations/simulate-inbound', auth, roleCheck('OWNER', 'MANAGER',
   }
 });
 
-// Self-hosted Broadcast Campaign
+// Self-hosted Broadcast Campaign (Legacy sync endpoint)
 router.post('/broadcast', auth, roleCheck('OWNER', 'MANAGER'), async (req, res) => {
   try {
     const { templateName, audience, customMobiles, paramsOverride } = req.body;
@@ -385,6 +387,256 @@ router.post('/broadcast', auth, roleCheck('OWNER', 'MANAGER'), async (req, res) 
       paramsOverride,
     });
     return res.json({ success: true, ...result });
+  } catch (e: any) {
+    return res.status(400).json({ error: e.message });
+  }
+});
+
+// Upload Offer Poster Image -> stored in PostgreSQL & served publicly for Meta Cloud API
+router.post('/media/upload', auth, roleCheck('OWNER', 'MANAGER'), async (req, res) => {
+  try {
+    const { filename = 'offer-poster.jpg', mimeType = 'image/jpeg', dataBase64 } = req.body as {
+      filename?: string;
+      mimeType?: string;
+      dataBase64?: string;
+    };
+    const allowed = new Set(['image/jpeg', 'image/jpg', 'image/png', 'image/webp']);
+    const normalizedMime = mimeType === 'image/jpg' ? 'image/jpeg' : String(mimeType).toLowerCase();
+    if (!allowed.has(normalizedMime)) {
+      return res.status(400).json({ error: 'Only JPG, PNG, or WEBP poster images are supported.' });
+    }
+    if (!dataBase64) {
+      return res.status(400).json({ error: 'Image file data is required.' });
+    }
+    const cleanBase64 = String(dataBase64).replace(/^data:[^;]+;base64,/, '');
+    const buffer = Buffer.from(cleanBase64, 'base64');
+    if (!buffer.length || buffer.length > 5 * 1024 * 1024) {
+      return res.status(400).json({ error: 'Poster image must be between 1 KB and 5 MB.' });
+    }
+
+    const media = await prisma.broadcastMedia.create({
+      data: {
+        filename: String(filename).slice(0, 120),
+        mimeType: normalizedMime,
+        data: buffer,
+        sizeBytes: buffer.length,
+        createdBy: req.user?.id || null,
+      },
+    });
+
+    const ext = normalizedMime === 'image/png' ? '.png' : normalizedMime === 'image/webp' ? '.webp' : '.jpg';
+    const configuredBase = (process.env.PUBLIC_API_URL || '').trim().replace(/\/$/, '');
+    const requestBase = `${req.protocol}://${req.get('host')}`;
+    const baseUrl = configuredBase || requestBase;
+    const publicUrl = `${baseUrl}/api/whatsapp/media/${media.id}${ext}`;
+
+    return res.json({
+      id: media.id,
+      url: publicUrl,
+      filename: media.filename,
+      mimeType: media.mimeType,
+      sizeBytes: media.sizeBytes,
+    });
+  } catch (e: any) {
+    return res.status(400).json({ error: e.message || 'Failed to upload poster' });
+  }
+});
+
+// Public image streaming endpoint so Meta WhatsApp servers and previews can fetch offer posters
+router.get('/media/:id', async (req, res) => {
+  try {
+    const cleanId = String(req.params.id || '').replace(/\.(jpg|jpeg|png|webp)$/i, '');
+    const media = await prisma.broadcastMedia.findUnique({ where: { id: cleanId } });
+    if (!media) return res.status(404).send('Image not found');
+    res.setHeader('Content-Type', media.mimeType);
+    res.setHeader('Content-Length', String(media.sizeBytes));
+    res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+    res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
+    return res.send(Buffer.from(media.data));
+  } catch {
+    return res.status(404).send('Image not found');
+  }
+});
+
+// Live audience counts (deduplicated & opt-in filtered) for Broadcast Campaign builder
+router.get('/audience-counts', auth, roleCheck('OWNER', 'MANAGER'), async (_req, res) => {
+  try {
+    const keys = [
+      'ALL_CUSTOMERS',
+      'MOBILE',
+      'HOME_APPLIANCE',
+      'FURNITURE',
+      'EMI_ACTIVE',
+      'LAST_6_MONTHS',
+      'INACTIVE_90D',
+      'OVERDUE_EMI',
+      'DUE_TODAY',
+    ] as const;
+
+    const results = await Promise.all(keys.map((k) => resolveBroadcastAudience(k)));
+    const counts: Record<string, number> = {};
+    keys.forEach((k, i) => {
+      counts[k] = results[i].length;
+    });
+    const optedOutCount = await prisma.customer.count({ where: { whatsappOptIn: false } });
+    return res.json({ counts, optedOutCount, estimatedCostPerMsg: 0.88 });
+  } catch (e: any) {
+    return res.status(500).json({ error: e.message });
+  }
+});
+
+// List Broadcast Campaigns (with persisted live progress counts)
+router.get('/campaigns', auth, async (_req, res) => {
+  const campaigns = await prisma.broadcastCampaign.findMany({
+    orderBy: { createdAt: 'desc' },
+    take: 25,
+  });
+  return res.json(campaigns);
+});
+
+// Single Campaign detail & recipient delivery statuses
+router.get('/campaigns/:id', auth, async (req, res) => {
+  const campaign = await prisma.broadcastCampaign.findUnique({
+    where: { id: String(req.params.id) },
+    include: {
+      recipients: {
+        orderBy: { updatedAt: 'desc' },
+        take: 200,
+      },
+    },
+  });
+  if (!campaign) return res.status(404).json({ error: 'Campaign not found' });
+  return res.json(campaign);
+});
+
+// 1-Click Queued Offer Broadcast Campaign Launch
+router.post('/campaigns', auth, roleCheck('OWNER', 'MANAGER'), async (req, res) => {
+  try {
+    await ensureSeededTemplatesAndAutomations();
+    const {
+      title,
+      templateName,
+      language,
+      imageUrl,
+      audienceType = 'ALL_CUSTOMERS',
+      customMobiles = [],
+      scheduledAt,
+      allowUnapproved = false,
+    } = req.body as {
+      title?: string;
+      templateName?: string;
+      language?: string;
+      imageUrl?: string;
+      audienceType?: string;
+      customMobiles?: string[];
+      scheduledAt?: string | null;
+      allowUnapproved?: boolean;
+    };
+
+    if (!templateName) return res.status(400).json({ error: 'Please select an approved WhatsApp template.' });
+
+    const tpl = language
+      ? await prisma.whatsAppTemplate.findUnique({
+          where: { name_language: { name: templateName, language } },
+        })
+      : await prisma.whatsAppTemplate.findFirst({ where: { name: templateName } });
+
+    if (!tpl) {
+      return res.status(404).json({ error: `Template "${templateName}" not found.` });
+    }
+    if (tpl.metaStatus !== 'APPROVED' && !allowUnapproved) {
+      return res.status(400).json({
+        error: `Template "${tpl.name}" is currently "${tpl.metaStatus}". Sync from Meta after approval before broadcasting, or test with verified numbers.`,
+      });
+    }
+
+    const cleanImageUrl = (imageUrl || '').trim() || null;
+    if (tpl.headerFormat === 'IMAGE' && (!cleanImageUrl || !/^https?:\/\//i.test(cleanImageUrl))) {
+      return res.status(400).json({
+        error: 'Upload an Offer Poster image or enter a valid public HTTPS image URL for this template.',
+      });
+    }
+
+    const targets = await resolveBroadcastAudience(audienceType, customMobiles);
+    if (targets.length === 0) {
+      return res.status(400).json({
+        error: 'No opted-in customers found in the selected audience (or customers have replied STOP).',
+      });
+    }
+
+    let parsedSchedule: Date | null = null;
+    if (scheduledAt) {
+      const d = new Date(scheduledAt);
+      if (Number.isNaN(d.getTime())) {
+        return res.status(400).json({ error: 'Invalid schedule date/time.' });
+      }
+      if (d.getTime() > Date.now() + 15000) {
+        parsedSchedule = d;
+      }
+    }
+
+    const estimatedCost = Number((targets.length * 0.88).toFixed(2));
+    const campaign = await prisma.broadcastCampaign.create({
+      data: {
+        title: title?.trim() || `${tpl.title} — ${new Date().toLocaleDateString('en-IN')}`,
+        templateName: tpl.name,
+        language: tpl.language,
+        imageUrl: cleanImageUrl,
+        audienceType: String(audienceType).toUpperCase(),
+        totalCount: targets.length,
+        estimatedCost,
+        status: parsedSchedule ? 'SCHEDULED' : 'SENDING',
+        scheduledAt: parsedSchedule,
+        startedAt: parsedSchedule ? null : new Date(),
+        createdBy: req.user?.id || null,
+      },
+    });
+
+    await prisma.broadcastRecipient.createMany({
+      data: targets.map((t) => ({
+        campaignId: campaign.id,
+        customerId: t.customerId || null,
+        customerName: t.name,
+        mobile: t.mobile,
+        status: 'PENDING',
+      })),
+      skipDuplicates: true,
+    });
+
+    const dispatch = await dispatchBroadcastCampaign(campaign.id, parsedSchedule);
+    return res.json({
+      success: true,
+      campaignId: campaign.id,
+      total: targets.length,
+      estimatedCost,
+      dispatchMode: dispatch.mode,
+      campaign,
+    });
+  } catch (e: any) {
+    return res.status(400).json({ error: e.message || 'Failed to start campaign' });
+  }
+});
+
+// Retry failed recipients in a campaign
+router.post('/campaigns/:id/retry-failed', auth, roleCheck('OWNER', 'MANAGER'), async (req, res) => {
+  try {
+    const campaign = await prisma.broadcastCampaign.findUnique({ where: { id: String(req.params.id) } });
+    if (!campaign) return res.status(404).json({ error: 'Campaign not found' });
+
+    const reset = await prisma.broadcastRecipient.updateMany({
+      where: { campaignId: campaign.id, status: 'FAILED' },
+      data: { status: 'PENDING', error: null },
+    });
+    if (reset.count === 0) {
+      return res.status(400).json({ error: 'No failed recipients to retry in this campaign.' });
+    }
+
+    await prisma.broadcastCampaign.update({
+      where: { id: campaign.id },
+      data: { status: 'SENDING', completedAt: null },
+    });
+    const dispatch = await dispatchBroadcastCampaign(campaign.id, null);
+    return res.json({ success: true, retriedCount: reset.count, dispatchMode: dispatch.mode });
   } catch (e: any) {
     return res.status(400).json({ error: e.message });
   }

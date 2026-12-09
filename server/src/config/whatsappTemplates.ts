@@ -1,10 +1,11 @@
 export interface ErpTemplateDefinition {
   name: string;
-  module: 'Visiting & KYC' | 'Purchasing & POS' | 'EMI & Finance' | 'Delivery & Returns' | 'Supplier PO';
+  module: 'Visiting & KYC' | 'Purchasing & POS' | 'EMI & Finance' | 'Delivery & Returns' | 'Supplier PO' | 'Offers & Broadcast';
   title: string;
   description: string;
   language: 'en' | 'ta';
   category: 'UTILITY' | 'MARKETING';
+  headerFormat?: 'NONE' | 'TEXT' | 'IMAGE';
   headerText: string;
   bodyText: string;
   footerText: string;
@@ -231,6 +232,38 @@ export const ERP_WHATSAPP_TEMPLATES: ErpTemplateDefinition[] = [
     footerText: 'Nathan Agencies • Procurement Desk',
     variables: ['Supplier Name', 'PO Number', 'PO Date', 'Items Count', 'Order Total'],
     exampleValues: ['Sri Murugan Mobiles Dist.', 'PO-2026-031', '04 Dec 2026', '12', '245000'],
+  },
+
+  // 6. Festival Offer Broadcasts (Marketing + Image Header)
+  {
+    name: 'nathan_festival_offer',
+    module: 'Offers & Broadcast',
+    title: 'Festival Offer Poster (English)',
+    description: 'Marketing offer broadcast with festival poster image header and customer greeting.',
+    language: 'en',
+    category: 'MARKETING',
+    headerFormat: 'IMAGE',
+    headerText: '[Festival Offer Poster Image]',
+    bodyText:
+      'Vanakkam {{1}}, Special Festival Offer at Nathan Agencies! Upto 70% off on Mobiles, Home Appliances & GP Furnitures with easy 0% EMI. Limited period offer — visit our Thuckalay showroom today! - Nathan Agencies',
+    footerText: 'Reply STOP to stop offers',
+    variables: ['Customer Name'],
+    exampleValues: ['Arun Kumar'],
+  },
+  {
+    name: 'nathan_festival_offer_ta',
+    module: 'Offers & Broadcast',
+    title: 'Festival Offer Poster (Tamil)',
+    description: 'Tamil marketing offer broadcast with festival poster image header.',
+    language: 'ta',
+    category: 'MARKETING',
+    headerFormat: 'IMAGE',
+    headerText: '[திருவிழா சலுகை போஸ்டர்]',
+    bodyText:
+      'வணக்கம் {{1}}, Nathan Agencies-ல் சிறப்பு திருவிழா சலுகை! Furniture, Home Appliances & Mobiles மீது 70% வரை தள்ளுபடி மற்றும் சுலபமான EMI வசதி. உடனே நாதன் ஏஜென்சீஸ், தக்கலை ஷோரூம் வாருங்கள்!',
+    footerText: 'Reply STOP to stop offers',
+    variables: ['Customer Name'],
+    exampleValues: ['அருண் குமார்'],
   },
 ];
 

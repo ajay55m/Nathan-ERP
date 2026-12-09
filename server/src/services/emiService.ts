@@ -16,6 +16,7 @@ export interface CreateEmiInput {
     downPayment: number;
     warrantyEnd?: Date;
     deliveryDate?: Date;
+    erpItemId?: string;
     attributes?: Prisma.InputJsonValue;
   };
   emiPlan: {
@@ -57,8 +58,16 @@ export const createEmiWithInstallments = async (data: CreateEmiInput) => {
 
   const monthlyEmi = calc.monthlyEmi;
 
+  const { erpItemId, ...purchaseData } = data.purchase;
+
   return prisma.$transaction(async (tx) => {
-    const purchase = await tx.purchase.create({ data: data.purchase });
+    const purchase = await tx.purchase.create({ data: purchaseData });
+    if (erpItemId) {
+      await tx.erpItem.updateMany({
+        where: { id: erpItemId, stock: { gt: 0 } },
+        data: { stock: { decrement: 1 } },
+      });
+    }
     const plan = await tx.emiPlan.create({
       data: {
         purchaseId: purchase.id,
