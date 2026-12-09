@@ -215,3 +215,78 @@ export default function SettingsUsersPage() {
     </div>
   );
 }
+
+const SHOP_SETTINGS_KEY = 'nathan_shop_settings_v1';
+
+export function ShopSettingsPage() {
+  const toast = useToast();
+  const [shop, setShop] = useState(() => {
+    try {
+      const saved = localStorage.getItem(SHOP_SETTINGS_KEY);
+      return saved
+        ? JSON.parse(saved)
+        : {
+            shopName: 'Nathan Agencies (Nathan & Co)',
+            tagline: 'Mobiles • Home Appliances • GP Furnitures',
+            gstin: '33AAACN1234F1Z5',
+            phone: '9876543210',
+            whatsapp: '9876543210',
+            address: 'Near Head Post Office, Main Road, Thuckalay, Kanyakumari - 629175',
+            graceDays: '3',
+            defaultLateFee: '250',
+            invoiceFooter: 'Thank you for shopping at Nathan Agencies!',
+          };
+    } catch {
+      return {
+        shopName: 'Nathan Agencies (Nathan & Co)',
+        tagline: 'Mobiles • Home Appliances • GP Furnitures',
+        gstin: '33AAACN1234F1Z5',
+        phone: '9876543210',
+        whatsapp: '9876543210',
+        address: 'Near Head Post Office, Main Road, Thuckalay, Kanyakumari - 629175',
+        graceDays: '3',
+        defaultLateFee: '250',
+        invoiceFooter: 'Thank you for shopping at Nathan Agencies!',
+      };
+    }
+  });
+
+  const handleSave = (e) => {
+    e.preventDefault();
+    localStorage.setItem(SHOP_SETTINGS_KEY, JSON.stringify(shop));
+    toast.success('Shop settings saved');
+  };
+
+  return (
+    <div>
+      <PageHeader
+        title="Showroom & Billing Settings"
+        subtitle="Configure Nathan Agencies branch details, GSTIN, WhatsApp support desk, and EMI grace days."
+        breadcrumb={[{ label: 'Settings' }, 'Shop Settings']}
+      />
+      <form className="card" onSubmit={handleSave}>
+        <div className="card-header">
+          <h3 className="card-title">Store Profile &amp; Preferences</h3>
+        </div>
+        <div className="card-body">
+          <div className="grid-form-2">
+            <FormInput label="Showroom / Business Name" name="shopName" value={shop.shopName} onChange={(e) => setShop((p) => ({ ...p, shopName: e.target.value }))} />
+            <FormInput label="Tagline / Segments" name="tagline" value={shop.tagline} onChange={(e) => setShop((p) => ({ ...p, tagline: e.target.value }))} />
+            <FormInput label="GSTIN" name="gstin" value={shop.gstin} onChange={(e) => setShop((p) => ({ ...p, gstin: e.target.value.toUpperCase() }))} />
+            <FormInput label="Support Phone" name="phone" value={shop.phone} onChange={(e) => setShop((p) => ({ ...p, phone: e.target.value }))} />
+            <FormInput label="WhatsApp Desk Number" name="whatsapp" value={shop.whatsapp} onChange={(e) => setShop((p) => ({ ...p, whatsapp: e.target.value }))} />
+            <FormInput label="EMI Grace Period (Days)" name="graceDays" type="number" value={shop.graceDays} onChange={(e) => setShop((p) => ({ ...p, graceDays: e.target.value }))} />
+            <FormInput label="Default Late Fee (₹)" name="defaultLateFee" type="number" value={shop.defaultLateFee} onChange={(e) => setShop((p) => ({ ...p, defaultLateFee: e.target.value }))} />
+            <FormInput label="Invoice Footer Note" name="invoiceFooter" value={shop.invoiceFooter} onChange={(e) => setShop((p) => ({ ...p, invoiceFooter: e.target.value }))} />
+          </div>
+          <FormInput label="Showroom Address" name="address" value={shop.address} onChange={(e) => setShop((p) => ({ ...p, address: e.target.value }))} />
+          <div style={{ marginTop: 14, display: 'flex', justifyContent: 'flex-end' }}>
+            <button type="submit" className="btn btn-primary">
+              Save Shop Settings
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  );
+}

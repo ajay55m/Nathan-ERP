@@ -79,8 +79,10 @@ import {
   ProfitLossPage,
 } from './pages/accounts/AccountsPages';
 import ReportsPage from './pages/reports/ReportsPage';
+import FurnitureOrdersPage from './pages/furniture/FurnitureOrdersPage';
+import MastersSettingsPage from './pages/settings/MastersSettingsPage';
 import SettingsMenusPage from './pages/settings/SettingsMenusPage';
-import SettingsUsersPage from './pages/settings/SettingsUsersPage';
+import SettingsUsersPage, { ShopSettingsPage } from './pages/settings/SettingsUsersPage';
 import SettingsPermissionsPage from './pages/settings/SettingsPermissionsPage';
 import CustomMenuPage from './pages/settings/CustomMenuPage';
 
@@ -218,12 +220,19 @@ export default function App() {
                         <Route path="reports/stock" element={<ReportsPage key="rep-stock" reportType="stock" />} />
                         <Route path="reports/emi" element={<ReportsPage key="rep-emi" reportType="emi" />} />
                         <Route path="reports/profit" element={<ReportsPage key="rep-profit" reportType="profit" />} />
+                        <Route path="reports/gst" element={<ReportsPage key="rep-gst" reportType="tax" />} />
+
+                        {/* Furniture Orders */}
+                        <Route path="furniture/custom" element={<FurnitureOrdersPage key="fur-custom" defaultTab="custom" />} />
+                        <Route path="furniture/ready" element={<FurnitureOrdersPage key="fur-ready" defaultTab="ready" />} />
 
                         {/* Settings */}
                         <Route path="settings" element={<Navigate to="/settings/menus" replace />} />
+                        <Route path="settings/masters" element={<MastersSettingsPage />} />
                         <Route path="settings/menus" element={<SettingsMenusPage />} />
                         <Route path="settings/users" element={<SettingsUsersPage />} />
                         <Route path="settings/permissions" element={<SettingsPermissionsPage />} />
+                        <Route path="settings/shop" element={<ShopSettingsPage />} />
                         <Route path="custom/*" element={<CustomMenuPage />} />
 
                         <Route path="*" element={<Navigate to="/dashboard" replace />} />

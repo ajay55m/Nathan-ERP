@@ -42,8 +42,23 @@ export default function Topbar({ onToggleSidebar, onOpenProfile }) {
     queryFn: async () => (await api.get('/emi/stats')).data,
   });
 
+  const { data: webOverview } = useQuery({
+    queryKey: ['website-admin-overview'],
+    queryFn: async () => (await api.get('/website/admin/overview')).data,
+    staleTime: 30000,
+  });
+
   const notifications = useMemo(() => {
     const list = [];
+    if ((webOverview?.summary?.pendingOrdersCount || 0) > 0) {
+      list.push({
+        id: 'web-orders',
+        title: `${webOverview.summary.pendingOrdersCount} Pending Online Orders`,
+        time: 'Website store',
+        route: '/sales/website-carts',
+        type: 'warning',
+      });
+    }
     if ((stats?.overdue?.count || 0) > 0) {
       list.push({
         id: 'overdue',
@@ -82,7 +97,7 @@ export default function Topbar({ onToggleSidebar, onOpenProfile }) {
       });
     }
     return list;
-  }, [stats, items]);
+  }, [stats, items, webOverview]);
 
   useEffect(() => {
     const handleOutside = (e) => {
@@ -131,7 +146,7 @@ export default function Topbar({ onToggleSidebar, onOpenProfile }) {
           <input
             type="text"
             className="global-search-input"
-            placeholder="Quick jump to module (e.g., POS, EMI, WhatsApp, Stock)..."
+            placeholder="Jump to POS, Website Orders, EMI, WhatsApp, Stock..."
             value={search}
             onFocus={() => setShowSearch(true)}
             onChange={(e) => {

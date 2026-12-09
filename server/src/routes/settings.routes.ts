@@ -7,9 +7,11 @@ const router = Router();
 
 const PROTECTED_MENU_IDS = new Set([
   'settings',
+  'settings-masters',
   'settings-menus',
   'settings-users',
   'settings-permissions',
+  'settings-shop',
 ]);
 
 interface DefaultMenuSeed {
@@ -30,62 +32,47 @@ interface DefaultMenuSeed {
 const DEFAULT_MENUS: DefaultMenuSeed[] = [
   { id: 'dashboard', label: 'Dashboard', iconKey: 'faGaugeHigh', route: '/dashboard' },
   {
+    id: 'sales',
+    label: 'Sales & POS',
+    iconKey: 'faCartShopping',
+    submenus: [
+      { id: 'sales-pos', label: 'New Sale / Billing', iconKey: 'faCashRegister', route: '/sales/pos' },
+      { id: 'sales-list', label: 'Sales Bills List', iconKey: 'faReceipt', route: '/sales/list' },
+      { id: 'sales-quotation', label: 'Quotation / Enquiry', iconKey: 'faClipboardList', route: '/sales/website-carts' },
+      { id: 'sales-returns', label: 'Sales Return & Exchange', iconKey: 'faArrowRotateLeft', route: '/sales/returns' },
+      { id: 'sales-delivery', label: 'Delivery & Installation', iconKey: 'faTruckFast', route: '/sales/delivery' },
+    ],
+  },
+  {
     id: 'emi',
     label: 'EMI & Finance',
-    iconKey: 'faCalendarCheck',
+    iconKey: 'faSackDollar',
     submenus: [
       { id: 'emi-create', label: 'New EMI Sale', iconKey: 'faFileSignature', route: '/emi/create' },
       { id: 'emi-due', label: 'Due Management', iconKey: 'faBell', route: '/emi/due' },
-      { id: 'emi-plans', label: 'Finance Schemes', iconKey: 'faPercent', route: '/emi/plans' },
       { id: 'emi-customers', label: 'EMI Customers (360°)', iconKey: 'faUsers', route: '/emi/customers', matchPrefixes: ['/customers/'] },
-      { id: 'emi-reminders', label: 'WhatsApp Reminders', iconKey: 'faCommentSms', route: '/emi/reminders' },
-      { id: 'emi-schedule', label: 'EMI Schedule', iconKey: 'faCalendarDays', route: '/emi/schedule' },
-      { id: 'emi-collect', label: 'Collect EMI Payment', iconKey: 'faIndianRupeeSign', route: '/emi/collect' },
-      { id: 'emi-penalty', label: 'Late Fee / Penalty', iconKey: 'faGavel', route: '/emi/penalty' },
-      { id: 'emi-guarantors', label: 'Guarantor Details', iconKey: 'faUserShield', route: '/emi/guarantors' },
-      { id: 'emi-closure', label: 'EMI Closure', iconKey: 'faCircleCheck', route: '/emi/closure' },
-      { id: 'emi-reports', label: 'EMI Reports', iconKey: 'faChartPie', route: '/emi/reports' },
+      { id: 'emi-plans', label: 'Finance Schemes', iconKey: 'faPercent', route: '/emi/plans' },
+      { id: 'emi-reports', label: 'EMI Reports & Closure', iconKey: 'faChartPie', route: '/emi/reports' },
     ],
   },
   {
-    id: 'master',
-    label: 'Master Catalog',
-    iconKey: 'faBoxesStacked',
+    id: 'customers',
+    label: 'Customers',
+    iconKey: 'faAddressBook',
     submenus: [
-      { id: 'master-items', label: 'Item List', iconKey: 'faList', route: '/items/list', matchPrefixes: ['/items/add', '/items/edit'] },
-      { id: 'master-categories', label: 'Categories', iconKey: 'faLayerGroup', route: '/items/categories' },
-      { id: 'master-subcategories', label: 'Sub-Categories', iconKey: 'faSitemap', route: '/items/sub-categories' },
-      { id: 'master-brands', label: 'Brands', iconKey: 'faTags', route: '/items/brands' },
-      { id: 'master-customers', label: 'Customer Directory', iconKey: 'faAddressBook', route: '/customers/list', matchPrefixes: ['/customers/add', '/customers/edit'] },
-      { id: 'master-kyc', label: 'KYC Documents', iconKey: 'faIdCard', route: '/customers/kyc' },
-      { id: 'master-suppliers', label: 'Supplier List', iconKey: 'faAddressCard', route: '/suppliers/list', matchPrefixes: ['/suppliers/add', '/suppliers/edit'] },
-    ],
-  },
-  {
-    id: 'sales',
-    label: 'Sales & POS',
-    iconKey: 'faSackDollar',
-    submenus: [
-      { id: 'sales-pos', label: 'POS Billing', iconKey: 'faCashRegister', route: '/sales/pos' },
-      { id: 'sales-list', label: 'Sales List', iconKey: 'faReceipt', route: '/sales/list' },
-      { id: 'sales-website-carts', label: 'Website Carts & Orders', iconKey: 'faCartShopping', route: '/sales/website-carts' },
-      { id: 'sales-returns', label: 'Sales Return', iconKey: 'faArrowRotateLeft', route: '/sales/returns' },
-      { id: 'sales-delivery', label: 'Delivery Challan', iconKey: 'faTruckFast', route: '/sales/delivery' },
-      { id: 'sales-payments', label: 'Customer Payments', iconKey: 'faHandHoldingDollar', route: '/sales/payments' },
-      { id: 'sales-reports', label: 'Sales Reports', iconKey: 'faChartLine', route: '/sales/reports' },
+      { id: 'customers-all', label: 'All Customers', iconKey: 'faUsers', route: '/customers/list', matchPrefixes: ['/customers/add', '/customers/edit'] },
+      { id: 'customers-enquiries', label: 'Customer Enquiries (WhatsApp)', iconKey: 'faCommentSms', route: '/emi/reminders?tab=chats' },
     ],
   },
   {
     id: 'purchase',
     label: 'Purchase',
-    iconKey: 'faCartShopping',
+    iconKey: 'faBoxOpen',
     submenus: [
-      { id: 'purchase-new', label: 'New Purchase Order', iconKey: 'faFileCirclePlus', route: '/purchase/new' },
-      { id: 'purchase-orders', label: 'Purchase Order List', iconKey: 'faListCheck', route: '/purchase/orders' },
-      { id: 'purchase-bills', label: 'Purchase Bills', iconKey: 'faFileInvoice', route: '/purchase/bills' },
+      { id: 'purchase-new', label: 'New Purchase', iconKey: 'faFileCirclePlus', route: '/purchase/new' },
+      { id: 'purchase-bills', label: 'Purchase Bills List', iconKey: 'faFileInvoice', route: '/purchase/bills', matchPrefixes: ['/purchase/orders', '/purchase/edit'] },
+      { id: 'purchase-suppliers', label: 'Suppliers & Outstanding', iconKey: 'faAddressCard', route: '/suppliers/list', matchPrefixes: ['/suppliers/add', '/suppliers/edit'] },
       { id: 'purchase-returns', label: 'Purchase Return', iconKey: 'faRotateLeft', route: '/purchase/returns' },
-      { id: 'purchase-payments', label: 'Supplier Payments', iconKey: 'faMoneyBillTransfer', route: '/purchase/payments', hidden: true },
-      { id: 'purchase-reports', label: 'Purchase Reports', iconKey: 'faChartColumn', route: '/purchase/reports' },
     ],
   },
   {
@@ -94,30 +81,40 @@ const DEFAULT_MENUS: DefaultMenuSeed[] = [
     iconKey: 'faWarehouse',
     submenus: [
       { id: 'stock-current', label: 'Current Stock', iconKey: 'faCubes', route: '/stock/current' },
-      { id: 'stock-adjustment', label: 'Stock Adjustment', iconKey: 'faSliders', route: '/stock/adjustment' },
-      { id: 'stock-opening', label: 'Opening Stock', iconKey: 'faBoxOpen', route: '/stock/opening' },
-      { id: 'stock-alerts', label: 'Low Stock Alerts', iconKey: 'faTriangleExclamation', route: '/stock/alerts' },
+      { id: 'stock-transfer', label: 'Stock Transfer (Godown to Shop)', iconKey: 'faSliders', route: '/stock/adjustment' },
+      { id: 'stock-alerts', label: 'Low Stock Alert', iconKey: 'faTriangleExclamation', route: '/stock/alerts' },
+      { id: 'stock-audit', label: 'Stock Audit', iconKey: 'faListCheck', route: '/stock/opening' },
     ],
   },
   {
-    id: 'invoice',
-    label: 'Invoices & GST',
-    iconKey: 'faFileInvoiceDollar',
+    id: 'furniture',
+    label: 'Furniture Orders',
+    iconKey: 'faCouch',
     submenus: [
-      { id: 'invoice-generate', label: 'Generate Invoice', iconKey: 'faFileCirclePlus', route: '/invoice/generate' },
-      { id: 'invoice-notes', label: 'Credit / Debit Note', iconKey: 'faFileCircleMinus', route: '/invoice/notes' },
+      { id: 'furniture-custom', label: 'Custom Orders', iconKey: 'faCouch', route: '/furniture/custom' },
+      { id: 'furniture-ready', label: 'Ready For Delivery', iconKey: 'faTruckFast', route: '/furniture/ready' },
+    ],
+  },
+  {
+    id: 'whatsapp',
+    label: 'WhatsApp Automation',
+    iconKey: 'faCommentSms',
+    submenus: [
+      { id: 'wa-templates', label: 'Templates', iconKey: 'faFileLines', route: '/emi/reminders?tab=templates' },
+      { id: 'wa-rules', label: 'Automation Rules', iconKey: 'faRobot', route: '/emi/reminders?tab=automations' },
+      { id: 'wa-campaign', label: 'Send Offer / Campaign', iconKey: 'faBullhorn', route: '/emi/reminders?tab=broadcast' },
+      { id: 'wa-logs', label: 'Message Logs', iconKey: 'faCalendarCheck', route: '/emi/reminders?tab=messages' },
     ],
   },
   {
     id: 'accounts',
     label: 'Accounts',
-    iconKey: 'faCalculator',
+    iconKey: 'faFileInvoiceDollar',
     submenus: [
-      { id: 'accounts-expenses', label: 'Expenses', iconKey: 'faMoneyBillWave', route: '/accounts/expenses' },
       { id: 'accounts-income', label: 'Income', iconKey: 'faCoins', route: '/accounts/income' },
-      { id: 'accounts-cashbank', label: 'Cash / Bank Book', iconKey: 'faBuildingColumns', route: '/accounts/cash-bank' },
-      { id: 'accounts-daybook', label: 'Day Book', iconKey: 'faBookBookmark', route: '/accounts/day-book' },
-      { id: 'accounts-pnl', label: 'Profit & Loss', iconKey: 'faScaleBalanced', route: '/accounts/profit-loss' },
+      { id: 'accounts-expenses', label: 'Expenses', iconKey: 'faMoneyBillWave', route: '/accounts/expenses' },
+      { id: 'accounts-cashbank', label: 'Cash & Bank (Day Close)', iconKey: 'faBuildingColumns', route: '/accounts/cash-bank', matchPrefixes: ['/accounts/day-book'] },
+      { id: 'accounts-supplier-pay', label: 'Supplier Payments', iconKey: 'faMoneyBillTransfer', route: '/purchase/payments' },
     ],
   },
   {
@@ -126,10 +123,10 @@ const DEFAULT_MENUS: DefaultMenuSeed[] = [
     iconKey: 'faChartSimple',
     submenus: [
       { id: 'reports-sales', label: 'Sales Report', iconKey: 'faChartLine', route: '/reports/sales' },
-      { id: 'reports-purchase', label: 'Purchase Report', iconKey: 'faChartColumn', route: '/reports/purchase' },
-      { id: 'reports-stock', label: 'Stock Report', iconKey: 'faCubes', route: '/reports/stock' },
-      { id: 'reports-emi', label: 'EMI Collection Report', iconKey: 'faChartPie', route: '/reports/emi' },
-      { id: 'reports-profit', label: 'Profit Report', iconKey: 'faScaleBalanced', route: '/reports/profit' },
+      { id: 'reports-purchase-stock', label: 'Purchase & Stock Report', iconKey: 'faChartColumn', route: '/reports/purchase', matchPrefixes: ['/reports/stock'] },
+      { id: 'reports-emi', label: 'EMI Collection Report', iconKey: 'faIndianRupeeSign', route: '/reports/emi' },
+      { id: 'reports-pnl', label: 'Profit & Loss', iconKey: 'faScaleBalanced', route: '/accounts/profit-loss' },
+      { id: 'reports-gst', label: 'GST Reports', iconKey: 'faFileInvoice', route: '/reports/gst', matchPrefixes: ['/invoice/generate', '/invoice/notes'] },
     ],
   },
   {
@@ -137,30 +134,35 @@ const DEFAULT_MENUS: DefaultMenuSeed[] = [
     label: 'Settings',
     iconKey: 'faGear',
     submenus: [
+      { id: 'settings-masters', label: 'Products & Masters', iconKey: 'faBoxesStacked', route: '/settings/masters', matchPrefixes: ['/items/'] },
       { id: 'settings-menus', label: 'Menu Create', iconKey: 'faBarsStaggered', route: '/settings/menus' },
       { id: 'settings-users', label: 'User Create', iconKey: 'faUserPlus', route: '/settings/users' },
       { id: 'settings-permissions', label: 'User Permission', iconKey: 'faUserLock', route: '/settings/permissions' },
+      { id: 'settings-shop', label: 'Shop Settings', iconKey: 'faStore', route: '/settings/shop' },
     ],
   },
 ];
 
 const STAFF_DEFAULT_IDS = new Set([
   'dashboard',
+  'sales',
+  'sales-pos',
+  'sales-list',
+  'sales-quotation',
+  'sales-delivery',
   'emi',
   'emi-create',
   'emi-due',
   'emi-customers',
-  'emi-schedule',
-  'emi-collect',
-  'master',
-  'master-items',
-  'master-customers',
-  'sales',
-  'sales-pos',
-  'sales-list',
+  'customers',
+  'customers-all',
+  'customers-enquiries',
   'stock',
   'stock-current',
   'stock-alerts',
+  'furniture',
+  'furniture-custom',
+  'furniture-ready',
 ]);
 
 async function seedDefaultMenus(resetExisting = false) {
@@ -256,6 +258,70 @@ async function seedDefaultMenus(resetExisting = false) {
 async function ensureMenusSeeded() {
   const count = await prisma.appMenu.count();
   if (count === 0) {
+    await seedDefaultMenus(false);
+    return;
+  }
+  const hasNewStructure = await prisma.appMenu.findUnique({ where: { id: 'furniture' } });
+  if (!hasNewStructure) {
+    const validIds = new Set<string>();
+    for (const m of DEFAULT_MENUS) {
+      validIds.add(m.id);
+      for (const s of m.submenus || []) validIds.add(s.id);
+    }
+    await prisma.appMenu.deleteMany({
+      where: { isCustom: false, id: { notIn: Array.from(validIds) } },
+    });
+    for (let i = 0; i < DEFAULT_MENUS.length; i++) {
+      const m = DEFAULT_MENUS[i];
+      await prisma.appMenu.upsert({
+        where: { id: m.id },
+        update: {
+          parentId: null,
+          label: m.label,
+          iconKey: m.iconKey,
+          route: m.route || null,
+          sortOrder: i,
+          hidden: false,
+        },
+        create: {
+          id: m.id,
+          parentId: null,
+          label: m.label,
+          iconKey: m.iconKey,
+          route: m.route || null,
+          sortOrder: i,
+          hidden: false,
+          isCustom: false,
+        },
+      });
+      const subs = m.submenus || [];
+      for (let j = 0; j < subs.length; j++) {
+        const s = subs[j];
+        await prisma.appMenu.upsert({
+          where: { id: s.id },
+          update: {
+            parentId: m.id,
+            label: s.label,
+            iconKey: s.iconKey,
+            route: s.route,
+            matchPrefixes: s.matchPrefixes || undefined,
+            sortOrder: j,
+            hidden: Boolean(s.hidden),
+          },
+          create: {
+            id: s.id,
+            parentId: m.id,
+            label: s.label,
+            iconKey: s.iconKey,
+            route: s.route,
+            matchPrefixes: s.matchPrefixes || undefined,
+            sortOrder: j,
+            hidden: Boolean(s.hidden),
+            isCustom: false,
+          },
+        });
+      }
+    }
     await seedDefaultMenus(false);
   }
 }

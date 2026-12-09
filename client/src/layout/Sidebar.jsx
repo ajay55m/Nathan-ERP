@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faChevronRight } from '@fortawesome/free-solid-svg-icons';
+import { faChevronRight, faRightFromBracket } from '@fortawesome/free-solid-svg-icons';
 import { useSettings } from '../context/SettingsContext';
 import { useAuth } from '../context/AuthContext';
 import { resolveMenuIcon } from '../config/menuConfig';
@@ -10,7 +10,7 @@ export default function Sidebar({ collapsed, mobileOpen, onCloseMobile }) {
   const location = useLocation();
   const navigate = useNavigate();
   const { menus, getEffectivePermissions } = useSettings();
-  const { user } = useAuth();
+  const { user, logout } = useAuth();
 
   const effectiveAccess = getEffectivePermissions(user);
   const canAccessMenu = (id) => {
@@ -31,9 +31,24 @@ export default function Sidebar({ collapsed, mobileOpen, onCloseMobile }) {
     return canAccessMenu(item.id);
   });
 
-  const isSubActive = (sub) =>
-    location.pathname === sub.route ||
-    Boolean(sub.matchPrefixes?.some((prefix) => location.pathname.startsWith(prefix)));
+  const currentFull = `${location.pathname}${location.search}`;
+  const isSubActive = (sub) => {
+    if (sub.route?.includes('?')) {
+      if (currentFull === sub.route) return true;
+      if (
+        sub.route === '/emi/reminders?tab=templates' &&
+        location.pathname === '/emi/reminders' &&
+        !location.search
+      ) {
+        return true;
+      }
+      return false;
+    }
+    return (
+      location.pathname === sub.route ||
+      Boolean(sub.matchPrefixes?.some((prefix) => location.pathname.startsWith(prefix)))
+    );
+  };
 
   const findActiveGroup = () => {
     const match = visibleMenus.find(
@@ -120,9 +135,12 @@ export default function Sidebar({ collapsed, mobileOpen, onCloseMobile }) {
                           key={sub.id}
                           to={sub.route}
                           onClick={onCloseMobile}
-                          className={({ isActive }) =>
-                            `nav-subitem ${isActive || isSubActive(sub) ? 'active' : ''}`
-                          }
+                          className={({ isActive }) => {
+                            const active = sub.route?.includes('?')
+                              ? isSubActive(sub)
+                              : isActive || isSubActive(sub);
+                            return `nav-subitem ${active ? 'active' : ''}`;
+                          }}
                         >
                           <FontAwesomeIcon icon={resolveMenuIcon(sub)} className="nav-icon" style={{ fontSize: 13 }} />
                           <span className="nav-label">{sub.label}</span>
@@ -134,6 +152,22 @@ export default function Sidebar({ collapsed, mobileOpen, onCloseMobile }) {
               );
             })}
         </nav>
+
+        <div className="sidebar-footer">
+          <button
+            type="button"
+            className="sidebar-logout-btn"
+            title={collapsed ? 'Logout' : undefined}
+            onClick={() => {
+              logout();
+              onCloseMobile?.();
+              navigate('/login', { replace: true });
+            }}
+          >
+            <FontAwesomeIcon icon={faRightFromBracket} className="nav-icon" />
+            <span className="nav-label">Logout</span>
+          </button>
+        </div>
       </aside>
     </>
   );

@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
@@ -11,6 +12,7 @@ import {
   faCommentSms,
   faPlay,
   faPause,
+  faMagnifyingGlass,
 } from '@fortawesome/free-solid-svg-icons';
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons';
 import {
@@ -42,10 +44,29 @@ export default function WhatsAppHubPage() {
   const toast = useToast();
   const queryClient = useQueryClient();
 
-  const [activeTab, setActiveTab] = useState('templates');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const validTabs = ['chats', 'templates', 'automations', 'broadcast', 'messages'];
+  const paramTab = searchParams.get('tab');
+  const [activeTab, setActiveTab] = useState(
+    paramTab && validTabs.includes(paramTab) ? paramTab : 'templates'
+  );
+
+  useEffect(() => {
+    if (paramTab && validTabs.includes(paramTab) && paramTab !== activeTab) {
+      setActiveTab(paramTab);
+    }
+  }, [paramTab]);
+
+  const handleTabChange = (nextTab) => {
+    setActiveTab(nextTab);
+    setSearchParams({ tab: nextTab }, { replace: true });
+  };
   const [testMobile, setTestMobile] = useState('6382564062');
   const [createOpen, setCreateOpen] = useState(false);
   const [tplForm, setTplForm] = useState(EMPTY_TEMPLATE);
+  const [chatSearch, setChatSearch] = useState('');
+  const [selectedMobile, setSelectedMobile] = useState('');
+  const [chatDraft, setChatDraft] = useState('');
 
   // Inbound Automation Simulator state
   const [simMobile, setSimMobile] = useState('9876501122');
@@ -77,6 +98,22 @@ export default function WhatsAppHubPage() {
   const { data: messages = [] } = useQuery({
     queryKey: ['whatsappMessages'],
     queryFn: async () => (await api.get('/whatsapp/messages')).data,
+  });
+
+  const { data: customers = [] } = useQuery({
+    queryKey: ['customersChatList'],
+    queryFn: async () => (await api.get('/customers')).data,
+  });
+
+  const sendChatMutation = useMutation({
+    mutationFn: ({ mobile, customerName, message }) =>
+      api.post('/whatsapp/send-text', { mobile, customerName, message }),
+    onSuccess: () => {
+      setChatDraft('');
+      queryClient.invalidateQueries({ queryKey: ['whatsappMessages'] });
+      toast.success('WhatsApp reply sent');
+    },
+    onError: (err) => toast.error(err.response?.data?.error || 'Could not send message'),
   });
 
   const templates = templateData.templates || [];
@@ -157,14 +194,14 @@ export default function WhatsAppHubPage() {
   const sendErpTestMutation = useMutation({
     mutationFn: (tpl) =>
       api.post('/whatsapp/send-template', {
-        mobile: testMobile,
+        mobile: tpl.targetMobile || testMobile,
         templateName: tpl.name,
         params: Array.isArray(tpl.exampleValues) ? tpl.exampleValues : [],
         languageCode: tpl.language,
       }),
     onSuccess: (_res, tpl) => {
       queryClient.invalidateQueries({ queryKey: ['whatsappMessages'] });
-      toast.success(`Sent "${tpl.title}" to +91 ${testMobile}`);
+      toast.success(`Sent "${tpl.title}" to +91 ${tpl.targetMobile || testMobile}`);
     },
     onError: (err) => toast.error(err.response?.data?.error || 'Failed to send template'),
   });
@@ -241,6 +278,46 @@ export default function WhatsAppHubPage() {
   const activeRuleCount = automations.filter((a) => a.isActive).length;
   const totalAutoRuns = automations.reduce((s, a) => s + Number(a.runCount || 0), 0);
 
+  const chatThreads = useMemo(() => {
+    const byMobile = new Map();
+    messages.forEach((m) => {
+      const mobile = String(m.mobile || '').slice(-10);
+      if (!mobile) return;
+      const existing = byMobile.get(mobile) || {
+        mobile,
+        name: m.customerName || `Customer ${mobile}`,
+        lastText: m.messageBody || m.templateName || '-',
+        lastAt: m.createdAt,
+        items: [],
+      };
+      existing.items.push(m);
+      if (!existing.name && m.customerName) existing.name = m.customerName;
+      byMobile.set(mobile, existing);
+    });
+    customers.slice(0, 20).forEach((c) => {
+      const mobile = String(c.mobile || '').slice(-10);
+      if (!mobile || byMobile.has(mobile)) return;
+      byMobile.set(mobile, {
+        mobile,
+        name: c.name,
+        lastText: 'Tap to start WhatsApp conversation',
+        lastAt: c.createdAt,
+        items: [],
+      });
+    });
+    const list = Array.from(byMobile.values()).map((t) => ({
+      ...t,
+      items: [...t.items].sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt)),
+    }));
+    const q = chatSearch.trim().toLowerCase();
+    return q
+      ? list.filter((t) => t.name.toLowerCase().includes(q) || t.mobile.includes(q))
+      : list;
+  }, [messages, customers, chatSearch]);
+
+  const activeThread =
+    chatThreads.find((t) => t.mobile === selectedMobile) || chatThreads[0] || null;
+
   const templateRows = templates.map((t) => ({
     id: t.id || t.name,
     name: t.name,
@@ -266,8 +343,9 @@ export default function WhatsAppHubPage() {
   return (
     <div>
       <PageHeader
-        title="Self-Hosted WhatsApp Templates & Automation"
-        breadcrumb={[{ label: 'EMI & Finance', path: '/emi/due' }, 'WhatsApp Automation']}
+        title="WhatsApp Chats & Automation Hub"
+        subtitle="Two-way customer WhatsApp inbox, Meta template status, and automated EMI payment follow-ups."
+        breadcrumb={[{ label: 'WhatsApp Chats' }]}
         actions={
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
             <button
@@ -347,14 +425,197 @@ export default function WhatsAppHubPage() {
 
       <Tabs
         activeTab={activeTab}
-        onChange={setActiveTab}
+        onChange={handleTabChange}
         tabs={[
+          { id: 'chats', label: `Customer Chats (${chatThreads.length})` },
           { id: 'templates', label: `Templates (${templates.length})` },
           { id: 'automations', label: `Automation Rules (${automations.length})` },
           { id: 'broadcast', label: 'Broadcast Campaign' },
-          { id: 'messages', label: `Messages & Logs (${messages.length + reminderRows.length})` },
+          { id: 'messages', label: `Message Logs (${messages.length + reminderRows.length})` },
         ]}
       />
+
+      {activeTab === 'chats' && (
+        <div className="chat-split">
+          <div className="chat-sidebar">
+            <div style={{ padding: 14, borderBottom: '1px solid var(--border)' }}>
+              <div className="datatable-search" style={{ maxWidth: '100%' }}>
+                <FontAwesomeIcon icon={faMagnifyingGlass} className="search-ico" />
+                <input
+                  type="text"
+                  value={chatSearch}
+                  onChange={(e) => setChatSearch(e.target.value)}
+                  placeholder="Search customer or mobile..."
+                />
+              </div>
+            </div>
+            <div style={{ overflowY: 'auto', flex: 1 }}>
+              {chatThreads.length === 0 ? (
+                <div style={{ padding: 20, color: 'var(--text-muted)', fontSize: 13 }}>
+                  No customer chats yet.
+                </div>
+              ) : (
+                chatThreads.map((t) => {
+                  const isActive = activeThread?.mobile === t.mobile;
+                  const initials = (t.name || 'C')
+                    .split(' ')
+                    .map((w) => w[0])
+                    .join('')
+                    .slice(0, 2)
+                    .toUpperCase();
+                  return (
+                    <div
+                      key={t.mobile}
+                      className={`chat-thread-item ${isActive ? 'active' : ''}`}
+                      onClick={() => setSelectedMobile(t.mobile)}
+                    >
+                      <div className="user-avatar" style={{ width: 38, height: 38 }}>
+                        {initials}
+                      </div>
+                      <div style={{ flex: 1, minWidth: 0 }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', gap: 6 }}>
+                          <strong style={{ fontSize: 13.5 }}>{t.name}</strong>
+                          <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>+91 {t.mobile}</span>
+                        </div>
+                        <div
+                          style={{
+                            fontSize: 12,
+                            color: 'var(--text-muted)',
+                            whiteSpace: 'nowrap',
+                            overflow: 'hidden',
+                            textOverflow: 'ellipsis',
+                            marginTop: 2,
+                          }}
+                        >
+                          {t.lastText}
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })
+              )}
+            </div>
+          </div>
+
+          <div className="chat-pane">
+            {activeThread ? (
+              <>
+                <div
+                  style={{
+                    padding: '14px 18px',
+                    background: 'var(--card-bg)',
+                    borderBottom: '1px solid var(--border)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: 12,
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                    <div className="user-avatar">{(activeThread.name || 'C').slice(0, 2).toUpperCase()}</div>
+                    <div>
+                      <div style={{ fontWeight: 700, fontSize: 14.5 }}>{activeThread.name}</div>
+                      <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>
+                        WhatsApp +91 {activeThread.mobile}
+                      </div>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-outline"
+                    disabled={sendErpTestMutation.isPending}
+                    onClick={() =>
+                      sendErpTestMutation.mutate({
+                        title: 'Hello World',
+                        language: 'en_US',
+                        exampleValues: [],
+                        ...(templates.find((x) => x.name === 'hello_world') || {}),
+                        name: 'hello_world',
+                        targetMobile: activeThread.mobile,
+                      })
+                    }
+                  >
+                    <FontAwesomeIcon icon={faPaperPlane} />
+                    <span>Send Hello Template</span>
+                  </button>
+                </div>
+
+                <div
+                  style={{
+                    flex: 1,
+                    padding: 18,
+                    overflowY: 'auto',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: 12,
+                    maxHeight: 390,
+                  }}
+                >
+                  {activeThread.items.length === 0 ? (
+                    <div style={{ margin: 'auto', textAlign: 'center', color: 'var(--text-muted)', fontSize: 13 }}>
+                      No messages exchanged with {activeThread.name} yet. Send a message or approved template below.
+                    </div>
+                  ) : (
+                    activeThread.items.map((m) => (
+                      <div
+                        key={m.id}
+                        className={`chat-bubble ${m.direction === 'INBOUND' ? 'inbound' : 'outbound'}`}
+                      >
+                        {m.templateName && (
+                          <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--primary)', marginBottom: 4 }}>
+                            Template: {m.templateName}
+                          </div>
+                        )}
+                        <div>{m.messageBody || '-'}</div>
+                        <div style={{ fontSize: 10.5, color: 'var(--text-muted)', marginTop: 5, textAlign: 'right' }}>
+                          {new Date(m.createdAt).toLocaleString('en-IN')} • {m.status}
+                        </div>
+                      </div>
+                    ))
+                  )}
+                </div>
+
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    if (!chatDraft.trim()) return;
+                    sendChatMutation.mutate({
+                      mobile: activeThread.mobile,
+                      customerName: activeThread.name,
+                      message: chatDraft.trim(),
+                    });
+                  }}
+                  style={{
+                    padding: 12,
+                    background: 'var(--card-bg)',
+                    borderTop: '1px solid var(--border)',
+                    display: 'flex',
+                    gap: 10,
+                  }}
+                >
+                  <input
+                    type="text"
+                    className="form-control"
+                    placeholder={`Type a WhatsApp reply to ${activeThread.name}...`}
+                    value={chatDraft}
+                    onChange={(e) => setChatDraft(e.target.value)}
+                  />
+                  <button
+                    type="submit"
+                    className="btn btn-primary"
+                    disabled={sendChatMutation.isPending || !chatDraft.trim()}
+                  >
+                    <FontAwesomeIcon icon={faPaperPlane} />
+                    <span>{sendChatMutation.isPending ? 'Sending...' : 'Send'}</span>
+                  </button>
+                </form>
+              </>
+            ) : (
+              <div style={{ margin: 'auto', color: 'var(--text-muted)' }}>Select a conversation</div>
+            )}
+          </div>
+        </div>
+      )}
 
       {activeTab === 'templates' && (
         <div>

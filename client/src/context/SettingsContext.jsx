@@ -5,9 +5,11 @@ import { menuConfig, normalizeIconKey, resolveMenuIcon } from '../config/menuCon
 
 const PROTECTED_MENU_IDS = new Set([
   'settings',
+  'settings-masters',
   'settings-menus',
   'settings-users',
   'settings-permissions',
+  'settings-shop',
 ]);
 
 function hydrateMenus(rawItems) {

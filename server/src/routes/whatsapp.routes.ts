@@ -5,6 +5,7 @@ import { auth, roleCheck } from '../middleware/auth';
 import {
   sendEmiReminder,
   sendErpTemplate,
+  sendFreeformText,
   sendTestWhatsApp,
   submitAllErpTemplates,
   testActiveErpTemplates,
@@ -249,6 +250,40 @@ router.post('/test-active', auth, roleCheck('OWNER', 'MANAGER'), async (req, res
       error: explainMetaApiError(e),
       details: e.response?.data,
     });
+  }
+});
+
+// Send freeform WhatsApp message inside 24-hour customer window
+router.post('/send-text', auth, roleCheck('OWNER', 'MANAGER', 'STAFF'), async (req, res) => {
+  try {
+    const mobile = String(req.body?.mobile || '').replace(/\D/g, '').slice(-10);
+    const message = String(req.body?.message || '').trim();
+    if (!/^\d{10}$/.test(mobile)) {
+      return res.status(400).json({ error: 'Valid 10-digit mobile number is required' });
+    }
+    if (!message) {
+      return res.status(400).json({ error: 'Message text is required' });
+    }
+    let whatsappMsgId: string | null = null;
+    try {
+      whatsappMsgId = await sendFreeformText(mobile, message);
+    } catch (e: any) {
+      return res.status(400).json({ error: explainMetaApiError(e), details: e.response?.data });
+    }
+    const logged = await prisma.whatsAppMessageLog.create({
+      data: {
+        direction: 'OUTBOUND',
+        mobile,
+        customerName: req.body?.customerName || null,
+        automationSlug: 'manual_chat_reply',
+        messageBody: message,
+        whatsappMsgId,
+        status: 'SENT',
+      },
+    });
+    return res.json({ success: true, message: logged, whatsappMsgId });
+  } catch (e: any) {
+    return res.status(400).json({ error: e.message });
   }
 });
 

@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
@@ -30,7 +31,18 @@ const fmtINR = (v) =>
 export default function WebsiteCartsPage() {
   const toast = useToast();
   const queryClient = useQueryClient();
-  const [activeTab, setActiveTab] = useState('carts');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const paramTab = searchParams.get('tab');
+  const validTabs = ['carts', 'orders', 'catalog', 'leads'];
+  const [activeTab, setActiveTab] = useState(
+    paramTab && validTabs.includes(paramTab) ? paramTab : 'carts'
+  );
+
+  useEffect(() => {
+    if (paramTab && validTabs.includes(paramTab) && paramTab !== activeTab) {
+      setActiveTab(paramTab);
+    }
+  }, [paramTab]);
   const [actionModal, setActionModal] = useState(null); // { mode: 'remind'|'convert', cart }
   const [customerName, setCustomerName] = useState('');
   const [customerMobile, setCustomerMobile] = useState('');

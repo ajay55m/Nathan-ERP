@@ -59,7 +59,7 @@ export default function LoginPage() {
             <div style={{ fontSize: 20, fontWeight: 800, letterSpacing: '-0.02em' }}>
               Nathan &amp; Co ERP
             </div>
-            <div style={{ fontSize: 12.5, color: '#FCA5A5' }}>
+            <div style={{ fontSize: 12.5, color: '#DDD6FE' }}>
               Mobile • Home Appliances • GP Furnitures
             </div>
           </div>

@@ -5,28 +5,35 @@ import { faArrowTrendUp, faArrowTrendDown } from '@fortawesome/free-solid-svg-ic
 export default function StatCard({
   icon,
   title,
+  label,
   value,
   trend,
+  sub,
   trendType = 'up',
   color = 'var(--primary)',
   bg = 'var(--primary-soft)',
 }) {
+  const heading = title || label || '';
+  const caption = trend ?? sub;
+
   return (
     <div className="stat-card">
-      <div>
-        <div className="stat-title">{title}</div>
+      <div style={{ minWidth: 0 }}>
+        {heading && <div className="stat-title">{heading}</div>}
         <div className="stat-value">{value}</div>
-        {trend && (
+        {caption && (
           <div className={`stat-trend ${trendType}`}>
             {trendType === 'up' && <FontAwesomeIcon icon={faArrowTrendUp} />}
             {trendType === 'down' && <FontAwesomeIcon icon={faArrowTrendDown} />}
-            <span>{trend}</span>
+            <span>{caption}</span>
           </div>
         )}
       </div>
-      <div className="stat-icon" style={{ color, background: bg }}>
-        <FontAwesomeIcon icon={icon} />
-      </div>
+      {icon && (
+        <div className="stat-icon" style={{ color, background: bg }}>
+          <FontAwesomeIcon icon={icon} />
+        </div>
+      )}
     </div>
   );
 }

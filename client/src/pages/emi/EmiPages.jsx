@@ -16,6 +16,7 @@ import {
   DataTable,
   Modal,
   ConfirmDialog,
+  Tabs,
   FormInput,
   FormSelect,
   StatCard,
@@ -212,6 +213,9 @@ export function EmiPlansPage() {
         onCancel={() => setDeleteTarget(null)}
         onConfirm={() => deleteMutation.mutate(deleteTarget.id)}
       />
+      <div style={{ marginTop: 20 }}>
+        <EmiClosurePage embedded />
+      </div>
     </div>
   );
 }
@@ -221,9 +225,33 @@ export function CreateEmiPage() {
   return <AddEMI />;
 }
 
-// 3. Real EMI Customers (PostgreSQL + Customer 360 links)
+// 3. Real EMI Customers (PostgreSQL + Customer 360 + Penalty, Guarantor & Closure Tabs)
 export function EmiCustomersPage() {
-  return <Customers />;
+  const [activeTab, setActiveTab] = useState('customers');
+
+  return (
+    <div>
+      <PageHeader
+        title="EMI Customers (360°) & Loan Administration"
+        subtitle="View customer ledgers alongside late fee rules, guarantors, and closed loan NOCs."
+        breadcrumb={[{ label: 'EMI & Finance', path: '/emi/due' }, 'EMI Customers (360°)']}
+      />
+      <Tabs
+        activeTab={activeTab}
+        onChange={setActiveTab}
+        tabs={[
+          { id: 'customers', label: 'All EMI Customers (360°)' },
+          { id: 'penalty', label: 'Late Fee / Penalty' },
+          { id: 'guarantors', label: 'Guarantors' },
+          { id: 'closure', label: 'EMI Closure & NOC' },
+        ]}
+      />
+      {activeTab === 'customers' && <Customers />}
+      {activeTab === 'penalty' && <PenaltySettingsPage embedded />}
+      {activeTab === 'guarantors' && <GuarantorsPage embedded />}
+      {activeTab === 'closure' && <EmiClosurePage embedded />}
+    </div>
+  );
 }
 
 // 4. Real Installment Schedule Calendar (/api/emi/installments?tab=all)
@@ -291,7 +319,7 @@ export function EmiRemindersPage() {
 }
 
 // 7. Penalty Settings, Guarantors, Closure, Reports
-export function PenaltySettingsPage() {
+export function PenaltySettingsPage({ embedded = false } = {}) {
   const toast = useToast();
   const [rules, setRules] = useState(initialPenaltyRules);
   const [modalOpen, setModalOpen] = useState(false);
@@ -299,16 +327,25 @@ export function PenaltySettingsPage() {
 
   return (
     <div>
-      <PageHeader
-        title="Late Fee & Penalty Rules"
-        breadcrumb={[{ label: 'EMI & Finance', path: '/emi/due' }, 'Penalty Settings']}
-        actions={
+      {!embedded ? (
+        <PageHeader
+          title="Late Fee & Penalty Rules"
+          breadcrumb={[{ label: 'EMI & Finance', path: '/emi/due' }, 'Penalty Settings']}
+          actions={
+            <button type="button" className="btn btn-primary" onClick={() => setModalOpen(true)}>
+              <FontAwesomeIcon icon={faPlus} />
+              <span>Add Rule</span>
+            </button>
+          }
+        />
+      ) : (
+        <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: 14 }}>
           <button type="button" className="btn btn-primary" onClick={() => setModalOpen(true)}>
             <FontAwesomeIcon icon={faPlus} />
-            <span>Add Rule</span>
+            <span>Add Late Fee Rule</span>
           </button>
-        }
-      />
+        </div>
+      )}
       <DataTable
         columns={[
           { key: 'ruleName', label: 'Rule Name' },
@@ -340,7 +377,7 @@ export function PenaltySettingsPage() {
   );
 }
 
-export function GuarantorsPage() {
+export function GuarantorsPage({ embedded = false } = {}) {
   const toast = useToast();
   const [rows, setRows] = useState(initialGuarantors);
   const [modalOpen, setModalOpen] = useState(false);
@@ -348,16 +385,25 @@ export function GuarantorsPage() {
 
   return (
     <div>
-      <PageHeader
-        title="EMI Guarantor Details"
-        breadcrumb={[{ label: 'EMI & Finance', path: '/emi/due' }, 'Guarantors']}
-        actions={
+      {!embedded ? (
+        <PageHeader
+          title="EMI Guarantor Details"
+          breadcrumb={[{ label: 'EMI & Finance', path: '/emi/due' }, 'Guarantors']}
+          actions={
+            <button type="button" className="btn btn-primary" onClick={() => setModalOpen(true)}>
+              <FontAwesomeIcon icon={faPlus} />
+              <span>Add Guarantor</span>
+            </button>
+          }
+        />
+      ) : (
+        <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: 14 }}>
           <button type="button" className="btn btn-primary" onClick={() => setModalOpen(true)}>
             <FontAwesomeIcon icon={faPlus} />
             <span>Add Guarantor</span>
           </button>
-        }
-      />
+        </div>
+      )}
       <DataTable
         columns={[
           { key: 'name', label: 'Guarantor Name' },
@@ -390,7 +436,7 @@ export function GuarantorsPage() {
   );
 }
 
-export function EmiClosurePage() {
+export function EmiClosurePage({ embedded = false } = {}) {
   const navigate = useNavigate();
   const { data: customers = [] } = useQuery({
     queryKey: ['customersClosure'],
@@ -409,10 +455,12 @@ export function EmiClosurePage() {
 
   return (
     <div>
-      <PageHeader
-        title="EMI Closure & NOC Status"
-        breadcrumb={[{ label: 'EMI & Finance', path: '/emi/due' }, 'EMI Closure']}
-      />
+      {!embedded && (
+        <PageHeader
+          title="EMI Closure & NOC Status"
+          breadcrumb={[{ label: 'EMI & Finance', path: '/emi/due' }, 'EMI Closure']}
+        />
+      )}
       <DataTable
         columns={[
           { key: 'name', label: 'Customer' },
@@ -482,6 +530,9 @@ export function EmiReportsPage() {
           color="var(--primary)"
           bg="var(--primary-soft)"
         />
+      </div>
+      <div style={{ marginTop: 20 }}>
+        <EmiClosurePage embedded />
       </div>
     </div>
   );
