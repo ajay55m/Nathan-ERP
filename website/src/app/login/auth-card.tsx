@@ -22,7 +22,7 @@ function PasswordInput({ id, invalid, ...props }: React.ComponentProps<"input"> 
       <button
         type="button"
         onClick={() => setShow((s) => !s)}
-        className="absolute right-1 top-1/2 grid size-9 -translate-y-1/2 place-items-center rounded-md text-muted-foreground hover:bg-muted"
+        className="absolute right-1 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-control text-ink-muted hover:bg-surface-subtle"
         aria-label={show ? "Hide password" : "Show password"}
       >
         {show ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
@@ -157,15 +157,15 @@ export function AuthCard() {
 
   if (session) {
     return (
-      <div className="rounded-3xl border bg-white p-6 shadow-xl shadow-primary/5 sm:p-8">
+      <div className="rounded-card border bg-surface p-6 shadow-xl shadow-primary/5 sm:p-8">
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-center gap-3">
-            <span className="grid size-11 place-items-center rounded-full bg-emerald-100 text-emerald-700">
+            <span className="grid size-11 place-items-center rounded-full bg-success-soft text-success">
               <CheckCircle2 className="size-6" />
             </span>
             <div>
-              <h1 className="font-heading text-xl font-bold text-brand-navy">{session.name}</h1>
-              <p className="text-sm text-muted-foreground">+91 {session.mobile}{session.email ? ` • ${session.email}` : ""}</p>
+              <h1 className="text-h3 font-bold text-ink">{session.name}</h1>
+              <p className="text-small text-ink-muted">+91 {session.mobile}{session.email ? ` • ${session.email}` : ""}</p>
             </div>
           </div>
           <Button
@@ -183,18 +183,18 @@ export function AuthCard() {
         </div>
 
         <div className="mt-6 border-t pt-5">
-          <h2 className="flex items-center gap-2 font-heading text-sm font-bold uppercase tracking-wider text-slate-600">
-            <Package className="size-4 text-primary" /> Recent website orders
+          <h2 className="flex items-center gap-2 font-heading text-small font-bold uppercase tracking-wider text-ink-muted">
+            <Package className="size-4 text-ink-muted" aria-hidden="true" /> Recent website orders
           </h2>
           {orders.length === 0 ? (
-            <p className="mt-3 text-sm text-muted-foreground">No orders placed yet for +91 {session.mobile}.</p>
+            <p className="mt-3 text-small text-ink-muted">No orders placed yet for +91 {session.mobile}.</p>
           ) : (
             <ul className="mt-3 space-y-2.5">
               {orders.map((o) => (
-                <li key={o.id} className="flex items-center justify-between rounded-xl border bg-slate-50 px-3.5 py-2.5 text-sm">
+                <li key={o.id} className="flex items-center justify-between rounded-control border bg-surface-subtle px-3.5 py-2.5 text-small">
                   <div>
-                    <span className="font-semibold text-brand-navy">{o.orderNo}</span>
-                    <span className="ml-2 rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-semibold text-primary">
+                    <span className="font-semibold text-ink">{o.orderNo}</span>
+                    <span className="ml-2 rounded-full border bg-surface px-2 py-0.5 text-caption font-semibold text-ink-muted">
                       {o.status}
                     </span>
                   </div>
@@ -209,16 +209,16 @@ export function AuthCard() {
   }
 
   return (
-    <div className="rounded-3xl border bg-white p-6 shadow-xl shadow-primary/5 sm:p-8">
+    <div className="rounded-card border bg-surface p-6 shadow-xl shadow-primary/5 sm:p-8">
       <Tabs defaultValue="login" onValueChange={() => setErrors({})} className="gap-6">
-        <TabsList className="grid h-11 w-full grid-cols-2 rounded-xl bg-slate-100 p-1">
-          <TabsTrigger value="login" className="h-full rounded-lg">Login</TabsTrigger>
-          <TabsTrigger value="register" className="h-full rounded-lg">Register</TabsTrigger>
+        <TabsList className="grid h-11 w-full grid-cols-2 rounded-control bg-surface-subtle p-1">
+          <TabsTrigger value="login" className="h-full rounded-control">Login</TabsTrigger>
+          <TabsTrigger value="register" className="h-full rounded-control">Register</TabsTrigger>
         </TabsList>
 
         <TabsContent value="login">
-          <h1 className="font-heading text-2xl font-bold text-brand-navy">Welcome back</h1>
-          <p className="mt-1 text-sm text-muted-foreground">Login to track orders and save your addresses.</p>
+          <h1 className="text-h2 font-bold text-ink">Welcome back</h1>
+          <p className="mt-1 text-small text-ink-muted">Login to track orders and save your addresses.</p>
           <form onSubmit={handleLogin} noValidate className="mt-6 space-y-4">
             <FormField id="identifier" label="Mobile number or email" error={errors.identifier}>
               <Input id="identifier" name="identifier" className={fieldClass} aria-invalid={!!errors.identifier} autoComplete="username" />
@@ -226,8 +226,8 @@ export function AuthCard() {
             <FormField id="password" label="Password" error={errors.password}>
               <PasswordInput id="password" name="password" invalid={!!errors.password} autoComplete="current-password" />
             </FormField>
-            <div className="flex items-center justify-between text-sm">
-              <Label className="flex cursor-pointer items-center gap-2 font-normal text-slate-600">
+            <div className="flex items-center justify-between text-small">
+              <Label className="flex cursor-pointer items-center gap-2 font-normal text-ink-muted">
                 <Checkbox name="remember" defaultChecked /> Remember me
               </Label>
               <button type="button" className="font-medium text-primary hover:underline" onClick={() => toast.info("OTP login coming soon")}>
@@ -237,8 +237,8 @@ export function AuthCard() {
             <Button type="submit" size="xl" className="w-full" disabled={submitting}>
               <LogIn /> {submitting ? "Signing in..." : "Login"}
             </Button>
-            <div className="relative py-1 text-center text-xs text-muted-foreground before:absolute before:inset-x-0 before:top-1/2 before:h-px before:bg-border">
-              <span className="relative bg-white px-3">or</span>
+            <div className="relative py-1 text-center text-caption text-ink-muted before:absolute before:inset-x-0 before:top-1/2 before:h-px before:bg-border">
+              <span className="relative bg-surface px-3">or</span>
             </div>
             <Button type="button" size="xl" variant="outline" className="w-full" onClick={() => toast.info("OTP login is a UI demo")}>
               Login with OTP
@@ -247,8 +247,8 @@ export function AuthCard() {
         </TabsContent>
 
         <TabsContent value="register">
-          <h1 className="font-heading text-2xl font-bold text-brand-navy">Create an account</h1>
-          <p className="mt-1 text-sm text-muted-foreground">Faster checkout, order tracking and exclusive offers.</p>
+          <h1 className="text-h2 font-bold text-ink">Create an account</h1>
+          <p className="mt-1 text-small text-ink-muted">Faster checkout, order tracking and exclusive offers.</p>
           <div className="mt-5 grid grid-cols-2 gap-2">
             {(["customer", "dealer"] as const).map((t) => (
               <button
@@ -257,12 +257,12 @@ export function AuthCard() {
                 onClick={() => setAccountType(t)}
                 aria-pressed={accountType === t}
                 className={cn(
-                  "rounded-xl border p-3 text-left text-sm transition-all",
-                  accountType === t ? "border-primary bg-primary/5 ring-2 ring-primary/15" : "hover:border-primary/40",
+                  "rounded-control border p-3 text-left text-small transition-all",
+                  accountType === t ? "border-primary bg-primary-soft" : "hover:border-border-strong",
                 )}
               >
-                <span className="block font-semibold capitalize text-foreground">{t === "dealer" ? "Shop / Dealer" : "Customer"}</span>
-                <span className="text-xs text-muted-foreground">{t === "dealer" ? "Wholesale pricing" : "For home use"}</span>
+                <span className="block font-semibold capitalize text-ink">{t === "dealer" ? "Shop / Dealer" : "Customer"}</span>
+                <span className="text-caption text-ink-muted">{t === "dealer" ? "Wholesale pricing" : "For home use"}</span>
               </button>
             ))}
           </div>
@@ -289,13 +289,13 @@ export function AuthCard() {
             <FormField id="r-password" label="Password" error={errors["r-password"]}>
               <PasswordInput id="r-password" name="r-password" invalid={!!errors["r-password"]} autoComplete="new-password" />
             </FormField>
-            <Button type="submit" size="xl" variant="accent" className="w-full" disabled={submitting}>
+            <Button type="submit" size="xl" variant="default" className="w-full" disabled={submitting}>
               <UserPlus /> {submitting ? "Creating account..." : "Create account"}
             </Button>
           </form>
         </TabsContent>
       </Tabs>
-      <p className="mt-6 text-center text-xs text-muted-foreground">Connected to Nathan Agencies ERP customer accounts.</p>
+      <p className="mt-6 text-center text-caption text-ink-muted">Connected to Nathan Agencies ERP customer accounts.</p>
     </div>
   );
 }

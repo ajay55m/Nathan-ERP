@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { ListingSkeleton } from "@/components/product/listing-skeleton";
+import { ListingSkeleton } from "@/components/shop/states";
 import { ProductsBrowser } from "./products-browser";
 
 export const metadata: Metadata = {
   title: "All Products",
   description:
-    "Shop TVs, ACs, refrigerators, washing machines, fans, kitchen appliances, lights, switches & wires at Nathan Agencies, Thuckalay.",
+    "Shop TVs, ACs, refrigerators, washing machines, fans and kitchen appliances from LG, Samsung, Whirlpool, Godrej, Voltas, Havells and Prestige at Nathan Agencies, Thuckalay.",
 };
 
 export default function ProductsPage() {

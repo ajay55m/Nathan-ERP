@@ -31,38 +31,38 @@ export default function DealerPage() {
       <div className="container-page grid gap-8 py-10 pb-16 lg:grid-cols-[1fr_340px]">
         <DealerForm />
 
-        <aside className="space-y-5 lg:sticky lg:top-40 lg:self-start">
-          <div className="rounded-3xl bg-gradient-to-br from-brand-navy to-primary p-6 text-white">
-            <h2 className="font-heading text-lg font-bold">Why partner with us</h2>
+        <aside className="space-y-5 lg:sticky lg:top-32 lg:self-start">
+          <div className="rounded-card bg-ink p-6 text-surface">
+            <h2 className="text-h3 font-bold">Why partner with us</h2>
             <ul className="mt-5 space-y-4">
               {benefits.map(({ icon: Icon, title, text }) => (
                 <li key={title} className="flex gap-3">
-                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white/10 text-brand-orange">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-control bg-surface/10 text-surface">
                     <Icon className="size-5" />
                   </span>
                   <span>
-                    <span className="block text-sm font-semibold">{title}</span>
-                    <span className="text-sm text-blue-100/80">{text}</span>
+                    <span className="block text-small font-semibold">{title}</span>
+                    <span className="text-small text-surface/75">{text}</span>
                   </span>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="rounded-3xl border bg-white p-6">
-            <h2 className="font-heading font-bold text-brand-navy">Brands we supply</h2>
+          <div className="rounded-card border bg-surface p-6">
+            <h2 className="font-heading font-bold text-ink">Brands we supply</h2>
             <div className="mt-3 flex flex-wrap gap-2">
               {brands.map((b) => (
-                <span key={b.slug} className="rounded-full border bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-700">
+                <span key={b.slug} className="rounded-full border bg-surface-subtle px-3 py-1 text-caption font-semibold text-ink">
                   {b.name}
                 </span>
               ))}
             </div>
           </div>
 
-          <div className="rounded-3xl border bg-white p-6">
-            <h2 className="font-heading font-bold text-brand-navy">Prefer to talk?</h2>
-            <p className="mt-1 text-sm text-muted-foreground">Our wholesale desk is available during store hours.</p>
+          <div className="rounded-card border bg-surface p-6">
+            <h2 className="font-heading font-bold text-ink">Prefer to talk?</h2>
+            <p className="mt-1 text-small text-ink-muted">Our wholesale desk is available during store hours.</p>
             <div className="mt-4 grid gap-2">
               <Button asChild size="lg" variant="outline">
                 <a href={site.phoneHref}>

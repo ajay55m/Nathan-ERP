@@ -114,16 +114,16 @@ export function DealerForm() {
 
   if (submitted) {
     return (
-      <div className="flex flex-col items-center rounded-3xl border bg-white px-6 py-14 text-center animate-in fade-in-0 zoom-in-95">
-        <span className="grid size-16 place-items-center rounded-full bg-emerald-100 text-emerald-600">
+      <div className="flex flex-col items-center rounded-card border bg-surface px-6 py-14 text-center animate-in fade-in-0 zoom-in-95">
+        <span className="grid size-16 place-items-center rounded-full bg-success-soft text-success">
           <CheckCircle2 className="size-9" />
         </span>
-        <h2 className="mt-4 font-heading text-2xl font-bold text-brand-navy">Enquiry received!</h2>
-        <p className="mt-2 max-w-md text-muted-foreground">
-          Thank you, {form.ownerName}. Reference <span className="font-semibold text-foreground">#{submitted}</span>. Our
-          wholesale team will share a quotation for <span className="font-semibold text-foreground">{form.shopName}</span> within 24 working hours.
+        <h2 className="mt-4 text-h2 font-bold text-ink">Enquiry received!</h2>
+        <p className="mt-2 max-w-md text-ink-muted">
+          Thank you, {form.ownerName}. Reference <span className="font-semibold text-ink">#{submitted}</span>. Our
+          wholesale team will share a quotation for <span className="font-semibold text-ink">{form.shopName}</span> within 24 working hours.
         </p>
-        <p className="mt-3 text-xs text-emerald-700">Saved directly to the Nathan Agencies wholesale ERP queue.</p>
+        <p className="mt-3 text-caption text-success">Saved directly to the Nathan Agencies wholesale ERP queue.</p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Button asChild variant="whatsapp" size="lg">
             <a href={whatsappLink(whatsappText())} target="_blank" rel="noopener noreferrer">
@@ -139,10 +139,10 @@ export function DealerForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="space-y-6 rounded-3xl border bg-white p-5 sm:p-8">
+    <form onSubmit={onSubmit} noValidate className="space-y-6 rounded-card border bg-surface p-5 sm:p-8">
       <div>
-        <h2 className="font-heading text-xl font-bold text-brand-navy">Business details</h2>
-        <p className="mt-1 text-sm text-muted-foreground">Tell us about your shop so we can share the right price slab.</p>
+        <h2 className="text-h3 font-bold text-ink">Business details</h2>
+        <p className="mt-1 text-small text-ink-muted">Tell us about your shop so we can share the right price slab.</p>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
@@ -173,8 +173,8 @@ export function DealerForm() {
                 onClick={() => set("businessType", t)}
                 aria-pressed={form.businessType === t}
                 className={cn(
-                  "rounded-full border px-3.5 py-1.5 text-sm transition-colors",
-                  form.businessType === t ? "border-primary bg-primary text-white" : "hover:border-primary/40 hover:bg-secondary",
+                  "rounded-full border px-3.5 py-1.5 text-small transition-colors",
+                  form.businessType === t ? "border-ink bg-ink text-surface" : "border-border-strong hover:bg-surface-subtle",
                 )}
               >
                 {t}
@@ -185,8 +185,8 @@ export function DealerForm() {
       </div>
 
       <div className="border-t pt-6">
-        <h2 className="font-heading text-xl font-bold text-brand-navy">Products required</h2>
-        <p className="mt-1 text-sm text-muted-foreground">Select categories and list the items with approximate quantities.</p>
+        <h2 className="text-h3 font-bold text-ink">Products required</h2>
+        <p className="mt-1 text-small text-ink-muted">Select categories and list the items with approximate quantities.</p>
 
         <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
           {categories.map((c) => {
@@ -196,8 +196,8 @@ export function DealerForm() {
                 key={c.slug}
                 htmlFor={`cat-${c.slug}`}
                 className={cn(
-                  "flex cursor-pointer items-center gap-2 rounded-xl border p-3 text-sm font-medium transition-colors",
-                  checked ? "border-primary bg-primary/5 text-primary" : "hover:border-primary/40",
+                  "flex cursor-pointer items-center gap-2 rounded-control border p-3 text-small font-medium transition-colors",
+                  checked ? "border-primary bg-primary-soft text-ink" : "hover:border-border-strong",
                 )}
               >
                 <Checkbox
@@ -213,17 +213,17 @@ export function DealerForm() {
             );
           })}
         </div>
-        {errors.categories && <p className="mt-2 text-xs font-medium text-destructive">{errors.categories}</p>}
+        {errors.categories && <p className="mt-2 text-caption font-medium text-destructive">{errors.categories}</p>}
 
         <div className="mt-5 space-y-3">
-          <div className="hidden grid-cols-[1fr_160px_120px_40px] gap-3 px-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground sm:grid">
+          <div className="hidden grid-cols-[1fr_160px_120px_40px] gap-3 px-1 text-caption font-semibold uppercase tracking-wider text-ink-muted sm:grid">
             <span>Product / description</span>
             <span>Preferred brand</span>
             <span>Quantity</span>
             <span />
           </div>
           {lines.map((l, idx) => (
-            <div key={l.id} className="grid grid-cols-[1fr_96px] gap-2 rounded-xl border bg-slate-50/60 p-3 sm:grid-cols-[1fr_160px_120px_40px] sm:gap-3 sm:border-0 sm:bg-transparent sm:p-0">
+            <div key={l.id} className="grid grid-cols-[1fr_96px] gap-2 rounded-control border bg-surface-subtle/60 p-3 sm:grid-cols-[1fr_160px_120px_40px] sm:gap-3 sm:border-0 sm:bg-transparent sm:p-0">
               <Input
                 aria-label={`Product ${idx + 1}`}
                 className={cn(fieldClass, "col-span-2 sm:col-span-1")}
@@ -236,7 +236,7 @@ export function DealerForm() {
               />
               <select
                 aria-label={`Brand for product ${idx + 1}`}
-                className={cn(fieldClass, "w-full border border-input outline-none focus:border-ring focus:ring-3 focus:ring-ring/50")}
+                className={cn(fieldClass, "w-full border border-border-strong text-ink outline-none focus-visible:border-primary focus-visible:ring-3 focus-visible:ring-ring/30")}
                 value={l.brand}
                 onChange={(e) => updateLine(l.id, { brand: e.target.value })}
               >
@@ -258,7 +258,7 @@ export function DealerForm() {
                   type="button"
                   onClick={() => setLines((ls) => (ls.length > 1 ? ls.filter((x) => x.id !== l.id) : ls))}
                   disabled={lines.length === 1}
-                  className="grid size-11 shrink-0 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-red-50 hover:text-destructive disabled:opacity-30"
+                  className="grid size-11 shrink-0 place-items-center rounded-control text-ink-muted transition-colors hover:bg-primary-soft hover:text-primary disabled:opacity-30"
                   aria-label={`Remove product ${idx + 1}`}
                 >
                   <Trash2 className="size-4" />
@@ -266,7 +266,7 @@ export function DealerForm() {
               </div>
             </div>
           ))}
-          {errors.lines && <p className="text-xs font-medium text-destructive">{errors.lines}</p>}
+          {errors.lines && <p className="text-caption font-medium text-destructive">{errors.lines}</p>}
           <Button
             type="button"
             variant="outline"
@@ -279,12 +279,12 @@ export function DealerForm() {
       </div>
 
       <FormField id="message" label="Additional notes">
-        <Textarea id="message" rows={4} className="rounded-lg bg-white text-[15px] md:text-sm" placeholder="Delivery location, required date, credit terms, etc." value={form.message} onChange={(e) => set("message", e.target.value)} />
+        <Textarea id="message" rows={4} className="rounded-control bg-surface text-[16px] md:text-small" placeholder="Delivery location, required date, credit terms, etc." value={form.message} onChange={(e) => set("message", e.target.value)} />
       </FormField>
 
       <div className="flex flex-col gap-3 border-t pt-6 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-xs text-muted-foreground">By submitting you agree to be contacted by our sales team on phone / WhatsApp.</p>
-        <Button type="submit" size="xl" variant="accent" disabled={submitting}>
+        <p className="text-caption text-ink-muted">By submitting you agree to be contacted by our sales team on phone / WhatsApp.</p>
+        <Button type="submit" size="xl" variant="default" disabled={submitting}>
           <Send /> {submitting ? "Submitting..." : "Request wholesale price"}
         </Button>
       </div>

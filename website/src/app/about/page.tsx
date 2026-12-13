@@ -38,11 +38,11 @@ export default function AboutPage() {
 
       <section className="container-page grid items-center gap-10 py-12 lg:grid-cols-2 lg:py-16">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-orange">Our story</p>
-          <h2 className="mt-2 font-heading text-3xl font-bold text-brand-navy">
+          <p className="text-caption font-bold uppercase tracking-[0.18em] text-ink-muted">Our story</p>
+          <h2 className="mt-2 text-h2 sm:text-h2-lg font-bold text-ink">
             Powering homes and businesses across Kanyakumari
           </h2>
-          <div className="mt-4 space-y-4 text-slate-600">
+          <div className="mt-4 space-y-4 text-ink-muted">
             {/* Placeholder copy – replace with the store's own history and milestones. */}
             <p>
               Nathan Agencies is a family-run electrical and home appliance dealer located near the Head Post Office in Thuckalay. We help families choose the right TV, AC, refrigerator or washing machine, and we supply wires, switches, fans and lights to homes, electricians and building projects.
@@ -69,29 +69,24 @@ export default function AboutPage() {
         </div>
 
         <div className="grid grid-cols-2 gap-4">
-          {stats.map((s, i) => (
-            <div
-              key={s.label}
-              className={`rounded-3xl p-6 sm:p-8 ${
-                i === 0 ? "bg-primary text-white" : i === 3 ? "bg-brand-orange text-white" : "border bg-white"
-              }`}
-            >
-              <p className={`font-heading text-4xl font-extrabold ${i === 0 || i === 3 ? "" : "text-brand-navy"}`}>{s.value}</p>
-              <p className={`mt-1 text-sm ${i === 0 || i === 3 ? "text-white/85" : "text-muted-foreground"}`}>{s.label}</p>
+          {stats.map((s) => (
+            <div key={s.label} className="rounded-card border bg-surface p-6 sm:p-8">
+              <p className="price font-heading text-display font-extrabold text-ink">{s.value}</p>
+              <p className="mt-1 text-small text-ink-muted">{s.label}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="bg-slate-50 py-12 lg:py-16">
+      <section className="bg-surface-subtle py-12 lg:py-16">
         <div className="container-page">
           <SectionHeading eyebrow="What we stand for" title="Our values" align="center" />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {values.map(({ icon: Icon, title, text }) => (
-              <div key={title} className="rounded-2xl border bg-white p-6 transition-shadow hover:shadow-lg">
-                <Icon className="size-8 text-primary" />
-                <h3 className="mt-4 font-heading text-lg font-bold text-brand-navy">{title}</h3>
-                <p className="mt-1.5 text-sm text-muted-foreground">{text}</p>
+              <div key={title} className="rounded-2xl border bg-surface p-6 transition-shadow hover:shadow-card-hover">
+                <Icon className="size-7 text-ink" aria-hidden="true" strokeWidth={1.75} />
+                <h3 className="mt-4 text-h3 font-bold text-ink">{title}</h3>
+                <p className="mt-1.5 text-small text-ink-muted">{text}</p>
               </div>
             ))}
           </div>

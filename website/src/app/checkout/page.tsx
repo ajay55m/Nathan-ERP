@@ -8,7 +8,7 @@ export default function CheckoutPage() {
   return (
     <div className="container-page py-6 pb-16 sm:py-8">
       <Breadcrumbs items={[{ label: "Cart", href: "/cart" }, { label: "Checkout" }]} />
-      <h1 className="mb-6 mt-3 font-heading text-3xl font-bold text-brand-navy">Checkout</h1>
+      <h1 className="mb-6 mt-3 text-h1 font-bold tracking-tight sm:text-h1-lg">Checkout</h1>
       <CheckoutView />
     </div>
   );

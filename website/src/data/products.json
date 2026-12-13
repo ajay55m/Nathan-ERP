@@ -33,12 +33,17 @@
       "USB Ports": "2"
     },
     "warranty": "1 year comprehensive manufacturer warranty + 1 year additional on panel",
-    "color": "#a50034",
     "images": [
       "https://images.unsplash.com/photo-1730909352933-614f1673ac21",
       "https://images.unsplash.com/photo-1619233543829-665423afedc3",
       "https://images.unsplash.com/photo-1641440615796-5302077ce9fe"
-    ]
+    ],
+    "modelNumber": "43UT8050",
+    "modelYear": 2024,
+    "capacity": "43 inch",
+    "capacityValue": 43,
+    "energyRating": null,
+    "productType": "4K UHD"
   },
   {
     "id": "p002",
@@ -74,12 +79,17 @@
       "USB Ports": "1"
     },
     "warranty": "1 year manufacturer warranty + 1 year additional on panel",
-    "color": "#1428a0",
     "images": [
       "https://images.unsplash.com/photo-1619233543829-665423afedc3",
       "https://images.unsplash.com/photo-1730909352933-614f1673ac21",
       "https://images.unsplash.com/photo-1641440615796-5302077ce9fe"
-    ]
+    ],
+    "modelNumber": "UA55DUE77",
+    "modelYear": 2024,
+    "capacity": "55 inch",
+    "capacityValue": 55,
+    "energyRating": null,
+    "productType": "4K UHD"
   },
   {
     "id": "p003",
@@ -113,12 +123,17 @@
       "USB Ports": "1"
     },
     "warranty": "1 year manufacturer warranty",
-    "color": "#1428a0",
     "images": [
       "https://images.unsplash.com/photo-1730909352933-614f1673ac21",
       "https://images.unsplash.com/photo-1641440615796-5302077ce9fe",
       "https://images.unsplash.com/photo-1619233543829-665423afedc3"
-    ]
+    ],
+    "modelNumber": "UA32T4380",
+    "modelYear": 2023,
+    "capacity": "32 inch",
+    "capacityValue": 32,
+    "energyRating": null,
+    "productType": "HD Ready"
   },
   {
     "id": "p004",
@@ -154,12 +169,17 @@
       "USB Ports": "2"
     },
     "warranty": "1 year comprehensive manufacturer warranty",
-    "color": "#a50034",
     "images": [
       "https://images.unsplash.com/photo-1619233543829-665423afedc3",
       "https://images.unsplash.com/photo-1641440615796-5302077ce9fe",
       "https://images.unsplash.com/photo-1730909352933-614f1673ac21"
-    ]
+    ],
+    "modelNumber": "55NANO80T",
+    "modelYear": 2023,
+    "capacity": "55 inch",
+    "capacityValue": 55,
+    "energyRating": null,
+    "productType": "NanoCell 4K"
   },
   {
     "id": "p005",
@@ -196,12 +216,17 @@
       "Cooling Capacity": "5000 W"
     },
     "warranty": "1 year comprehensive, 5 years on PCB, 10 years on compressor",
-    "color": "#a50034",
     "images": [
       "https://images.unsplash.com/photo-1575806980027-9e8310a6e4ab",
       "https://images.unsplash.com/photo-1568634697393-0165d25e7acb",
       "https://images.unsplash.com/photo-1641440615796-5302077ce9fe"
-    ]
+    ],
+    "modelNumber": "PS-Q19YNZE",
+    "modelYear": 2025,
+    "capacity": "1.5 Ton",
+    "capacityValue": 1.5,
+    "energyRating": 5,
+    "productType": "Split Inverter"
   },
   {
     "id": "p006",
@@ -237,12 +262,17 @@
       "Cooling Capacity": "5000 W"
     },
     "warranty": "1 year comprehensive, 10 years on digital inverter compressor",
-    "color": "#1428a0",
     "images": [
       "https://images.unsplash.com/photo-1568634697393-0165d25e7acb",
       "https://images.unsplash.com/photo-1575806980027-9e8310a6e4ab",
       "https://images.unsplash.com/photo-1641440615796-5302077ce9fe"
-    ]
+    ],
+    "modelNumber": "AR50F18D1ZG",
+    "modelYear": 2025,
+    "capacity": "1.5 Ton",
+    "capacityValue": 1.5,
+    "energyRating": 3,
+    "productType": "Split Inverter"
   },
   {
     "id": "p007",
@@ -278,12 +308,17 @@
       "Cooling Capacity": "5100 W"
     },
     "warranty": "1 year comprehensive, 10 years on compressor",
-    "color": "#e3a400",
     "images": [
       "https://images.unsplash.com/photo-1575806980027-9e8310a6e4ab",
       "https://images.unsplash.com/photo-1641440615796-5302077ce9fe",
       "https://images.unsplash.com/photo-1568634697393-0165d25e7acb"
-    ]
+    ],
+    "modelNumber": "MAGICOOL PRO 3S",
+    "modelYear": 2024,
+    "capacity": "1.5 Ton",
+    "capacityValue": 1.5,
+    "energyRating": 3,
+    "productType": "Split Inverter"
   },
   {
     "id": "p008",
@@ -317,12 +352,17 @@
       "Cooling Capacity": "3500 W"
     },
     "warranty": "1 year comprehensive, 10 years on compressor",
-    "color": "#a50034",
     "images": [
       "https://images.unsplash.com/photo-1568634697393-0165d25e7acb",
       "https://images.unsplash.com/photo-1641440615796-5302077ce9fe",
       "https://images.unsplash.com/photo-1575806980027-9e8310a6e4ab"
-    ]
+    ],
+    "modelNumber": "TS-Q13JNXE",
+    "modelYear": 2024,
+    "capacity": "1 Ton",
+    "capacityValue": 1,
+    "energyRating": 3,
+    "productType": "Split Inverter"
   },
   {
     "id": "p009",
@@ -358,12 +398,17 @@
       "Annual Energy Use": "243 kWh"
     },
     "warranty": "1 year comprehensive, 10 years on compressor",
-    "color": "#a50034",
     "images": [
       "https://images.unsplash.com/photo-1646592491767-eed3c7a85eb8",
       "https://images.unsplash.com/photo-1710947949965-8150d227d337",
       "https://images.unsplash.com/photo-1770063817031-f3b98dff347f"
-    ]
+    ],
+    "modelNumber": "GL-I292RPZX",
+    "modelYear": 2024,
+    "capacity": "242 L",
+    "capacityValue": 242,
+    "energyRating": 3,
+    "productType": "Double Door"
   },
   {
     "id": "p010",
@@ -400,12 +445,17 @@
       "Annual Energy Use": "410 kWh"
     },
     "warranty": "1 year comprehensive, 20 years on digital inverter compressor",
-    "color": "#1428a0",
     "images": [
       "https://images.unsplash.com/photo-1544928879-7342a2f3ce42",
       "https://images.unsplash.com/photo-1710947949965-8150d227d337",
       "https://images.unsplash.com/photo-1646592491767-eed3c7a85eb8"
-    ]
+    ],
+    "modelNumber": "RS76CG8003S9",
+    "modelYear": 2024,
+    "capacity": "653 L",
+    "capacityValue": 653,
+    "energyRating": null,
+    "productType": "Side by Side"
   },
   {
     "id": "p011",
@@ -441,12 +491,17 @@
       "Annual Energy Use": "153 kWh"
     },
     "warranty": "1 year comprehensive, 10 years on compressor",
-    "color": "#e3a400",
     "images": [
       "https://images.unsplash.com/photo-1770063817031-f3b98dff347f",
       "https://images.unsplash.com/photo-1710947949965-8150d227d337",
       "https://images.unsplash.com/photo-1646592491767-eed3c7a85eb8"
-    ]
+    ],
+    "modelNumber": "215 IMPRO PLUS",
+    "modelYear": 2024,
+    "capacity": "192 L",
+    "capacityValue": 192,
+    "energyRating": 4,
+    "productType": "Single Door"
   },
   {
     "id": "p012",
@@ -480,12 +535,17 @@
       "Annual Energy Use": "148 kWh"
     },
     "warranty": "1 year comprehensive, 20 years on compressor",
-    "color": "#1428a0",
     "images": [
       "https://images.unsplash.com/photo-1710947949965-8150d227d337",
       "https://images.unsplash.com/photo-1646592491767-eed3c7a85eb8",
       "https://images.unsplash.com/photo-1770063817031-f3b98dff347f"
-    ]
+    ],
+    "modelNumber": "RR20C1724CU",
+    "modelYear": 2024,
+    "capacity": "183 L",
+    "capacityValue": 183,
+    "energyRating": 4,
+    "productType": "Single Door"
   },
   {
     "id": "p013",
@@ -519,12 +579,17 @@
       "Annual Energy Use": "295 kWh"
     },
     "warranty": "1 year comprehensive, 10 years on compressor",
-    "color": "#e3a400",
     "images": [
       "https://images.unsplash.com/photo-1646592491767-eed3c7a85eb8",
       "https://images.unsplash.com/photo-1544928879-7342a2f3ce42",
       "https://images.unsplash.com/photo-1710947949965-8150d227d337"
-    ]
+    ],
+    "modelNumber": "FP 283D",
+    "modelYear": 2023,
+    "capacity": "265 L",
+    "capacityValue": 265,
+    "energyRating": 3,
+    "productType": "Triple Door"
   },
   {
     "id": "p014",
@@ -561,12 +626,17 @@
       "Colour": "White"
     },
     "warranty": "2 years comprehensive, 10 years on motor",
-    "color": "#a50034",
     "images": [
       "https://images.unsplash.com/photo-1604335399105-a0c585fd81a1",
       "https://images.unsplash.com/photo-1604335398980-ededcadcc37d",
       "https://images.unsplash.com/photo-1752805869096-9b149e6effa1"
-    ]
+    ],
+    "modelNumber": "FHM1207ZDL",
+    "modelYear": 2024,
+    "capacity": "7 kg",
+    "capacityValue": 7,
+    "energyRating": 5,
+    "productType": "Front Load"
   },
   {
     "id": "p015",
@@ -602,12 +672,17 @@
       "Colour": "Inox"
     },
     "warranty": "3 years comprehensive, 20 years on motor",
-    "color": "#1428a0",
     "images": [
       "https://images.unsplash.com/photo-1604335398980-ededcadcc37d",
       "https://images.unsplash.com/photo-1604335399105-a0c585fd81a1",
       "https://images.unsplash.com/photo-1604335398549-1b80aadd00a8"
-    ]
+    ],
+    "modelNumber": "WW80T504DAN1",
+    "modelYear": 2023,
+    "capacity": "8 kg",
+    "capacityValue": 8,
+    "energyRating": 5,
+    "productType": "Front Load"
   },
   {
     "id": "p016",
@@ -643,12 +718,17 @@
       "Colour": "Grey"
     },
     "warranty": "2 years comprehensive, 5 years on motor",
-    "color": "#e3a400",
     "images": [
       "https://images.unsplash.com/photo-1752805869096-9b149e6effa1",
       "https://images.unsplash.com/photo-1621578216288-7ba7b7a5ff04",
       "https://images.unsplash.com/photo-1604335399105-a0c585fd81a1"
-    ]
+    ],
+    "modelNumber": "ACE SUPREME 7.5",
+    "modelYear": 2024,
+    "capacity": "7.5 kg",
+    "capacityValue": 7.5,
+    "energyRating": 5,
+    "productType": "Semi-Automatic"
   },
   {
     "id": "p017",
@@ -682,12 +762,17 @@
       "Colour": "Middle Free Silver"
     },
     "warranty": "2 years comprehensive, 10 years on motor",
-    "color": "#a50034",
     "images": [
       "https://images.unsplash.com/photo-1604335398549-1b80aadd00a8",
       "https://images.unsplash.com/photo-1604335399105-a0c585fd81a1",
       "https://images.unsplash.com/photo-1621578216288-7ba7b7a5ff04"
-    ]
+    ],
+    "modelNumber": "T80SKSF1Z",
+    "modelYear": 2024,
+    "capacity": "8 kg",
+    "capacityValue": 8,
+    "energyRating": 5,
+    "productType": "Top Load"
   },
   {
     "id": "p018",
@@ -724,12 +809,17 @@
       "Energy Rating": "5 Star"
     },
     "warranty": "2 years manufacturer warranty",
-    "color": "#1d4f91",
     "images": [
       "https://images.unsplash.com/photo-1576503963299-fcd31822b523",
       "https://images.unsplash.com/photo-1581153691064-8d0ec09725b9",
       "https://images.unsplash.com/photo-1611187400381-967bbaa39c49"
-    ]
+    ],
+    "modelNumber": "ENERGION HS",
+    "modelYear": 2025,
+    "capacity": "1200 mm",
+    "capacityValue": 1200,
+    "energyRating": 5,
+    "productType": "BLDC"
   },
   {
     "id": "p019",
@@ -765,12 +855,17 @@
       "Energy Rating": "3 Star"
     },
     "warranty": "2 years manufacturer warranty",
-    "color": "#e2001a",
     "images": [
       "https://images.unsplash.com/photo-1581153691064-8d0ec09725b9",
       "https://images.unsplash.com/photo-1576503963299-fcd31822b523",
       "https://images.unsplash.com/photo-1646840299746-0be3a2604eb0"
-    ]
+    ],
+    "modelNumber": "STEALTH AIR",
+    "modelYear": 2023,
+    "capacity": "1200 mm",
+    "capacityValue": 1200,
+    "energyRating": 3,
+    "productType": "Ceiling"
   },
   {
     "id": "p020",
@@ -806,12 +901,17 @@
       "Energy Rating": "1 Star"
     },
     "warranty": "2 years manufacturer warranty",
-    "color": "#005baa",
     "images": [
       "https://images.unsplash.com/photo-1609519479841-5fd3b2884e17",
       "https://images.unsplash.com/photo-1555470100-1728256970aa",
       "https://images.unsplash.com/photo-1611187400381-967bbaa39c49"
-    ]
+    ],
+    "modelNumber": "FRORE 1200",
+    "modelYear": 2023,
+    "capacity": "1200 mm",
+    "capacityValue": 1200,
+    "energyRating": 1,
+    "productType": "Ceiling"
   },
   {
     "id": "p021",
@@ -847,12 +947,17 @@
       "Energy Rating": "5 Star"
     },
     "warranty": "3 years manufacturer warranty",
-    "color": "#0057a8",
     "images": [
       "https://images.unsplash.com/photo-1646840299746-0be3a2604eb0",
       "https://images.unsplash.com/photo-1576503963299-fcd31822b523",
       "https://images.unsplash.com/photo-1581153691064-8d0ec09725b9"
-    ]
+    ],
+    "modelNumber": "INSIGHT-G",
+    "modelYear": 2025,
+    "capacity": "1200 mm",
+    "capacityValue": 1200,
+    "energyRating": 5,
+    "productType": "BLDC"
   },
   {
     "id": "p022",
@@ -886,12 +991,17 @@
       "Energy Rating": "Not rated"
     },
     "warranty": "2 years manufacturer warranty",
-    "color": "#1d4f91",
     "images": [
       "https://images.unsplash.com/photo-1620348578890-740dd10e1fe5",
       "https://images.unsplash.com/photo-1611187400381-967bbaa39c49",
       "https://images.unsplash.com/photo-1576503963299-fcd31822b523"
-    ]
+    ],
+    "modelNumber": "HIGH FLO WAVE",
+    "modelYear": 2023,
+    "capacity": "400 mm",
+    "capacityValue": 400,
+    "energyRating": null,
+    "productType": "Pedestal"
   },
   {
     "id": "p023",
@@ -925,12 +1035,17 @@
       "Blade": "Stainless steel"
     },
     "warranty": "2 years on product, 5 years on motor",
-    "color": "#005baa",
     "images": [
       "https://images.unsplash.com/photo-1654064754916-e3edeb09c042",
       "https://images.unsplash.com/photo-1756906838783-af20777a584c",
       "https://images.unsplash.com/photo-1643114786355-ff9e52736eab"
-    ]
+    ],
+    "modelNumber": "REX 500",
+    "modelYear": 2024,
+    "capacity": "500 W",
+    "capacityValue": 500,
+    "energyRating": null,
+    "productType": "Mixer Grinder"
   },
   {
     "id": "p024",
@@ -964,12 +1079,17 @@
       "Body": "Plastic"
     },
     "warranty": "2 years manufacturer warranty",
-    "color": "#0b5ed7",
     "images": [
       "https://images.unsplash.com/photo-1695089028114-ce28248f0ab9",
       "https://images.unsplash.com/photo-1654064754916-e3edeb09c042",
       "https://images.unsplash.com/photo-1756906838783-af20777a584c"
-    ]
+    ],
+    "modelNumber": "HD9252/90",
+    "modelYear": 2024,
+    "capacity": "4.1 L",
+    "capacityValue": 4.1,
+    "energyRating": null,
+    "productType": "Air Fryer"
   },
   {
     "id": "p025",
@@ -1001,12 +1121,17 @@
       "Blade": "Stainless steel"
     },
     "warranty": "2 years on product, 5 years on motor",
-    "color": "#0b5ed7",
     "images": [
       "https://images.unsplash.com/photo-1654064754916-e3edeb09c042",
       "https://images.unsplash.com/photo-1695089028114-ce28248f0ab9",
       "https://images.unsplash.com/photo-1770063817031-f3b98dff347f"
-    ]
+    ],
+    "modelNumber": "HL7756/00",
+    "modelYear": 2023,
+    "capacity": "750 W",
+    "capacityValue": 750,
+    "energyRating": null,
+    "productType": "Mixer Grinder"
   },
   {
     "id": "p026",
@@ -1038,12 +1163,17 @@
       "Body": "ABS plastic"
     },
     "warranty": "1 year manufacturer warranty",
-    "color": "#e2001a",
     "images": [
       "https://images.unsplash.com/photo-1770063817031-f3b98dff347f",
       "https://images.unsplash.com/photo-1756906838783-af20777a584c",
       "https://images.unsplash.com/photo-1654064754916-e3edeb09c042"
-    ]
+    ],
+    "modelNumber": "INSTA COOK PT",
+    "modelYear": 2024,
+    "capacity": "2000 W",
+    "capacityValue": 2000,
+    "energyRating": null,
+    "productType": "Induction"
   },
   {
     "id": "p027",
@@ -1075,12 +1205,17 @@
       "Body": "Stainless steel"
     },
     "warranty": "2 years manufacturer warranty",
-    "color": "#005baa",
     "images": [
       "https://images.unsplash.com/photo-1756906838783-af20777a584c",
       "https://images.unsplash.com/photo-1770063817031-f3b98dff347f",
       "https://images.unsplash.com/photo-1654064754916-e3edeb09c042"
-    ]
+    ],
+    "modelNumber": "MAJESTY 1603 TSS",
+    "modelYear": 2023,
+    "capacity": "16 L",
+    "capacityValue": 16,
+    "energyRating": null,
+    "productType": "OTG"
   },
   {
     "id": "p028",
@@ -1112,12 +1247,17 @@
       "Cord Length": "0.75 m"
     },
     "warranty": "2 years manufacturer warranty",
-    "color": "#0057a8",
     "images": [
       "https://images.unsplash.com/photo-1643114786355-ff9e52736eab",
       "https://images.unsplash.com/photo-1641906509242-8620e2b13d38",
       "https://images.unsplash.com/photo-1654064754916-e3edeb09c042"
-    ]
+    ],
+    "modelNumber": "VKS15",
+    "modelYear": 2024,
+    "capacity": "1.5 L",
+    "capacityValue": 1.5,
+    "energyRating": null,
+    "productType": "Kettle"
   },
   {
     "id": "p029",
@@ -1151,12 +1291,17 @@
       "Pack Size": "4"
     },
     "warranty": "1 year replacement warranty",
-    "color": "#0b5ed7",
     "images": [
       "https://images.unsplash.com/photo-1674659719067-8735479ba10c",
       "https://images.unsplash.com/photo-1505405087174-c4c99459718b",
       "https://images.unsplash.com/photo-1481127303226-3f47f8af862d"
-    ]
+    ],
+    "modelNumber": "STELLAR BRIGHT 9W",
+    "modelYear": 2024,
+    "capacity": "9 W",
+    "capacityValue": 9,
+    "energyRating": null,
+    "productType": "LED Bulb"
   },
   {
     "id": "p030",
@@ -1188,12 +1333,17 @@
       "Pack Size": "2"
     },
     "warranty": "2 years replacement warranty",
-    "color": "#e2001a",
     "images": [
       "https://images.unsplash.com/photo-1505405087174-c4c99459718b",
       "https://images.unsplash.com/photo-1674659719067-8735479ba10c",
       "https://images.unsplash.com/photo-1560746061-ff2723e4a985"
-    ]
+    ],
+    "modelNumber": "PEARL NEO 20W",
+    "modelYear": 2024,
+    "capacity": "20 W",
+    "capacityValue": 20,
+    "energyRating": null,
+    "productType": "LED Batten"
   },
   {
     "id": "p031",
@@ -1225,12 +1375,17 @@
       "Pack Size": "1"
     },
     "warranty": "2 years replacement warranty",
-    "color": "#1d4f91",
     "images": [
       "https://images.unsplash.com/photo-1481127303226-3f47f8af862d",
       "https://images.unsplash.com/photo-1674659719067-8735479ba10c",
       "https://images.unsplash.com/photo-1505405087174-c4c99459718b"
-    ]
+    ],
+    "modelNumber": "STAR SLIM 15W",
+    "modelYear": 2024,
+    "capacity": "15 W",
+    "capacityValue": 15,
+    "energyRating": null,
+    "productType": "Panel Light"
   },
   {
     "id": "p032",
@@ -1264,12 +1419,17 @@
       "Pack Size": "1"
     },
     "warranty": "1 year replacement warranty",
-    "color": "#0b5ed7",
     "images": [
       "https://images.unsplash.com/photo-1560746061-ff2723e4a985",
       "https://images.unsplash.com/photo-1674659719067-8735479ba10c",
       "https://images.unsplash.com/photo-1481127303226-3f47f8af862d"
-    ]
+    ],
+    "modelNumber": "SMART WIFI 12W",
+    "modelYear": 2025,
+    "capacity": "12 W",
+    "capacityValue": 12,
+    "energyRating": null,
+    "productType": "Smart Bulb"
   },
   {
     "id": "p033",
@@ -1303,12 +1463,17 @@
       "Pack Size": "1"
     },
     "warranty": "6 months replacement warranty",
-    "color": "#005baa",
     "images": [
       "https://images.unsplash.com/photo-1505405087174-c4c99459718b",
       "https://images.unsplash.com/photo-1481127303226-3f47f8af862d",
       "https://images.unsplash.com/photo-1674659719067-8735479ba10c"
-    ]
+    ],
+    "modelNumber": "EMERGENCY 10W",
+    "modelYear": 2024,
+    "capacity": "10 W",
+    "capacityValue": 10,
+    "energyRating": null,
+    "productType": "Emergency Bulb"
   },
   {
     "id": "p034",
@@ -1344,12 +1509,17 @@
       "Colour": "Red"
     },
     "warranty": "Lifetime performance assurance by Havells",
-    "color": "#e2001a",
     "images": [
       "https://images.unsplash.com/photo-1635335874521-7987db781153",
       "https://images.unsplash.com/photo-1621581667749-6f2e075232cd",
       "https://images.unsplash.com/photo-1698768144235-b5dbe3043bb2"
-    ]
+    ],
+    "modelNumber": "LIFE LINE PLUS S3",
+    "modelYear": 2024,
+    "capacity": "1.5 sq mm",
+    "capacityValue": 1.5,
+    "energyRating": null,
+    "productType": "HRFR Wire"
   },
   {
     "id": "p035",
@@ -1384,12 +1554,17 @@
       "Colour": "Black"
     },
     "warranty": "As per Polycab warranty terms",
-    "color": "#ed1c24",
     "images": [
       "https://images.unsplash.com/photo-1635335874521-7987db781153",
       "https://images.unsplash.com/photo-1698768144235-b5dbe3043bb2",
       "https://images.unsplash.com/photo-1520601212700-3a8ae628fab0"
-    ]
+    ],
+    "modelNumber": "MAXIMA+ FRLS",
+    "modelYear": 2024,
+    "capacity": "2.5 sq mm",
+    "capacityValue": 2.5,
+    "energyRating": null,
+    "productType": "FRLS Wire"
   },
   {
     "id": "p036",
@@ -1424,12 +1599,17 @@
       "Colour": "Blue"
     },
     "warranty": "As per V-Guard warranty terms",
-    "color": "#0057a8",
     "images": [
       "https://images.unsplash.com/photo-1635335874521-7987db781153",
       "https://images.unsplash.com/photo-1520601212700-3a8ae628fab0",
       "https://images.unsplash.com/photo-1621581667749-6f2e075232cd"
-    ]
+    ],
+    "modelNumber": "SUPERIO FR",
+    "modelYear": 2024,
+    "capacity": "1.0 sq mm",
+    "capacityValue": 1,
+    "energyRating": null,
+    "productType": "FR Wire"
   },
   {
     "id": "p037",
@@ -1463,12 +1643,17 @@
       "Pack Size": "10"
     },
     "warranty": "As per Anchor warranty terms",
-    "color": "#00529b",
     "images": [
       "https://images.unsplash.com/photo-1698768144235-b5dbe3043bb2",
       "https://images.unsplash.com/photo-1621581667749-6f2e075232cd",
       "https://images.unsplash.com/photo-1520601212700-3a8ae628fab0"
-    ]
+    ],
+    "modelNumber": "ROMA 6A 1-WAY",
+    "modelYear": 2023,
+    "capacity": "6 A",
+    "capacityValue": 6,
+    "energyRating": null,
+    "productType": "Modular Switch"
   },
   {
     "id": "p038",
@@ -1500,11 +1685,332 @@
       "Mounting": "DIN rail"
     },
     "warranty": "As per Havells warranty terms",
-    "color": "#e2001a",
     "images": [
       "https://images.unsplash.com/photo-1635335874521-7987db781153",
       "https://images.unsplash.com/photo-1698768144235-b5dbe3043bb2",
       "https://images.unsplash.com/photo-1621581667749-6f2e075232cd"
-    ]
+    ],
+    "modelNumber": "DHMGCDPF032",
+    "modelYear": 2024,
+    "capacity": "32 A",
+    "capacityValue": 32,
+    "energyRating": null,
+    "productType": "MCB"
+  },
+  {
+    "id": "p039",
+    "slug": "voltas-1-5-ton-5-star-inverter-split-ac-185v-vectra-elite",
+    "name": "Voltas 1.5 Ton 5 Star Inverter Split AC 185V Vectra Elite (Copper, Adjustable)",
+    "brand": "Voltas",
+    "category": "air-conditioners",
+    "modelNumber": "185V VECTRA ELITE",
+    "modelYear": 2025,
+    "capacity": "1.5 Ton",
+    "energyRating": 5,
+    "productType": "Split Inverter",
+    "price": 41990,
+    "mrp": 71990,
+    "rating": 4.3,
+    "reviewCount": 2210,
+    "inStock": true,
+    "stock": 6,
+    "featured": true,
+    "tags": [
+      "New Launch",
+      "Free Installation"
+    ],
+    "shortDescription": "India's most-bought AC brand. Adjustable 4-in-1 cooling, copper condenser and stable performance up to 52 °C.",
+    "highlights": [
+      "4-in-1 adjustable cooling modes",
+      "Works at up to 52 °C outdoor temperature",
+      "100% copper condenser with anti-dust filter",
+      "Stabiliser-free operation (130–285 V)"
+    ],
+    "specs": {
+      "Capacity": "1.5 Ton",
+      "Energy Rating": "5 Star (BEE 2026)",
+      "Compressor": "Inverter Rotary",
+      "Condenser": "100% Copper",
+      "Annual Energy Use": "790 kWh",
+      "Refrigerant": "R32",
+      "Noise Level": "38 dB",
+      "Cooling Capacity": "5100 W"
+    },
+    "warranty": "1 year comprehensive + 5 years on PCB + 10 years on compressor",
+    "images": [
+      "https://images.unsplash.com/photo-1575806980027-9e8310a6e4ab",
+      "https://images.unsplash.com/photo-1641440615796-5302077ce9fe",
+      "https://images.unsplash.com/photo-1568634697393-0165d25e7acb"
+    ],
+    "capacityValue": 1.5
+  },
+  {
+    "id": "p040",
+    "slug": "voltas-1-2-ton-3-star-inverter-split-ac-153v-vectra-pearl",
+    "name": "Voltas 1.2 Ton 3 Star Inverter Split AC 153V Vectra Pearl (Copper)",
+    "brand": "Voltas",
+    "category": "air-conditioners",
+    "modelNumber": "153V VECTRA PEARL",
+    "modelYear": 2024,
+    "capacity": "1.2 Ton",
+    "energyRating": 3,
+    "productType": "Split Inverter",
+    "price": 31490,
+    "mrp": 59990,
+    "rating": 4.1,
+    "reviewCount": 860,
+    "inStock": true,
+    "stock": 5,
+    "featured": false,
+    "tags": [
+      "Value Pick"
+    ],
+    "shortDescription": "Right-sized cooling for bedrooms up to 140 sq ft, with turbo mode and anti-dust filter.",
+    "highlights": [
+      "Ideal for rooms up to 140 sq ft",
+      "Turbo mode for quick cooling",
+      "Copper condenser",
+      "Sleep mode and auto-restart"
+    ],
+    "specs": {
+      "Capacity": "1.2 Ton",
+      "Energy Rating": "3 Star (BEE 2026)",
+      "Compressor": "Inverter Rotary",
+      "Condenser": "100% Copper",
+      "Annual Energy Use": "905 kWh",
+      "Refrigerant": "R32",
+      "Noise Level": "40 dB",
+      "Cooling Capacity": "4200 W"
+    },
+    "warranty": "1 year comprehensive + 5 years on PCB + 10 years on compressor",
+    "images": [
+      "https://images.unsplash.com/photo-1568634697393-0165d25e7acb",
+      "https://images.unsplash.com/photo-1641440615796-5302077ce9fe",
+      "https://images.unsplash.com/photo-1575806980027-9e8310a6e4ab"
+    ],
+    "capacityValue": 1.2
+  },
+  {
+    "id": "p041",
+    "slug": "godrej-244-l-3-star-frost-free-double-door-refrigerator-rf-eon-244c",
+    "name": "Godrej 244 L 3 Star Inverter Frost Free Double Door Refrigerator RF EON 244C",
+    "brand": "Godrej",
+    "category": "refrigerators",
+    "modelNumber": "RF EON 244C RCIF",
+    "modelYear": 2025,
+    "capacity": "244 L",
+    "energyRating": 3,
+    "productType": "Double Door",
+    "price": 25990,
+    "mrp": 33500,
+    "rating": 4.2,
+    "reviewCount": 640,
+    "inStock": true,
+    "stock": 4,
+    "featured": true,
+    "tags": [
+      "New Launch"
+    ],
+    "shortDescription": "Cool Balance technology keeps vegetables fresh for longer, with a large 30-litre vegetable tray.",
+    "highlights": [
+      "Cool Balance technology",
+      "Inverter compressor with 10-year warranty",
+      "30 L jumbo vegetable tray",
+      "Runs on inverter during power cuts"
+    ],
+    "specs": {
+      "Capacity": "244 L",
+      "Energy Rating": "3 Star",
+      "Type": "Frost Free Double Door",
+      "Compressor": "Inverter",
+      "Freezer Capacity": "62 L",
+      "Shelf Type": "Toughened glass",
+      "Colour": "Steel Wine",
+      "Annual Energy Use": "250 kWh"
+    },
+    "warranty": "1 year comprehensive + 10 years on compressor",
+    "images": [
+      "https://images.unsplash.com/photo-1646592491767-eed3c7a85eb8",
+      "https://images.unsplash.com/photo-1710947949965-8150d227d337",
+      "https://images.unsplash.com/photo-1770063817031-f3b98dff347f"
+    ],
+    "capacityValue": 244
+  },
+  {
+    "id": "p042",
+    "slug": "godrej-7-kg-5-star-fully-automatic-top-load-washing-machine-wteon-700",
+    "name": "Godrej 7 kg 5 Star Fully-Automatic Top Load Washing Machine WTEON 700 AP",
+    "brand": "Godrej",
+    "category": "washing-machines",
+    "modelNumber": "WTEON 700 AP 5.0",
+    "modelYear": 2024,
+    "capacity": "7 kg",
+    "energyRating": 5,
+    "productType": "Top Load",
+    "price": 16490,
+    "mrp": 23500,
+    "rating": 4.1,
+    "reviewCount": 410,
+    "inStock": true,
+    "stock": 7,
+    "featured": false,
+    "tags": [
+      "Value Pick"
+    ],
+    "shortDescription": "Acu Wash technology and toughened glass lid in a compact, family-sized top loader.",
+    "highlights": [
+      "Acu Wash 3D water flow",
+      "8 wash programmes",
+      "Toughened glass lid",
+      "Auto restart after power cuts"
+    ],
+    "specs": {
+      "Capacity": "7 kg",
+      "Energy Rating": "5 Star",
+      "Type": "Fully Automatic Top Load",
+      "Max Spin Speed": "720 RPM",
+      "Wash Programs": "8",
+      "Motor": "Standard",
+      "In-built Heater": "No",
+      "Colour": "Grey"
+    },
+    "warranty": "2 years comprehensive + 5 years on motor",
+    "images": [
+      "https://images.unsplash.com/photo-1604335398549-1b80aadd00a8",
+      "https://images.unsplash.com/photo-1604335399105-a0c585fd81a1",
+      "https://images.unsplash.com/photo-1621578216288-7ba7b7a5ff04"
+    ],
+    "capacityValue": 7
+  },
+  {
+    "id": "p043",
+    "slug": "prestige-iris-750-w-mixer-grinder-4-jars",
+    "name": "Prestige Iris 750 W Mixer Grinder with 4 Jars (incl. Juicer Jar)",
+    "brand": "Prestige",
+    "category": "kitchen-appliances",
+    "modelNumber": "IRIS 750",
+    "modelYear": 2024,
+    "capacity": "750 W",
+    "energyRating": null,
+    "productType": "Mixer Grinder",
+    "price": 3299,
+    "mrp": 5795,
+    "rating": 4.3,
+    "reviewCount": 3120,
+    "inStock": true,
+    "stock": 22,
+    "featured": true,
+    "tags": [
+      "Bestseller"
+    ],
+    "shortDescription": "Powerful 750 W motor for idli-dosa batter, chutneys and fresh juice, with four stainless steel jars.",
+    "highlights": [
+      "750 W motor for wet grinding",
+      "4 jars including juicer jar",
+      "3 speed + pulse",
+      "Overload protection"
+    ],
+    "specs": {
+      "Power": "750 W",
+      "Jars": "4 (1.5 L, 1.0 L, 0.4 L, 1.5 L juicer)",
+      "Speed Settings": "3 + Pulse",
+      "Motor Speed": "19000 RPM",
+      "Body": "ABS plastic",
+      "Blade": "Stainless steel"
+    },
+    "warranty": "2 years on product + 5 years on motor",
+    "images": [
+      "https://images.unsplash.com/photo-1654064754916-e3edeb09c042",
+      "https://images.unsplash.com/photo-1695089028114-ce28248f0ab9",
+      "https://images.unsplash.com/photo-1770063817031-f3b98dff347f"
+    ],
+    "capacityValue": 750
+  },
+  {
+    "id": "p044",
+    "slug": "prestige-pic-20-1200-w-induction-cooktop",
+    "name": "Prestige PIC 20 1200 W Induction Cooktop with Push Buttons",
+    "brand": "Prestige",
+    "category": "kitchen-appliances",
+    "modelNumber": "PIC 20",
+    "modelYear": 2023,
+    "capacity": "1200 W",
+    "energyRating": null,
+    "productType": "Induction",
+    "price": 1899,
+    "mrp": 2900,
+    "rating": 4.1,
+    "reviewCount": 5400,
+    "inStock": true,
+    "stock": 18,
+    "featured": false,
+    "tags": [],
+    "shortDescription": "Indian menu options with automatic voltage regulation — a dependable everyday cooktop.",
+    "highlights": [
+      "Indian menu presets",
+      "Automatic voltage regulator",
+      "Anti-magnetic wall",
+      "Pan-size sensor"
+    ],
+    "specs": {
+      "Power": "1200 W",
+      "Control": "Push button",
+      "Presets": "6",
+      "Timer": "Up to 2 hours",
+      "Top Plate": "Crystal glass",
+      "Body": "ABS plastic"
+    },
+    "warranty": "1 year manufacturer warranty",
+    "images": [
+      "https://images.unsplash.com/photo-1770063817031-f3b98dff347f",
+      "https://images.unsplash.com/photo-1756906838783-af20777a584c",
+      "https://images.unsplash.com/photo-1654064754916-e3edeb09c042"
+    ],
+    "capacityValue": 1200
+  },
+  {
+    "id": "p045",
+    "slug": "lg-43-inch-4k-uhd-smart-led-tv-43uq7500",
+    "name": "LG 108 cm (43\") 4K Ultra HD Smart webOS LED TV 43UQ7500",
+    "brand": "LG",
+    "category": "tvs",
+    "modelNumber": "43UQ7500",
+    "modelYear": 2022,
+    "supersededBy": "p001",
+    "capacity": "43 inch",
+    "energyRating": null,
+    "productType": "4K UHD",
+    "price": 29990,
+    "mrp": 44990,
+    "rating": 4.3,
+    "reviewCount": 2840,
+    "inStock": false,
+    "stock": 0,
+    "featured": false,
+    "tags": [],
+    "shortDescription": "Previous-generation LG 4K TV with α5 Gen5 processor. Replaced by the 43UT8050.",
+    "highlights": [
+      "4K UHD (3840 x 2160) display",
+      "α5 AI Processor 4K Gen5",
+      "webOS with OTT apps",
+      "20W speakers"
+    ],
+    "specs": {
+      "Screen Size": "108 cm (43 inch)",
+      "Resolution": "4K Ultra HD (3840 x 2160)",
+      "Display Type": "LED",
+      "Refresh Rate": "60 Hz",
+      "Operating System": "webOS",
+      "Sound Output": "20 W",
+      "HDMI Ports": "3",
+      "USB Ports": "2"
+    },
+    "warranty": "1 year comprehensive manufacturer warranty",
+    "images": [
+      "https://images.unsplash.com/photo-1730909352933-614f1673ac21",
+      "https://images.unsplash.com/photo-1619233543829-665423afedc3",
+      "https://images.unsplash.com/photo-1641440615796-5302077ce9fe"
+    ],
+    "capacityValue": 43
   }
 ]

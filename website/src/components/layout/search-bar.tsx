@@ -3,19 +3,21 @@
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { LayoutGrid, Search, TrendingUp, X } from "lucide-react";
+import { Search, TrendingUp, X } from "lucide-react";
+import { CategoryIcon } from "@/components/shop/category-icon";
 import { categories, searchProducts } from "@/lib/data";
 import { formatINR } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
-const popular = ["BLDC fan", "Inverter AC", "Smart TV", "Havells wire", "Mixer grinder"];
+const popular = ["1.5 Ton inverter AC", "55 inch TV", "BLDC fan", "Front load", "Mixer grinder"];
 
 type Suggestion =
-  | { type: "category"; label: string; href: string }
-  | { type: "product"; label: string; href: string; image: string; price: number; brand: string }
+  | { type: "category"; label: string; href: string; slug: string }
+  | { type: "product"; label: string; href: string; image: string; price: number; brand: string; model: string }
   | { type: "query"; label: string; href: string };
 
-export function SearchBar({ className, autoFocus }: { className?: string; autoFocus?: boolean }) {
+/** Search with live suggestions: categories, matching models, popular searches. */
+export function SearchBar({ className }: { className?: string }) {
   const router = useRouter();
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
@@ -26,16 +28,12 @@ export function SearchBar({ className, autoFocus }: { className?: string; autoFo
   const suggestions = useMemo<Suggestion[]>(() => {
     const q = query.trim().toLowerCase();
     if (!q) {
-      return popular.map((p) => ({
-        type: "query" as const,
-        label: p,
-        href: `/products?q=${encodeURIComponent(p)}`,
-      }));
+      return popular.map((p) => ({ type: "query" as const, label: p, href: `/products?q=${encodeURIComponent(p)}` }));
     }
     const cats = categories
       .filter((c) => c.name.toLowerCase().includes(q) || c.shortName.toLowerCase().includes(q))
       .slice(0, 2)
-      .map((c) => ({ type: "category" as const, label: c.name, href: `/category/${c.slug}` }));
+      .map((c) => ({ type: "category" as const, label: c.name, href: `/category/${c.slug}`, slug: c.slug }));
     const prods = searchProducts(q)
       .slice(0, 5)
       .map((p) => ({
@@ -45,16 +43,17 @@ export function SearchBar({ className, autoFocus }: { className?: string; autoFo
         image: p.images[0],
         price: p.price,
         brand: p.brand,
+        model: p.modelNumber,
       }));
     return [...cats, ...prods];
   }, [query]);
 
   useEffect(() => {
-    function onClick(e: MouseEvent) {
+    function onPointer(e: PointerEvent) {
       if (!wrapperRef.current?.contains(e.target as Node)) setOpen(false);
     }
-    document.addEventListener("mousedown", onClick);
-    return () => document.removeEventListener("mousedown", onClick);
+    document.addEventListener("pointerdown", onPointer);
+    return () => document.removeEventListener("pointerdown", onPointer);
   }, []);
 
   function go(href: string) {
@@ -71,29 +70,28 @@ export function SearchBar({ className, autoFocus }: { className?: string; autoFo
   }
 
   function onKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
-    if (!open) return;
+    if (e.key === "Escape") return setOpen(false);
+    if (!open || !suggestions.length) return;
     if (e.key === "ArrowDown") {
       e.preventDefault();
       setActive((a) => (a + 1) % suggestions.length);
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
       setActive((a) => (a <= 0 ? suggestions.length - 1 : a - 1));
-    } else if (e.key === "Escape") {
-      setOpen(false);
     }
   }
 
   const showEmpty = open && query.trim() && suggestions.length === 0;
+  const optionId = (i: number) => `${listId}-opt-${i}`;
 
   return (
     <div ref={wrapperRef} className={cn("relative w-full", className)}>
       <form onSubmit={onSubmit} role="search">
-        <div className="group flex h-11 items-center rounded-xl border border-input bg-slate-50 pl-3.5 transition-all focus-within:border-primary focus-within:bg-white focus-within:ring-4 focus-within:ring-primary/10">
-          <Search className="size-4.5 shrink-0 text-muted-foreground" />
+        <div className="flex h-11 items-center rounded-full border border-border-strong bg-surface-subtle pl-4 transition-[border-color,background-color,box-shadow] duration-150 focus-within:border-ink focus-within:bg-surface focus-within:ring-3 focus-within:ring-ring/15">
+          <Search className="size-4.5 shrink-0 text-ink-muted" aria-hidden="true" />
           <input
             type="search"
             value={query}
-            autoFocus={autoFocus}
             onChange={(e) => {
               setQuery(e.target.value);
               setOpen(true);
@@ -101,91 +99,82 @@ export function SearchBar({ className, autoFocus }: { className?: string; autoFo
             }}
             onFocus={() => setOpen(true)}
             onKeyDown={onKeyDown}
-            placeholder="Search TVs, ACs, fans, wires…"
-            className="h-full w-full min-w-0 bg-transparent px-2.5 text-sm outline-none placeholder:text-muted-foreground [&::-webkit-search-cancel-button]:hidden"
+            placeholder="Search TVs, ACs, model numbers…"
+            enterKeyHint="search"
+            className="h-full w-full min-w-0 bg-transparent px-3 text-base outline-none sm:text-sm [&::-webkit-search-cancel-button]:hidden"
             role="combobox"
             aria-expanded={open}
             aria-controls={listId}
             aria-autocomplete="list"
+            aria-activedescendant={active >= 0 ? optionId(active) : undefined}
             aria-label="Search products"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery("")}
-              className="mr-1 grid size-7 place-items-center rounded-md text-muted-foreground hover:bg-muted"
+              className="grid size-11 shrink-0 place-items-center rounded-full text-ink-muted hover:text-ink"
               aria-label="Clear search"
             >
               <X className="size-4" />
             </button>
           )}
-          <button
-            type="submit"
-            className="mr-1 hidden h-9 items-center rounded-lg bg-primary px-4 text-sm font-semibold text-white transition-colors hover:bg-primary/90 sm:flex"
-          >
-            Search
-          </button>
         </div>
       </form>
 
       {open && (suggestions.length > 0 || showEmpty) && (
-        <div
-          id={listId}
-          role="listbox"
-          className="absolute inset-x-0 top-full z-50 mt-2 overflow-hidden rounded-xl border bg-popover shadow-2xl shadow-slate-900/10 animate-in fade-in-0 slide-in-from-top-1"
-        >
+        <div className="absolute inset-x-0 top-full z-50 mt-2 overflow-hidden rounded-card border bg-popover shadow-popover animate-in fade-in-0 slide-in-from-top-1 duration-150">
           {!query.trim() && (
-            <p className="px-4 pb-1 pt-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            <p className="px-4 pb-1 pt-3 text-caption font-semibold uppercase tracking-[0.14em] text-ink-subtle">
               Popular searches
             </p>
           )}
           {showEmpty && (
-            <p className="px-4 py-4 text-sm text-muted-foreground">
-              No matches for “{query}”. Press Enter to search all products.
+            <p className="px-4 py-4 text-small text-ink-muted">
+              No matches for “{query}”. Press Enter to search all products, or ask us on WhatsApp.
             </p>
           )}
-          <ul className="py-1.5">
+          <ul id={listId} role="listbox" aria-label="Search suggestions" className="py-1.5">
             {suggestions.map((s, i) => (
-              <li key={`${s.type}-${s.href}`} role="option" aria-selected={i === active}>
-                <button
-                  type="button"
-                  onMouseEnter={() => setActive(i)}
-                  onClick={() => go(s.href)}
-                  className={cn(
-                    "flex w-full items-center gap-3 px-4 py-2 text-left text-sm transition-colors",
-                    i === active ? "bg-accent" : "hover:bg-accent",
-                  )}
-                >
-                  {s.type === "product" ? (
-                    <Image
-                      src={s.image}
-                      alt=""
-                      width={40}
-                      height={40}
-                      unoptimized
-                      className="size-10 shrink-0 rounded-md border bg-slate-50 object-cover"
-                    />
-                  ) : (
-                    <span className="grid size-8 shrink-0 place-items-center rounded-md bg-secondary text-primary">
-                      {s.type === "category" ? (
-                        <LayoutGrid className="size-4" />
-                      ) : (
-                        <TrendingUp className="size-4" />
-                      )}
-                    </span>
-                  )}
-                  <span className="min-w-0 flex-1">
-                    <span className="line-clamp-1 text-foreground">{s.label}</span>
-                    {s.type === "category" && (
-                      <span className="text-xs text-muted-foreground">Category</span>
-                    )}
-                    {s.type === "product" && (
-                      <span className="text-xs text-muted-foreground">
-                        {s.brand} · <span className="font-semibold text-foreground">{formatINR(s.price)}</span>
-                      </span>
+              <li
+                key={`${s.type}-${s.href}`}
+                id={optionId(i)}
+                role="option"
+                aria-selected={i === active}
+                onPointerEnter={() => setActive(i)}
+                onClick={() => go(s.href)}
+                className={cn(
+                  "flex min-h-11 cursor-pointer items-center gap-3 px-4 py-2 text-small transition-colors",
+                  i === active ? "bg-surface-subtle" : "hover:bg-surface-subtle",
+                )}
+              >
+                {s.type === "product" ? (
+                  <Image
+                    src={s.image}
+                    alt=""
+                    width={40}
+                    height={40}
+                    className="size-10 shrink-0 rounded-lg bg-surface-subtle object-cover"
+                  />
+                ) : (
+                  <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-surface-subtle text-ink-muted">
+                    {s.type === "category" ? (
+                      <CategoryIcon slug={s.slug} className="size-5" />
+                    ) : (
+                      <TrendingUp className="size-4" aria-hidden="true" />
                     )}
                   </span>
-                </button>
+                )}
+                <span className="min-w-0 flex-1">
+                  <span className="line-clamp-1 text-ink">{s.label}</span>
+                  {s.type === "category" && <span className="text-caption text-ink-subtle">Category</span>}
+                  {s.type === "product" && (
+                    <span className="text-caption text-ink-muted">
+                      {s.brand} · {s.model} ·{" "}
+                      <span className="price font-semibold text-ink">{formatINR(s.price)}</span>
+                    </span>
+                  )}
+                </span>
               </li>
             ))}
           </ul>

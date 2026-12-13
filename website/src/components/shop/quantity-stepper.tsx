@@ -3,53 +3,45 @@
 import { Minus, Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-export function QuantitySelector({
+/** − 1 + stepper with 44px buttons. */
+export function QuantityStepper({
   value,
   onChange,
   min = 1,
   max = 10,
   className,
-  size = "md",
+  label = "Quantity",
 }: {
   value: number;
   onChange: (value: number) => void;
   min?: number;
   max?: number;
   className?: string;
-  size?: "sm" | "md";
+  label?: string;
 }) {
-  const btn = size === "sm" ? "size-8" : "size-10";
+  const btn =
+    "grid size-11 place-items-center text-ink transition-colors hover:bg-surface-subtle disabled:text-ink-subtle disabled:hover:bg-transparent";
   return (
     <div
-      className={cn(
-        "inline-flex items-center rounded-lg border bg-background",
-        className,
-      )}
+      role="group"
+      aria-label={label}
+      className={cn("inline-flex items-center overflow-hidden rounded-control border border-border-strong bg-surface", className)}
     >
       <button
         type="button"
-        className={cn(
-          "grid place-items-center rounded-l-lg text-foreground transition-colors hover:bg-muted disabled:opacity-40",
-          btn,
-        )}
+        className={btn}
         onClick={() => onChange(Math.max(min, value - 1))}
         disabled={value <= min}
         aria-label="Decrease quantity"
       >
         <Minus className="size-4" />
       </button>
-      <span
-        className={cn("min-w-9 text-center text-sm font-semibold tabular-nums")}
-        aria-live="polite"
-      >
+      <output className="price min-w-10 text-center text-sm font-semibold" aria-live="polite">
         {value}
-      </span>
+      </output>
       <button
         type="button"
-        className={cn(
-          "grid place-items-center rounded-r-lg text-foreground transition-colors hover:bg-muted disabled:opacity-40",
-          btn,
-        )}
+        className={btn}
         onClick={() => onChange(Math.min(max, value + 1))}
         disabled={value >= max}
         aria-label="Increase quantity"

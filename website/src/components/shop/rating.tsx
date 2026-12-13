@@ -2,6 +2,7 @@ import { Star } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { formatNumber } from "@/lib/format";
 
+/** Row of five stars with partial fill. Neutral ink so colour stays for CTAs. */
 export function RatingStars({
   rating,
   className,
@@ -13,18 +14,14 @@ export function RatingStars({
 }) {
   const icon = size === "sm" ? "size-3.5" : "size-4.5";
   return (
-    <div
-      className={cn("flex items-center gap-0.5", className)}
-      role="img"
-      aria-label={`Rated ${rating} out of 5`}
-    >
+    <div className={cn("flex items-center gap-0.5", className)} role="img" aria-label={`Rated ${rating} out of 5`}>
       {[1, 2, 3, 4, 5].map((i) => {
         const fill = Math.max(0, Math.min(1, rating - (i - 1)));
         return (
           <span key={i} className={cn("relative inline-block", icon)}>
-            <Star className={cn("absolute inset-0 text-slate-300", icon)} />
+            <Star className={cn("absolute inset-0 text-border-strong", icon)} aria-hidden="true" />
             <span className="absolute inset-0 overflow-hidden" style={{ width: `${fill * 100}%` }}>
-              <Star className={cn("fill-amber-400 text-amber-400", icon)} />
+              <Star className={cn("fill-ink text-ink", icon)} aria-hidden="true" />
             </span>
           </span>
         );
@@ -33,8 +30,8 @@ export function RatingStars({
   );
 }
 
-/** Compact green badge: "4.4 ★ (1,284)" */
-export function RatingBadge({
+/** Compact "★ 4.4 (1,284)". */
+export function RatingSummary({
   rating,
   count,
   className,
@@ -44,14 +41,15 @@ export function RatingBadge({
   className?: string;
 }) {
   return (
-    <div className={cn("flex items-center gap-1.5 text-xs", className)}>
-      <span className="inline-flex items-center gap-0.5 rounded-md bg-emerald-600 px-1.5 py-0.5 font-semibold text-white">
-        {rating.toFixed(1)}
-        <Star className="size-3 fill-white" />
-      </span>
+    <p className={cn("flex items-center gap-1 text-caption text-ink-muted", className)}>
+      <Star className="size-3.5 fill-ink text-ink" aria-hidden="true" />
+      <span className="font-semibold text-ink">{rating.toFixed(1)}</span>
       {count !== undefined && (
-        <span className="text-muted-foreground">({formatNumber(count)})</span>
+        <span>
+          ({formatNumber(count)}
+          <span className="sr-only"> ratings</span>)
+        </span>
       )}
-    </div>
+    </p>
   );
 }
