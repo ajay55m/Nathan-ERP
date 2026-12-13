@@ -13,19 +13,18 @@ const perks = [
 
 export default function LoginPage() {
   return (
-    <div className="relative overflow-hidden bg-gradient-to-br from-blue-50 via-white to-orange-50/50">
-      <div className="pointer-events-none absolute -left-24 top-10 size-80 rounded-full bg-primary/5" />
-      <div className="container-page relative grid items-center gap-10 py-10 pb-16 lg:grid-cols-2 lg:py-16">
+    <div className="bg-background">
+      <div className="container-page grid items-center gap-10 py-10 pb-16 lg:grid-cols-2 lg:py-16">
         <div className="hidden lg:block">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-orange">My account</p>
-          <h2 className="mt-2 font-heading text-4xl font-extrabold leading-tight text-brand-navy">
+          <p className="text-caption font-bold uppercase tracking-[0.18em] text-ink-muted">My account</p>
+          <h2 className="mt-2 text-h1-lg font-extrabold leading-tight text-ink">
             Shop smarter with your Nathan Agencies account
           </h2>
           <ul className="mt-8 space-y-4">
             {perks.map(({ icon: Icon, text }) => (
-              <li key={text} className="flex items-center gap-3 text-slate-700">
-                <span className="grid size-10 place-items-center rounded-xl bg-white text-primary shadow-sm ring-1 ring-border">
-                  <Icon className="size-5" />
+              <li key={text} className="flex items-center gap-3 text-ink">
+                <span className="grid size-10 place-items-center rounded-control bg-surface text-ink ring-1 ring-border">
+                  <Icon className="size-5" aria-hidden="true" />
                 </span>
                 {text}
               </li>

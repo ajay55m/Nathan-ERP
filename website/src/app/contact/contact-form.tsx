@@ -55,9 +55,9 @@ export function ContactForm() {
   if (sent) {
     return (
       <div className="flex flex-col items-center py-10 text-center animate-in fade-in-0">
-        <CheckCircle2 className="size-14 text-emerald-600" />
-        <h3 className="mt-3 font-heading text-xl font-bold text-brand-navy">Thanks, {form.name.split(" ")[0]}!</h3>
-        <p className="mt-1 text-sm text-muted-foreground">We&apos;ll call you back on +91 {form.phone} during store hours.</p>
+        <CheckCircle2 className="size-14 text-success" />
+        <h3 className="mt-3 text-h3 font-bold text-ink">Thanks, {form.name.split(" ")[0]}!</h3>
+        <p className="mt-1 text-small text-ink-muted">We&apos;ll call you back on +91 {form.phone} during store hours.</p>
         <Button variant="outline" className="mt-5" onClick={() => { setSent(false); setForm({ name: "", phone: "", topic: topics[0], message: "" }); }}>
           Send another message
         </Button>
@@ -74,14 +74,14 @@ export function ContactForm() {
         <Input id="c-phone" inputMode="numeric" maxLength={10} className={fieldClass} value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value.replace(/\D/g, "") })} aria-invalid={!!errors.phone} autoComplete="tel-national" />
       </FormField>
       <FormField id="c-topic" label="Topic" className="sm:col-span-2">
-        <select id="c-topic" className={`${fieldClass} w-full border border-input outline-none focus:border-ring focus:ring-3 focus:ring-ring/50`} value={form.topic} onChange={(e) => setForm({ ...form, topic: e.target.value })}>
+        <select id="c-topic" className={`${fieldClass} w-full border border-border-strong text-ink outline-none focus-visible:border-primary focus-visible:ring-3 focus-visible:ring-ring/30`} value={form.topic} onChange={(e) => setForm({ ...form, topic: e.target.value })}>
           {topics.map((t) => (
             <option key={t}>{t}</option>
           ))}
         </select>
       </FormField>
       <FormField id="c-message" label="Message" required error={errors.message} className="sm:col-span-2">
-        <Textarea id="c-message" rows={4} className="rounded-lg bg-white text-[15px] md:text-sm" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} aria-invalid={!!errors.message} />
+        <Textarea id="c-message" rows={4} className="rounded-control bg-surface text-[16px] md:text-small" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} aria-invalid={!!errors.message} />
       </FormField>
       <div className="sm:col-span-2">
         <Button type="submit" size="xl" className="w-full sm:w-auto" disabled={submitting}>

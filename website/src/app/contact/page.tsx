@@ -51,16 +51,16 @@ export default function ContactPage() {
       <div className="container-page space-y-10 py-10 pb-16">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {cards.map(({ icon: Icon, title, body, action }) => (
-            <div key={title} className="group flex flex-col rounded-2xl border bg-white p-5 transition-all hover:-translate-y-1 hover:shadow-lg">
-              <span className="grid size-11 place-items-center rounded-xl bg-secondary text-primary transition-colors group-hover:bg-primary group-hover:text-white">
+            <div key={title} className="flex flex-col rounded-card border bg-surface p-5 transition-shadow duration-200 hover:shadow-card-hover">
+              <span className="grid size-11 place-items-center rounded-control bg-surface-subtle text-ink">
                 <Icon className="size-5" />
               </span>
-              <h2 className="mt-4 font-heading font-bold text-brand-navy">{title}</h2>
-              <p className="mt-1 flex-1 text-sm text-muted-foreground">{body}</p>
+              <h2 className="mt-4 font-heading font-bold text-ink">{title}</h2>
+              <p className="mt-1 flex-1 text-small text-ink-muted">{body}</p>
               <a
                 href={action.href}
                 {...(action.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                className="mt-3 text-sm font-semibold text-primary hover:text-brand-orange"
+                className="mt-2 inline-flex h-11 items-center text-small font-semibold text-primary hover:underline"
               >
                 {action.label} →
               </a>
@@ -70,12 +70,12 @@ export default function ContactPage() {
 
         <div className="grid gap-6 lg:grid-cols-5">
           <div className="space-y-6 lg:col-span-2">
-            <div className="rounded-2xl border bg-white p-6">
-              <h2 className="flex items-center gap-2 font-heading text-lg font-bold text-brand-navy">
-                <MapPin className="size-5 text-brand-orange" /> Store address
+            <div className="rounded-2xl border bg-surface p-6">
+              <h2 className="flex items-center gap-2 text-h3 font-bold text-ink">
+                <MapPin className="size-5 text-ink-muted" /> Store address
               </h2>
-              <address className="mt-3 not-italic leading-relaxed text-slate-700">
-                <span className="font-semibold text-foreground">{site.name}</span>
+              <address className="mt-3 not-italic leading-relaxed text-ink">
+                <span className="font-semibold text-ink">{site.name}</span>
                 <br />
                 {site.address.line1},
                 <br />
@@ -97,30 +97,30 @@ export default function ContactPage() {
               </div>
             </div>
 
-            <div className="rounded-2xl border bg-white p-6">
-              <h2 className="flex items-center gap-2 font-heading text-lg font-bold text-brand-navy">
-                <Clock className="size-5 text-brand-orange" /> Store timings
+            <div className="rounded-2xl border bg-surface p-6">
+              <h2 className="flex items-center gap-2 text-h3 font-bold text-ink">
+                <Clock className="size-5 text-ink-muted" /> Store timings
               </h2>
-              <table className="mt-3 w-full text-sm">
+              <table className="mt-3 w-full text-small">
                 <tbody>
                   {site.timings.map((t) => (
                     <tr key={t.days} className="border-b last:border-0">
-                      <td className="py-2.5 text-slate-600">{t.days}</td>
-                      <td className="py-2.5 text-right font-semibold text-foreground">{t.hours}</td>
+                      <td className="py-2.5 text-ink-muted">{t.days}</td>
+                      <td className="py-2.5 text-right font-semibold text-ink">{t.hours}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
-              <p className="mt-3 text-xs text-muted-foreground">Open on most public holidays. Call ahead during festivals.</p>
+              <p className="mt-3 text-caption text-ink-muted">Open on most public holidays. Call ahead during festivals.</p>
             </div>
           </div>
 
           <MapEmbed className="min-h-[360px] lg:col-span-3" />
         </div>
 
-        <div className="rounded-3xl border bg-white p-6 sm:p-8">
-          <h2 className="font-heading text-2xl font-bold text-brand-navy">Send us a message</h2>
-          <p className="mb-6 mt-1 text-sm text-muted-foreground">Fill in the form and our team will call you back.</p>
+        <div className="rounded-card border bg-surface p-6 sm:p-8">
+          <h2 className="text-h2 font-bold text-ink">Send us a message</h2>
+          <p className="mb-6 mt-1 text-small text-ink-muted">Fill in the form and our team will call you back.</p>
           <ContactForm />
         </div>
       </div>

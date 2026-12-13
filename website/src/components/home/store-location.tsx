@@ -1,64 +1,66 @@
-import { Clock, MapPin, Navigation, Phone } from "lucide-react";
+import { Clock, MapPin, Phone } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons";
 import { MapEmbed } from "@/components/shared/map-embed";
 import { Button } from "@/components/ui/button";
-import { fullAddress, mapDirectionsUrl, site, whatsappLink } from "@/lib/site";
+import { fullAddress, site, whatsappLink } from "@/lib/site";
 
 export function StoreLocation() {
   return (
-    <div className="grid overflow-hidden rounded-3xl border bg-white lg:grid-cols-5">
+    <div className="grid overflow-hidden rounded-3xl border bg-surface lg:grid-cols-5">
       <div className="flex flex-col justify-center p-6 sm:p-10 lg:col-span-2">
-        <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-orange">Visit our showroom</p>
-        <h2 className="mt-2 font-heading text-2xl font-bold text-brand-navy sm:text-3xl">
-          See it, touch it, take it home
-        </h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Get live demos and expert advice at our Thuckalay store, right near the Head Post Office.
+        <p className="text-caption font-semibold uppercase tracking-[0.14em] text-ink-muted">Visit our showroom</p>
+        <h2 className="mt-2 text-h2 font-bold sm:text-h2-lg">See it working before you buy</h2>
+        <p className="mt-2 text-body text-ink-muted">
+          Live demos and honest advice at our Thuckalay store, near the Head Post Office.
         </p>
 
-        <ul className="mt-6 space-y-4 text-sm">
-          <li className="flex gap-3">
-            <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-secondary text-primary">
-              <MapPin className="size-4.5" />
-            </span>
-            <span className="pt-1.5 text-slate-700">{fullAddress}</span>
-          </li>
-          <li className="flex gap-3">
-            <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-secondary text-primary">
-              <Clock className="size-4.5" />
-            </span>
-            <span className="pt-1.5 text-slate-700">
-              {site.timings.map((t) => (
-                <span key={t.days} className="block">
-                  <span className="font-medium text-foreground">{t.days}:</span> {t.hours}
+        <ul className="mt-6 space-y-4 text-small">
+          {[
+            { icon: MapPin, content: <span className="text-ink">{fullAddress}</span> },
+            {
+              icon: Clock,
+              content: (
+                <span className="text-ink">
+                  {site.timings.map((t) => (
+                    <span key={t.days} className="block">
+                      <span className="font-medium">{t.days}:</span> {t.hours}
+                    </span>
+                  ))}
                 </span>
-              ))}
-            </span>
-          </li>
-          <li className="flex gap-3">
-            <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-secondary text-primary">
-              <Phone className="size-4.5" />
-            </span>
-            <a href={site.phoneHref} className="pt-1.5 font-medium text-foreground hover:text-primary">
-              {site.phone}
-            </a>
-          </li>
+              ),
+            },
+            {
+              icon: Phone,
+              content: (
+                <a href={site.phoneHref} className="price font-medium text-ink hover:text-primary">
+                  {site.phone}
+                </a>
+              ),
+            },
+          ].map(({ icon: Icon, content }, i) => (
+            <li key={i} className="flex gap-3">
+              <span className="grid size-10 shrink-0 place-items-center rounded-full bg-surface-subtle text-ink">
+                <Icon className="size-4.5" aria-hidden="true" />
+              </span>
+              <span className="pt-2.5">{content}</span>
+            </li>
+          ))}
         </ul>
 
-        <div className="mt-7 flex flex-wrap gap-3">
-          <Button asChild size="lg">
-            <a href={mapDirectionsUrl} target="_blank" rel="noopener noreferrer">
-              <Navigation /> Get directions
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Button asChild variant="whatsapp">
+            <a href={whatsappLink("Hi, I'd like to visit your store. Is it open today?")} target="_blank" rel="noopener noreferrer">
+              <WhatsAppIcon className="size-4" /> Chat on WhatsApp
             </a>
           </Button>
-          <Button asChild size="lg" variant="whatsapp">
-            <a href={whatsappLink("Hi, I'd like to visit your store. Is it open today?")} target="_blank" rel="noopener noreferrer">
-              <WhatsAppIcon className="size-4" /> WhatsApp
+          <Button asChild variant="outline">
+            <a href={site.phoneHref}>
+              <Phone /> Call the store
             </a>
           </Button>
         </div>
       </div>
-      <MapEmbed className="min-h-[300px] rounded-none border-0 lg:col-span-3 lg:min-h-[460px]" />
+      <MapEmbed className="min-h-[300px] rounded-none border-0 lg:col-span-3 lg:min-h-[480px]" />
     </div>
   );
 }

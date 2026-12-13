@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ChevronRight, Home } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export interface Crumb {
@@ -9,22 +9,24 @@ export interface Crumb {
 
 export function Breadcrumbs({ items, className }: { items: Crumb[]; className?: string }) {
   return (
-    <nav aria-label="Breadcrumb" className={cn("text-sm", className)}>
-      <ol className="flex flex-wrap items-center gap-1 text-muted-foreground">
+    <nav aria-label="Breadcrumb" className={cn("text-small", className)}>
+      <ol className="flex flex-wrap items-center gap-1 text-ink-muted">
         <li>
-          <Link href="/" className="flex items-center hover:text-primary" aria-label="Home">
-            <Home className="size-3.5" />
+          <Link href="/" className="inline-flex min-h-8 items-center hover:text-ink">
+            Home
           </Link>
         </li>
         {items.map((item, i) => (
-          <li key={`${item.label}-${i}`} className="flex items-center gap-1">
-            <ChevronRight className="size-3.5 opacity-60" />
+          <li key={`${item.label}-${i}`} className="flex min-w-0 items-center gap-1">
+            <ChevronRight className="size-3.5 shrink-0 text-ink-subtle" aria-hidden="true" />
             {item.href ? (
-              <Link href={item.href} className="hover:text-primary">
+              <Link href={item.href} className="inline-flex min-h-8 items-center hover:text-ink">
                 {item.label}
               </Link>
             ) : (
-              <span className="line-clamp-1 font-medium text-foreground">{item.label}</span>
+              <span aria-current="page" className="line-clamp-1 font-medium text-ink">
+                {item.label}
+              </span>
             )}
           </li>
         ))}
@@ -33,29 +35,26 @@ export function Breadcrumbs({ items, className }: { items: Crumb[]; className?: 
   );
 }
 
-/** Soft blue banner used at the top of inner pages. */
+/** Plain, airy title band used at the top of inner pages. */
 export function PageHeader({
   title,
   description,
   crumbs,
   children,
+  className,
 }: {
   title: string;
-  description?: string;
+  description?: React.ReactNode;
   crumbs: Crumb[];
   children?: React.ReactNode;
+  className?: string;
 }) {
   return (
-    <section className="relative overflow-hidden border-b bg-gradient-to-br from-blue-50 via-white to-orange-50/40">
-      <div className="pointer-events-none absolute -right-20 -top-24 size-72 rounded-full bg-primary/5" />
-      <div className="container-page relative py-8 sm:py-10">
+    <section className={cn("border-b bg-surface", className)}>
+      <div className="container-page py-6 sm:py-10">
         <Breadcrumbs items={crumbs} />
-        <h1 className="mt-3 font-heading text-3xl font-bold tracking-tight text-brand-navy sm:text-4xl">
-          {title}
-        </h1>
-        {description && (
-          <p className="mt-2 max-w-2xl text-muted-foreground">{description}</p>
-        )}
+        <h1 className="mt-3 text-h1 font-bold tracking-tight sm:text-h1-lg">{title}</h1>
+        {description && <p className="mt-2 max-w-2xl text-body text-ink-muted">{description}</p>}
         {children}
       </div>
     </section>

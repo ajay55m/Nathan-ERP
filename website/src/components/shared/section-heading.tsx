@@ -10,6 +10,8 @@ interface SectionHeadingProps {
   linkLabel?: string;
   align?: "left" | "center";
   className?: string;
+  /** Heading level – keep the document outline correct. */
+  as?: "h1" | "h2";
 }
 
 export function SectionHeading({
@@ -20,6 +22,7 @@ export function SectionHeading({
   linkLabel = "View all",
   align = "left",
   className,
+  as: Tag = "h2",
 }: SectionHeadingProps) {
   return (
     <div
@@ -31,24 +34,18 @@ export function SectionHeading({
     >
       <div className={cn("max-w-2xl", align === "center" && "mx-auto")}>
         {eyebrow && (
-          <p className="mb-1.5 text-xs font-bold uppercase tracking-[0.18em] text-brand-orange">
-            {eyebrow}
-          </p>
+          <p className="mb-2 text-caption font-semibold uppercase tracking-[0.14em] text-ink-muted">{eyebrow}</p>
         )}
-        <h2 className="font-heading text-2xl font-bold tracking-tight text-brand-navy sm:text-3xl">
-          {title}
-        </h2>
-        {description && (
-          <p className="mt-2 text-sm text-muted-foreground sm:text-base">{description}</p>
-        )}
+        <Tag className="text-h2 font-bold tracking-tight sm:text-h2-lg">{title}</Tag>
+        {description && <p className="mt-2 text-body text-ink-muted">{description}</p>}
       </div>
       {href && (
         <Link
           href={href}
-          className="group inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-primary hover:text-brand-orange"
+          className="group inline-flex h-11 shrink-0 items-center gap-1.5 text-small font-semibold text-ink transition-colors hover:text-primary"
         >
           {linkLabel}
-          <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+          <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
         </Link>
       )}
     </div>

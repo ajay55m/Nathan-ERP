@@ -5,12 +5,20 @@ import { Logo } from "@/components/shared/logo";
 import { categories } from "@/lib/data";
 import { fullAddress, site, whatsappLink } from "@/lib/site";
 
-const company = [
-  { href: "/about", label: "About Us" },
-  { href: "/contact", label: "Contact & Store Location" },
-  { href: "/dealer", label: "Dealer / Bulk Enquiry" },
-  { href: "/products", label: "All Products" },
-  { href: "/login", label: "My Account" },
+const help = [
+  { href: "/contact", label: "Contact & store location" },
+  { href: "/dealer", label: "Dealer / bulk enquiry" },
+  { href: "/login", label: "My account & orders" },
+  { href: "/wishlist", label: "Wishlist" },
+  { href: "/compare", label: "Compare models" },
+];
+
+/* Sections of the /policies page. */
+const policies = [
+  { href: "/policies#delivery", label: "Delivery & installation" },
+  { href: "/policies#warranty", label: "Warranty support" },
+  { href: "/policies#returns", label: "Returns & replacement" },
+  { href: "/policies#emi", label: "EMI & payment options" },
 ];
 
 const social = [
@@ -20,74 +28,46 @@ const social = [
   { href: whatsappLink(), label: "WhatsApp", icon: WhatsAppIcon },
 ];
 
+function Column({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div>
+      <h2 className="mb-4 font-sans text-caption font-semibold uppercase tracking-[0.14em] text-surface">{title}</h2>
+      {children}
+    </div>
+  );
+}
+
+const linkClass = "inline-flex min-h-8 items-center transition-colors hover:text-surface";
+
 export function Footer() {
   return (
-    <footer className="mt-auto bg-brand-navy text-blue-100/80">
+    <footer className="mt-auto bg-ink text-small text-border-strong">
       <div className="container-page grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-12 lg:py-16">
         <div className="lg:col-span-4">
           <Logo inverted />
-          <p className="mt-4 max-w-sm text-sm leading-relaxed">
-            Your trusted local dealer of electricals and home appliances in Thuckalay, serving homes, electricians and shops across Kanyakumari district.
+          <p className="mt-4 max-w-sm leading-relaxed">
+            Authorised dealer of home appliances and electricals in Thuckalay, serving families, electricians and shops
+            across Kanyakumari district.
           </p>
-          <div className="mt-5 flex gap-2">
-            {social.map(({ href, label, icon: Icon }) => (
-              <a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={label}
-                className="grid size-10 place-items-center rounded-full bg-white/10 text-white transition-all hover:-translate-y-0.5 hover:bg-brand-orange"
-              >
-                <Icon className="size-4.5" />
-              </a>
-            ))}
-          </div>
-        </div>
-
-        <div className="lg:col-span-3">
-          <h3 className="mb-4 text-sm font-bold uppercase tracking-wider text-white">Categories</h3>
-          <ul className="grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm sm:grid-cols-1">
-            {categories.map((c) => (
-              <li key={c.slug}>
-                <Link href={`/category/${c.slug}`} className="transition-colors hover:text-brand-orange">
-                  {c.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="lg:col-span-2">
-          <h3 className="mb-4 text-sm font-bold uppercase tracking-wider text-white">Company</h3>
-          <ul className="space-y-2.5 text-sm">
-            {company.map((l) => (
-              <li key={l.href}>
-                <Link href={l.href} className="transition-colors hover:text-brand-orange">
-                  {l.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="lg:col-span-3">
-          <h3 className="mb-4 text-sm font-bold uppercase tracking-wider text-white">Visit / Call us</h3>
-          <ul className="space-y-3.5 text-sm">
+          <ul className="mt-5 space-y-3">
             <li className="flex gap-3">
-              <MapPin className="mt-0.5 size-4.5 shrink-0 text-brand-orange" />
+              <MapPin className="mt-0.5 size-4.5 shrink-0" aria-hidden="true" />
               <span>{fullAddress}</span>
             </li>
             <li className="flex gap-3">
-              <Phone className="size-4.5 shrink-0 text-brand-orange" />
-              <a href={site.phoneHref} className="hover:text-white">{site.phone}</a>
+              <Phone className="mt-0.5 size-4.5 shrink-0" aria-hidden="true" />
+              <a href={site.phoneHref} className={linkClass}>
+                {site.phone}
+              </a>
             </li>
             <li className="flex gap-3">
-              <Mail className="size-4.5 shrink-0 text-brand-orange" />
-              <a href={`mailto:${site.email}`} className="hover:text-white">{site.email}</a>
+              <Mail className="mt-0.5 size-4.5 shrink-0" aria-hidden="true" />
+              <a href={`mailto:${site.email}`} className={linkClass}>
+                {site.email}
+              </a>
             </li>
             <li className="flex gap-3">
-              <Clock className="mt-0.5 size-4.5 shrink-0 text-brand-orange" />
+              <Clock className="mt-0.5 size-4.5 shrink-0" aria-hidden="true" />
               <span>
                 {site.timings.map((t) => (
                   <span key={t.days} className="block">
@@ -98,19 +78,75 @@ export function Footer() {
             </li>
           </ul>
         </div>
+
+        <div className="lg:col-span-3">
+          <Column title="Shop">
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-1 sm:grid-cols-1">
+              {categories.map((c) => (
+                <li key={c.slug}>
+                  <Link href={`/category/${c.slug}`} className={linkClass}>
+                    {c.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Column>
+        </div>
+
+        <div className="lg:col-span-2">
+          <Column title="Help">
+            <ul className="space-y-1">
+              {help.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className={linkClass}>
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Column>
+        </div>
+
+        <div className="lg:col-span-3">
+          <Column title="Policies">
+            <ul className="space-y-1">
+              {policies.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className={linkClass}>
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Column>
+          <div className="mt-6 flex gap-2">
+            {social.map(({ href, label, icon: Icon }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
+                className="grid size-11 place-items-center rounded-full border border-ink-muted text-surface transition-colors hover:border-surface"
+              >
+                <Icon className="size-4.5" />
+              </a>
+            ))}
+          </div>
+        </div>
       </div>
 
-      <div className="border-t border-white/10">
-        <div className="container-page flex flex-col items-center justify-between gap-3 py-5 text-xs sm:flex-row">
+      <div className="border-t border-ink-muted/40">
+        <div className="container-page flex flex-col items-center justify-between gap-2 py-5 text-caption sm:flex-row">
           <p>© 2026 {site.name}, Thuckalay. All rights reserved.</p>
           <p className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
-            <span>GSTIN: {site.gstin}</span>
-            <span className="hidden sm:inline">·</span>
-            <span>COD · UPI · Cards · No Cost EMI</span>
-            <span className="hidden sm:inline">·</span>
+            <span>GSTIN {site.gstin}</span>
+            <span aria-hidden="true">·</span>
+            <span>Cash · UPI · Cards · EMI</span>
+            <span aria-hidden="true">·</span>
             <span>
               Photos:{" "}
-              <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:text-white hover:underline">
+              <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:text-surface hover:underline">
                 Unsplash
               </a>{" "}
               (illustrative)

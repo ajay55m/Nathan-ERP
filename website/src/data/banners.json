@@ -7,7 +7,7 @@
     "cta": "Shop ACs",
     "href": "/category/air-conditioners",
     "image": "https://images.unsplash.com/photo-1575806980027-9e8310a6e4ab",
-    "theme": "blue"
+    "note": "Free installation"
   },
   {
     "id": "b2",
@@ -17,7 +17,7 @@
     "cta": "Explore TVs",
     "href": "/category/tvs",
     "image": "https://images.unsplash.com/photo-1730909352933-614f1673ac21",
-    "theme": "navy"
+    "note": "Free wall mounting"
   },
   {
     "id": "b3",
@@ -27,7 +27,7 @@
     "cta": "Shop Fans",
     "href": "/category/fans",
     "image": "https://images.unsplash.com/photo-1576503963299-fcd31822b523",
-    "theme": "orange"
+    "note": "Save up to 65% power"
   },
   {
     "id": "b4",
@@ -37,6 +37,6 @@
     "cta": "Dealer Enquiry",
     "href": "/dealer",
     "image": "https://images.unsplash.com/photo-1635335874521-7987db781153",
-    "theme": "navy"
+    "note": "GST billing"
   }
 ]
